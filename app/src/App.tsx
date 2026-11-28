@@ -13,6 +13,7 @@ import TrustBar from './components/TrustBar';
 import Navigation from './components/Navigation';
 import CartDrawer from './components/CartDrawer';
 import WhatsAppButton from './components/WhatsAppButton';
+import OnlineOnlyNotice from './components/OnlineOnlyNotice';
 import PageControls from './components/PageControls';
 import BackToTop from './components/BackToTop';
 import Hero from './sections/Hero';
@@ -146,6 +147,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <OnlineOnlyNotice />
       <PageControls />
       <WhatsAppButton />
     </LanguageProvider>
