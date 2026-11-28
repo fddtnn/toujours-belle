@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,6 +12,7 @@ const WHATSAPP = '33123456789';
 
 export default function About() {
   const { t, lang, isRTL } = useLanguage();
+  const { price: money } = useCurrency();
   const sectionRef = useRef<HTMLElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -143,14 +145,14 @@ export default function About() {
 
             <div className="flex items-baseline gap-2 flex-wrap" style={{ marginBottom: '6px' }}>
               <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '22px', color: 'var(--tb-accent-text)' }}>
-                {t({ fr: 'Consultation 200 TND', ar: 'الاستشارة 200 دينار' })}
+                {t({ fr: 'Consultation', ar: 'الاستشارة' })} {money(200)}
               </span>
             </div>
 
             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13.5px', lineHeight: 1.65, color: 'var(--tb-text-secondary)', marginBottom: '16px' }}>
               {t({
-                fr: "Et si vous commandez ensuite, les 200 TND sont déduits du prix de votre produit.",
-                ar: 'وإذا طلبتِ بعدها، تُخصم الـ200 دينار من سعر منتجكِ.',
+                fr: `Et si vous commandez ensuite, les ${money(200)} sont déduits du prix de votre produit.`,
+                ar: `وإذا طلبتِ بعدها، تُخصم ${money(200)} من سعر منتجكِ.`,
               })}
             </p>
 

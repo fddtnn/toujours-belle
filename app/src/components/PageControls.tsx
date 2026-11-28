@@ -2,6 +2,7 @@ import { useLocation } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon } from 'lucide-react';
+import CurrencySwitcher from './CurrencySwitcher';
 
 /* Language + theme toggles for pages that don't render <Navigation>.
    The nav bar only exists on the home page, so on every other route these
@@ -52,6 +53,8 @@ export default function PageControls() {
       >
         {lang === 'fr' ? 'AR' : 'FR'}
       </button>
+      <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
+      <CurrencySwitcher />
       <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
       <button
         onClick={toggleTheme}

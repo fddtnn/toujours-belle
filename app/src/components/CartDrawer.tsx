@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { X, Trash2 } from 'lucide-react';
 
 interface CartItem {
@@ -26,6 +27,7 @@ const hairTypeNames: Record<string, { fr: string; ar: string }> = {
 
 export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginClick }: CartDrawerProps) {
   const { lang, isRTL } = useLanguage();
+  const { price: money } = useCurrency();
 
   const total = items.reduce((sum, item) => sum + item.price, 0);
 
@@ -174,7 +176,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                             color: 'var(--tb-accent-text)',
                           }}
                         >
-                          {item.price} TND
+                          {money(item.price)}
                         </p>
                       </div>
                       <button
@@ -220,7 +222,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                     color: 'var(--tb-accent-text)',
                   }}
                 >
-                  {total} TND
+                  {money(total)}
                 </span>
               </div>
               <button

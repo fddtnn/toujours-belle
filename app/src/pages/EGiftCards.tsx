@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { Star, ChevronDown, Minus, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { useNavigate } from 'react-router';
@@ -9,6 +10,7 @@ const amounts = [25, 50, 75, 100, 150, 200];
 
 export default function EGiftCards() {
   const { lang } = useLanguage();
+  const { price: money, isConverted } = useCurrency();
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
@@ -142,10 +144,19 @@ export default function EGiftCards() {
               {t.desc}
             </p>
 
-            {/* Price */}
-            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '28px', color: 'var(--tb-accent-text)', fontWeight: 600, marginBottom: '24px' }}>
+            {/* Price. The face value stays in dinars because it is printed on
+                the card itself - the other currency is shown underneath as the
+                equivalent, not as a second price. */}
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '28px', color: 'var(--tb-accent-text)', fontWeight: 600, marginBottom: isConverted ? '6px' : '24px' }}>
               {selectedAmount ? `${selectedAmount} ${t.currency}` : `25 ${t.currency}`}
             </p>
+            {isConverted && (
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-muted)', marginBottom: '24px' }}>
+                {lang === 'fr'
+                  ? `soit environ ${money(selectedAmount ?? 25)}`
+                  : `أي حوالي ${money(selectedAmount ?? 25)}`}
+              </p>
+            )}
 
             {/* Promo Banner */}
             <div

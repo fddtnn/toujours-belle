@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
+import CurrencySwitcher, { CurrencyRow } from './CurrencySwitcher';
 import { useTheme } from '../context/ThemeContext';
 import { ShoppingCart, Menu, X, Search, Sun, Moon, ChevronDown, User } from 'lucide-react';
 import gsap from 'gsap';
@@ -329,6 +330,9 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           <button onClick={toggleLang} aria-label="Changer de langue" className="text-xs uppercase tracking-widest min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: textColor }}>
             {lang === 'fr' ? 'AR' : 'FR'}
           </button>
+          {/* Below sm the nav has no room for it - the mobile menu carries
+              the currency row instead. */}
+          <span className="hidden sm:flex"><CurrencySwitcher color={textColor} /></span>
           <button onClick={onLoginClick} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#d4a5a5] transition-colors duration-300" style={{ color: textColor }} aria-label="Sign In">
             <User size={18} />
           </button>
@@ -430,6 +434,8 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
             <a href="/wedding" onClick={(e) => { e.preventDefault(); scrollToSection('/wedding'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Mariage</a>
             <a href="/faq" onClick={(e) => { e.preventDefault(); scrollToSection('/faq'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>FAQ</a>
             <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('#footer'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Contact</a>
+
+            <CurrencyRow />
           </div>
         </div>
       </div>

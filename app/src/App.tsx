@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { CurrencyProvider } from './context/CurrencyContext';
 
 import AnnouncementBar from './components/AnnouncementBar';
 import TrustBar from './components/TrustBar';
@@ -120,6 +121,7 @@ export default function App() {
   return (
     <ThemeProvider>
     <LanguageProvider>
+    <CurrencyProvider>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/faq" element={<FAQ />} />
@@ -150,6 +152,7 @@ export default function App() {
       <OnlineOnlyNotice />
       <PageControls />
       <WhatsAppButton />
+    </CurrencyProvider>
     </LanguageProvider>
     </ThemeProvider>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Star, Truck, RotateCcw, ShieldCheck, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
@@ -37,6 +38,7 @@ const lengths = [
 
 export default function ProductSection({ onAddToCart, initialType }: ProductSectionProps) {
   const { t, lang, isRTL } = useLanguage();
+  const { price: money } = useCurrency();
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
@@ -108,7 +110,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               {t({ fr: 'Cheveux', ar: 'شعر' })} {lang === 'fr' ? currentType.nameFr : currentType.nameAr} {t({ fr: 'Naturels', ar: 'الطبيعي' })}
             </h1>
             <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '24px', color: 'var(--tb-accent-text)', marginBottom: '8px' }}>
-              {t({ fr: '\u00c0 partir de', ar: 'ابتداءً من' })} {price} TND
+              {t({ fr: '\u00c0 partir de', ar: 'ابتداءً من' })} {money(price)}
             </p>
             <div className="flex items-center gap-2 mb-6" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
               <div className="flex">{[1,2,3,4,5].map((s) => <Star key={s} size={16} fill="#d4a5a5" color="#d4a5a5" />)}</div>
@@ -146,7 +148,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text-secondary)', marginBottom: '10px' }}>{t({ fr: 'Longueur', ar: 'الطول' })}</p>
               <select value={selectedLength} onChange={(e) => setSelectedLength(Number(e.target.value))} style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--tb-border)', backgroundColor: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)', cursor: 'pointer' }}>
                 {lengths.map((len, idx) => (
-                  <option key={idx} value={idx}>{len.inch} / {len.cm} \u2014 {len.price} TND</option>
+                  <option key={idx} value={idx}>{len.inch} / {len.cm} — {money(len.price)}</option>
                 ))}
               </select>
             </div>
