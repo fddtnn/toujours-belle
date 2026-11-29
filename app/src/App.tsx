@@ -85,7 +85,28 @@ function HomePage() {
 
   const handleAddToCart = useCallback((item: CartItem) => { setCartItems((prev) => [...prev, item]); }, []);
   const handleRemoveFromCart = useCallback((index: number) => { setCartItems((prev) => prev.filter((_, i) => i !== index)); }, []);
-  const handleSelectType = useCallback((type: string) => { setProductType(type); setTimeout(() => { document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' }); }, 100); }, []);
+  /* Scrolling to #product lands about a screen short on the first try: the
+     sections in between grow as their reveal animations run and their images
+     load, so the position measured when the scroll starts is already stale by
+     the time it arrives. A correcting second pass fixes it up. */
+  const scrollToProduct = useCallback(() => {
+    const go = () => {
+      const target = document.querySelector('#product') as HTMLElement | null;
+      if (!target) return;
+      if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -20 });
+      else target.scrollIntoView({ behavior: 'smooth' });
+    };
+    go();
+    setTimeout(() => {
+      const target = document.querySelector('#product');
+      if (target && Math.abs(target.getBoundingClientRect().top) > 60) go();
+    }, 1200);
+  }, []);
+
+  const handleSelectType = useCallback((type: string) => {
+    setProductType(type);
+    setTimeout(scrollToProduct, 100);
+  }, [scrollToProduct]);
   const cartCount = cartItems.length;
 
   return (
@@ -97,7 +118,7 @@ function HomePage() {
 
       <main>
         <Hero />
-        <FeaturedProducts />
+        <FeaturedProducts onSelectType={handleSelectType} />
         <HairTypes onSelectType={handleSelectType} />
         <PromoBanner />
         <ColorSelection />
