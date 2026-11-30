@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -84,7 +84,7 @@ export default function About() {
               ].map((item) => (
                 <li key={item.fr} className="flex items-start gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <span className="flex-shrink-0 mt-2 rounded-full" style={{ width: '5px', height: '5px', backgroundColor: '#d4a5a5' }} />
-                  {lang === 'fr' ? item.fr : item.ar}
+                  {tl(lang, { fr: item.fr, ar: item.ar })}
                 </li>
               ))}
             </ul>
@@ -152,15 +152,19 @@ export default function About() {
             <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13.5px', lineHeight: 1.65, color: 'var(--tb-text-secondary)', marginBottom: '16px' }}>
               {t({
                 fr: `Et si vous commandez ensuite, les ${money(200)} sont déduits du prix de votre produit.`,
+                tr: `Sonrasında sipariş verirseniz, ${money(200)} ürününüzün fiyatından düşülür.`,
+                ru: `Если затем вы сделаете заказ, ${money(200)} вычтутся из стоимости товара.`,
+                de: `Wenn Sie danach bestellen, werden die ${money(200)} vom Preis Ihres Produkts abgezogen.`,
                 ar: `وإذا طلبتِ بعدها، تُخصم ${money(200)} من سعر منتجكِ.`,
               })}
             </p>
 
             <a
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
-                lang === 'fr'
-                  ? 'Bonjour, je voudrais réserver une consultation (200 TND).'
-                  : 'السلام عليكم، أبغى أحجز استشارة (200 دينار).'
+                tl(lang, {
+    fr: 'Bonjour, je voudrais réserver une consultation (200 TND).',
+    ar: 'السلام عليكم، أبغى أحجز استشارة (200 دينار).',
+  })
               )}`}
               target="_blank"
               rel="noopener noreferrer"

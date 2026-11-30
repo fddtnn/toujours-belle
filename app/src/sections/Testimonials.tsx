@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -142,7 +142,7 @@ export default function Testimonials() {
     >
       <div className="max-w-[1000px] mx-auto px-6 lg:px-10 text-center">
         <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--tb-text-muted)', marginBottom: '32px' }}>
-          {lang === 'fr' ? 'TÉMOIGNAGES' : 'آراء العملاء'}
+          {tl(lang, { fr: 'TÉMOIGNAGES', ar: 'آراء العملاء' })}
         </p>
 
         <div ref={quoteRef}>
@@ -165,11 +165,11 @@ export default function Testimonials() {
               minHeight: '120px',
             }}
           >
-            "{lang === 'fr' ? t.quoteFr : t.quoteAr}"
+            "{tl(lang, { fr: t.quoteFr, ar: t.quoteAr })}"
           </blockquote>
 
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '14px', color: 'var(--tb-text-muted)', marginBottom: '32px' }}>
-            {lang === 'fr' ? t.authorFr : t.authorAr}
+            {tl(lang, { fr: t.authorFr, ar: t.authorAr })}
           </p>
         </div>
 

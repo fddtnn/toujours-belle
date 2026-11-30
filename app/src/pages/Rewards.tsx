@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import {
   Star, Heart, UserPlus, ShoppingBag, Calendar, MessageSquare,
   Check, Mail, FileText, Instagram, Facebook
@@ -154,35 +154,39 @@ export default function Rewards() {
   }, []);
 
   const t = {
-    heroTitle: lang === 'fr' ? 'Toujours Belle Rewards' : 'مكافآت توجور بيل',
-    heroSubtitle: lang === 'fr'
-      ? 'De magnifiques cheveux, des récompenses encore plus belles. Profitez d\'avantages exclusifs à chaque achat !'
-      : 'شعر رائع، مكافآت أجمل. استمتعي بمزايا حصرية مع كل عملية شراء!',
-    join: lang === 'fr' ? 'Rejoindre' : 'انضمي',
-    signIn: lang === 'fr' ? 'Connexion' : 'تسجيل الدخول',
-    howItWorks: lang === 'fr' ? 'Comment ça marche' : 'كيف يعمل',
-    step1: lang === 'fr' ? 'Rejoignez le club : Créez un compte et commencez à cumuler' : 'انضمي إلى النادي: أنشئي حساباً وابدئي بالتجميع',
-    step2: lang === 'fr' ? 'Gagnez des points à votre façon : Achetez, célébrez votre anniversaire, parrainez une amie et plus' : 'اكسبي النقاط بطريقتك: تسوقي، احتفلي بعيد ميلادك، أحيلي صديقة وأكثر',
-    step3: lang === 'fr' ? 'Débloquez des avantages exclusifs : Plus vous dépensez, plus vous montez en grade — meilleurs sont les avantages' : 'افتحي مزايا حصرية: كلما أنفقت أكثر، ارتفع مستواكِ — وتحسنت المكافآت',
-    usePoints: lang === 'fr' ? 'Comment utiliser vos points' : 'كيف تستخدمين نقاطك',
-    pointsEq: lang === 'fr' ? '100 POINTS = 1 TND' : '100 نقطة = 1 TND',
-    redeemDesc: lang === 'fr'
-      ? 'Utiliser vos points est facile ! Connectez-vous et choisissez une récompense éligible au moment de payer.'
-      : 'استخدام نقاطك سهل! سجلي الدخول واختي مكافأة مؤهلة عند الدفع.',
-    redeemBtn: lang === 'fr' ? 'Utiliser mes points' : 'استبدلي نقاطك',
-    earnPoints: lang === 'fr' ? 'Façons de gagner des points' : 'طرق كسب النقاط',
-    vipTitle: lang === 'fr' ? 'Niveaux VIP' : 'مستويات النخبة',
-    vipSubtitle: lang === 'fr' ? 'Plus vous dépensez, plus vous montez en grade' : 'كلما أنفقت أكثر، ارتفع مستواكِ',
-    referTitle: lang === 'fr' ? 'Parrainez une amie' : 'أحيلي صديقة',
-    referGiveGet: lang === 'fr' ? 'OFFREZ 45 TND, RECEVEZ 45 TND' : 'أعطي 45 TND، احصلي على 45 TND',
-    referDesc: lang === 'fr'
-      ? 'Partagez votre lien, elle obtient 45 TND de réduction sur sa première commande. Vous recevez 45 TND de récompense lorsqu\'elle achète.'
-      : 'شاركي رابطك، تحصل صديقتك على خصم 45 TND على أول طلب. تحصلي على 45 TND مكافأة عند شرائها.',
-    newsletter: lang === 'fr'
-      ? 'Profitez d\'une remise exclusive + rejoignez la communauté Toujours Belle !'
-      : 'احصلي على خصم حصري + انضمي إلى مجتمع توجور بيل!',
-    emailPlaceholder: lang === 'fr' ? 'Votre adresse e-mail' : 'عنوان بريدك الإلكتروني',
-    signUp: lang === 'fr' ? 'M\'inscrire' : 'سجلي',
+    heroTitle: tl(lang, { fr: 'Toujours Belle Rewards', ar: 'مكافآت توجور بيل' }),
+    heroSubtitle: tl(lang, {
+    fr: 'De magnifiques cheveux, des récompenses encore plus belles. Profitez d\'avantages exclusifs à chaque achat !',
+    ar: 'شعر رائع، مكافآت أجمل. استمتعي بمزايا حصرية مع كل عملية شراء!',
+  }),
+    join: tl(lang, { fr: 'Rejoindre', ar: 'انضمي' }),
+    signIn: tl(lang, { fr: 'Connexion', ar: 'تسجيل الدخول' }),
+    howItWorks: tl(lang, { fr: 'Comment ça marche', ar: 'كيف يعمل' }),
+    step1: tl(lang, { fr: 'Rejoignez le club : Créez un compte et commencez à cumuler', ar: 'انضمي إلى النادي: أنشئي حساباً وابدئي بالتجميع' }),
+    step2: tl(lang, { fr: 'Gagnez des points à votre façon : Achetez, célébrez votre anniversaire, parrainez une amie et plus', ar: 'اكسبي النقاط بطريقتك: تسوقي، احتفلي بعيد ميلادك، أحيلي صديقة وأكثر' }),
+    step3: tl(lang, { fr: 'Débloquez des avantages exclusifs : Plus vous dépensez, plus vous montez en grade — meilleurs sont les avantages', ar: 'افتحي مزايا حصرية: كلما أنفقت أكثر، ارتفع مستواكِ — وتحسنت المكافآت' }),
+    usePoints: tl(lang, { fr: 'Comment utiliser vos points', ar: 'كيف تستخدمين نقاطك' }),
+    pointsEq: tl(lang, { fr: '100 POINTS = 1 TND', ar: '100 نقطة = 1 TND' }),
+    redeemDesc: tl(lang, {
+    fr: 'Utiliser vos points est facile ! Connectez-vous et choisissez une récompense éligible au moment de payer.',
+    ar: 'استخدام نقاطك سهل! سجلي الدخول واختي مكافأة مؤهلة عند الدفع.',
+  }),
+    redeemBtn: tl(lang, { fr: 'Utiliser mes points', ar: 'استبدلي نقاطك' }),
+    earnPoints: tl(lang, { fr: 'Façons de gagner des points', ar: 'طرق كسب النقاط' }),
+    vipTitle: tl(lang, { fr: 'Niveaux VIP', ar: 'مستويات النخبة' }),
+    vipSubtitle: tl(lang, { fr: 'Plus vous dépensez, plus vous montez en grade', ar: 'كلما أنفقت أكثر، ارتفع مستواكِ' }),
+    referTitle: tl(lang, { fr: 'Parrainez une amie', ar: 'أحيلي صديقة' }),
+    referGiveGet: tl(lang, { fr: 'OFFREZ 45 TND, RECEVEZ 45 TND', ar: 'أعطي 45 TND، احصلي على 45 TND' }),
+    referDesc: tl(lang, {
+    fr: 'Partagez votre lien, elle obtient 45 TND de réduction sur sa première commande. Vous recevez 45 TND de récompense lorsqu\'elle achète.',
+    ar: 'شاركي رابطك، تحصل صديقتك على خصم 45 TND على أول طلب. تحصلي على 45 TND مكافأة عند شرائها.',
+  }),
+    newsletter: tl(lang, {
+    fr: 'Profitez d\'une remise exclusive + rejoignez la communauté Toujours Belle !',
+    ar: 'احصلي على خصم حصري + انضمي إلى مجتمع توجور بيل!',
+  }),
+    emailPlaceholder: tl(lang, { fr: 'Votre adresse e-mail', ar: 'عنوان بريدك الإلكتروني' }),
+    signUp: tl(lang, { fr: 'M\'inscrire', ar: 'سجلي' }),
   };
 
   return (
@@ -203,7 +207,7 @@ export default function Rewards() {
             className="uppercase tracking-widest mb-4"
             style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c8adad', fontWeight: 600, letterSpacing: '0.2em' }}
           >
-            {lang === 'fr' ? 'PROGRAMME DE FIDÉLITÉ' : 'برنامج الولاء'}
+            {tl(lang, { fr: 'PROGRAMME DE FIDÉLITÉ', ar: 'برنامج الولاء' })}
           </p>
           <h1
             className="mb-6"
@@ -340,10 +344,10 @@ export default function Rewards() {
                   <Icon size={24} color="var(--tb-bg-secondary)" />
                 </div>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', color: 'var(--tb-bg-secondary)', fontWeight: 600, marginBottom: '4px' }}>
-                  {way.points} {lang === 'fr' ? (way.points === '1' ? 'Point' : 'Points') : 'نقطة'}
+                  {way.points} {tl(lang, { fr: (way.points === '1' ? 'Point' : 'Points'), ar: 'نقطة' })}
                 </p>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'rgba(255,255,255,0.9)', lineHeight: 1.5 }}>
-                  {lang === 'fr' ? way.labelFr : way.labelAr}
+                  {tl(lang, { fr: way.labelFr, ar: way.labelAr })}
                 </p>
               </div>
             );
@@ -390,16 +394,16 @@ export default function Rewards() {
                     <Star size={18} color="var(--tb-bg-secondary)" fill="var(--tb-bg-secondary)" />
                   </div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '22px', color: 'var(--tb-bg-secondary)', fontWeight: 400, marginBottom: '2px' }}>
-                    Toujours Belle {tier.name}
+                    Toujours Belle {tl(lang, { fr: tier.name })}
                   </h3>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'rgba(255,255,255,0.85)' }}>
-                    {lang === 'fr' ? tier.requirement : tier.requirementAr}
+                    {tl(lang, { fr: tier.requirement, ar: tier.requirementAr })}
                   </p>
                 </div>
 
                 {/* Benefits */}
                 <div style={{ padding: '20px 0' }}>
-                  {(lang === 'fr' ? tier.benefits : tier.benefitsAr).map((b, bIdx) => (
+                  {(tl(lang, { fr: tier.benefits, ar: tier.benefitsAr })).map((b, bIdx) => (
                     <div
                       key={bIdx}
                       className="flex items-center gap-3"
@@ -518,79 +522,85 @@ export default function Rewards() {
             className="rewards-reveal text-center mb-12"
             style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(24px, 3.5vw, 36px)', color: 'var(--tb-text)', fontWeight: 400 }}
           >
-            {lang === 'fr' ? 'Informations Récompenses' : 'معلومات المكافآت'}
+            {tl(lang, { fr: 'Informations Récompenses', ar: 'معلومات المكافآت' })}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Comment ça marche */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Comment fonctionne le programme ?' : 'كيف يعمل البرنامج؟'}
+                {tl(lang, { fr: 'Comment fonctionne le programme ?', ar: 'كيف يعمل البرنامج؟' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Notre programme de fidélité vous permet de cumuler des points à chaque achat. 100 points = 1 TND de réduction. Vous pouvez également gagner des points en célébrant votre anniversaire, en parrainant une amie, en écrivant un avis ou en nous suivant sur les réseaux sociaux.'
-                  : 'يتيح لك برنامج الولاء تجميع النقاط مع كل عملية شراء. 100 نقطة = 1 TND خصم. يمكنك أيضًا كسب النقاط بالاحتفال بعيد ميلادك، وإحالة صديقة، وكتابة تقييم، أو متابعتنا على وسائل التواصل الاجتماعي.'}
+                {tl(lang, {
+    fr: 'Notre programme de fidélité vous permet de cumuler des points à chaque achat. 100 points = 1 TND de réduction. Vous pouvez également gagner des points en célébrant votre anniversaire, en parrainant une amie, en écrivant un avis ou en nous suivant sur les réseaux sociaux.',
+    ar: 'يتيح لك برنامج الولاء تجميع النقاط مع كل عملية شراء. 100 نقطة = 1 TND خصم. يمكنك أيضًا كسب النقاط بالاحتفال بعيد ميلادك، وإحالة صديقة، وكتابة تقييم، أو متابعتنا على وسائل التواصل الاجتماعي.',
+  })}
               </p>
             </div>
 
             {/* Utiliser les points */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Comment utiliser mes points ?' : 'كيف أستخدم نقاطي؟'}
+                {tl(lang, { fr: 'Comment utiliser mes points ?', ar: 'كيف أستخدم نقاطي؟' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Connectez-vous à votre compte et choisissez une récompense éligible au moment de payer. Vous pouvez échanger vos points contre des réductions de 15 TND, 30 TND, 45 TND ou 60 TND selon le nombre de points cumulés.'
-                  : 'سجلي الدخول إلى حسابك واختي مكافأة مؤهلة عند الدفع. يمكنك استبدال نقاطك بخصومات 15 TND أو 30 TND أو 45 TND أو 60 TND حسب عدد النقاط المجمعة.'}
+                {tl(lang, {
+    fr: 'Connectez-vous à votre compte et choisissez une récompense éligible au moment de payer. Vous pouvez échanger vos points contre des réductions de 15 TND, 30 TND, 45 TND ou 60 TND selon le nombre de points cumulés.',
+    ar: 'سجلي الدخول إلى حسابك واختي مكافأة مؤهلة عند الدفع. يمكنك استبدال نقاطك بخصومات 15 TND أو 30 TND أو 45 TND أو 60 TND حسب عدد النقاط المجمعة.',
+  })}
               </p>
             </div>
 
             {/* Niveaux VIP */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Les niveaux VIP' : 'مستويات النخبة'}
+                {tl(lang, { fr: 'Les niveaux VIP', ar: 'مستويات النخبة' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Plus vous dépensez, plus vous montez en grade ! Du niveau Membre au Cercle Privé, chaque palier débloque des avantages exclusifs : plus de points par TND dépensé, des récompenses anniversaire plus importantes et la livraison express gratuite pour nos clientes les plus fidèles.'
-                  : 'كلما أنفقت أكثر، ارتفع مستواكِ! من مستوى العضو إلى الدائرة الخاصة، يفتح كل مستوى مزايا حصرية: نقاط أكثر por كل TND، مكافآت عيد ميلاد أكبر، وتوصيل سريع مجاني لعملائنا الأكثر ولاءً.'}
+                {tl(lang, {
+    fr: 'Plus vous dépensez, plus vous montez en grade ! Du niveau Membre au Cercle Privé, chaque palier débloque des avantages exclusifs : plus de points par TND dépensé, des récompenses anniversaire plus importantes et la livraison express gratuite pour nos clientes les plus fidèles.',
+    ar: 'كلما أنفقت أكثر، ارتفع مستواكِ! من مستوى العضو إلى الدائرة الخاصة، يفتح كل مستوى مزايا حصرية: نقاط أكثر por كل TND، مكافآت عيد ميلاد أكبر، وتوصيل سريع مجاني لعملائنا الأكثر ولاءً.',
+  })}
               </p>
             </div>
 
             {/* Parrainage */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Parrainez une amie' : 'أحيلي صديقة'}
+                {tl(lang, { fr: 'Parrainez une amie', ar: 'أحيلي صديقة' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Partagez votre lien de parrainage avec une amie. Elle reçoit 45 TND de réduction sur sa première commande, et vous recevez 45 TND de récompense dès qu\'elle effectue son achat. C\'est gagnant-gagnant !'
-                  : 'شاركي رابط الإحالة مع صديقة. تحصل على خصم 45 TND على أول طلب، وتحصلين على 45 TND مكافأة بمجرد قيامها بالشراء. إنه ربح مزدوج!'}
+                {tl(lang, {
+    fr: 'Partagez votre lien de parrainage avec une amie. Elle reçoit 45 TND de réduction sur sa première commande, et vous recevez 45 TND de récompense dès qu\'elle effectue son achat. C\'est gagnant-gagnant !',
+    ar: 'شاركي رابط الإحالة مع صديقة. تحصل على خصم 45 TND على أول طلب، وتحصلين على 45 TND مكافأة بمجرد قيامها بالشراء. إنه ربح مزدوج!',
+  })}
               </p>
             </div>
 
             {/* Conditions */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Conditions générales' : 'الشروط العامة'}
+                {tl(lang, { fr: 'Conditions générales', ar: 'الشروط العامة' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Les points sont valables pendant 12 mois à compter de leur date d\'attribution. Les récompenses ne sont pas cumulables avec d\'autres offres promotionnelles. Un compte client est nécessaire pour cumuler et utiliser des points. Toujours Belle se réserve le droit de modifier le programme à tout moment.'
-                  : 'النقاط صالحة لمدة 12 شهرًا من تاريخ الحصول عليها. المكافآت غير قابلة للجمع مع عروض ترويجية أخرى. يُشترط وجود حساب عميل لتجميع واستخدام النقاط. تحتفظ Toujours Belle بالحق في تعديل البرنامج في أي وقت.'}
+                {tl(lang, {
+    fr: 'Les points sont valables pendant 12 mois à compter de leur date d\'attribution. Les récompenses ne sont pas cumulables avec d\'autres offres promotionnelles. Un compte client est nécessaire pour cumuler et utiliser des points. Toujours Belle se réserve le droit de modifier le programme à tout moment.',
+    ar: 'النقاط صالحة لمدة 12 شهرًا من تاريخ الحصول عليها. المكافآت غير قابلة للجمع مع عروض ترويجية أخرى. يُشترط وجود حساب عميل لتجميع واستخدام النقاط. تحتفظ Toujours Belle بالحق في تعديل البرنامج في أي وقت.',
+  })}
               </p>
             </div>
 
             {/* Contact */}
             <div className="rewards-reveal">
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', color: 'var(--tb-text)', marginBottom: '12px' }}>
-                {lang === 'fr' ? 'Une question ?' : 'هل لديكِ سؤال؟'}
+                {tl(lang, { fr: 'Une question ?', ar: 'هل لديكِ سؤال؟' })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
-                {lang === 'fr'
-                  ? 'Notre équipe est à votre disposition pour toute question concernant le programme de fidélité. Contactez-nous par email à contact@toujoursbelle.com ou via WhatsApp. Nous vous répondrons dans les plus brefs délais.'
-                  : 'فريقنا جاهز لأي استفسار حول برنامج الولاء. تواصلي معنا عبر البريد الإلكتروني contact@toujoursbelle.com أو واتساب. سنجيبكِ في أقرب وقت.'}
+                {tl(lang, {
+    fr: 'Notre équipe est à votre disposition pour toute question concernant le programme de fidélité. Contactez-nous par email à contact@toujoursbelle.com ou via WhatsApp. Nous vous répondrons dans les plus brefs délais.',
+    ar: 'فريقنا جاهز لأي استفسار حول برنامج الولاء. تواصلي معنا عبر البريد الإلكتروني contact@toujoursbelle.com أو واتساب. سنجيبكِ في أقرب وقت.',
+  })}
               </p>
             </div>
           </div>
@@ -604,7 +614,7 @@ export default function Rewards() {
           className="text-sm hover:text-[#c8adad] transition-colors duration-300"
           style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text-muted)', textDecoration: 'underline' }}
         >
-          {lang === 'fr' ? "← Retour à l'accueil" : 'العودة إلى الرئيسية →'}
+          {tl(lang, { fr: "← Retour à l'accueil", ar: 'العودة إلى الرئيسية →' })}
         </button>
       </div>
 

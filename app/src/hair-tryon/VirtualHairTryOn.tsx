@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { hairstyles, categories, type Hairstyle } from './hairstyles';
 import { hairColors, getColorFilter, type HairColor } from './colorUtils';
 import {
@@ -125,7 +125,7 @@ export default function VirtualHairTryOn() {
   /* ─── Init MediaPipe FaceMesh ─── */
   const initFaceMesh = useCallback(async () => {
     if (faceMeshRef.current) return;
-    setLoadStep(lang === 'fr' ? 'Chargement MediaPipe...' : 'جاري تحميل MediaPipe...');
+    setLoadStep(tl(lang, { fr: 'Chargement MediaPipe...', ar: 'جاري تحميل MediaPipe...' }));
 
     try {
       await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js');
@@ -319,7 +319,7 @@ export default function VirtualHairTryOn() {
   const startCamera = useCallback(async () => {
     setLoading(true);
     setError('');
-    setLoadStep(lang === 'fr' ? 'Accès à la caméra...' : 'الوصول إلى الكاميرا...');
+    setLoadStep(tl(lang, { fr: 'Accès à la caméra...', ar: 'الوصول إلى الكاميرا...' }));
 
     try {
       // Raw getUserMedia first
@@ -342,7 +342,7 @@ export default function VirtualHairTryOn() {
       rafRef.current = requestAnimationFrame(renderLoop);
 
       // Then init FaceMesh in background
-      setLoadStep(lang === 'fr' ? 'Chargement IA...' : 'جاري تحميل الذكاء الاصطناعي...');
+      setLoadStep(tl(lang, { fr: 'Chargement IA...', ar: 'جاري تحميل الذكاء الاصطناعي...' }));
       await initFaceMesh();
 
       startFrameLoop(video);
@@ -351,8 +351,8 @@ export default function VirtualHairTryOn() {
       console.error('Camera error:', e);
       setError(
         e.name === 'NotAllowedError'
-          ? (lang === 'fr' ? 'Accès caméra refusé. Autorisez la caméra dans votre navigateur.' : 'تم رفض الوصول إلى الكاميرا.')
-          : (lang === 'fr' ? 'Impossible d\'accéder à la caméra.' : 'تعذر الوصول إلى الكاميرا.')
+          ? (tl(lang, { fr: 'Accès caméra refusé. Autorisez la caméra dans votre navigateur.', ar: 'تم رفض الوصول إلى الكاميرا.' }))
+          : (tl(lang, { fr: 'Impossible d\'accéder à la caméra.', ar: 'تعذر الوصول إلى الكاميرا.' }))
       );
     } finally {
       setLoading(false);
@@ -467,21 +467,21 @@ export default function VirtualHairTryOn() {
         style={{ color: '#8a8a8a' }}
       >
         <ArrowLeft size={18} />
-        {lang === 'fr' ? "Retour à l'accueil" : 'العودة إلى الرئيسية'}
+        {tl(lang, { fr: "Retour à l'accueil", ar: 'العودة إلى الرئيسية' })}
       </button>
       {/* Header */}
       <div className="text-center px-4" style={{ padding: '10px 0 25px' }}>
         <div className="flex items-center justify-center gap-2 mb-2">
           <Sparkles size={18} color="#d4a5a5" />
           <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#d4a5a5' }}>
-            {lang === 'fr' ? 'ESSAYAGE VIRTUEL IA OFFERT' : 'تجربة افتراضية بالذكاء الاصطناعي'}
+            {tl(lang, { fr: 'ESSAYAGE VIRTUEL IA OFFERT', ar: 'تجربة افتراضية بالذكاء الاصطناعي' })}
           </p>
         </div>
         <h1 style={{ fontFamily: "'Playfair Display',serif", fontWeight: 400, fontSize: 'clamp(1.8rem,4vw,2.8rem)', lineHeight: 1.15, marginBottom: '8px', color: '#faf6f4' }}>
-          {lang === 'fr' ? 'Essayage Virtuel de Cheveux' : 'تجربة الشعر الافتراضية'}
+          {tl(lang, { fr: 'Essayage Virtuel de Cheveux', ar: 'تجربة الشعر الافتراضية' })}
         </h1>
         <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '14px', color: '#8a8a8a', maxWidth: '500px', margin: '0 auto' }}>
-          {lang === 'fr' ? 'Essayez différentes coupes et couleurs en temps réel.' : 'جربي مختلف القصات والألوان في الوقت الفعلي.'}
+          {tl(lang, { fr: 'Essayez différentes coupes et couleurs en temps réel.', ar: 'جربي مختلف القصات والألوان في الوقت الفعلي.' })}
         </p>
       </div>
 
@@ -515,7 +515,7 @@ export default function VirtualHairTryOn() {
               <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: 'rgba(26,26,26,0.92)', border: '1px solid #3a3a3a' }}>
                 <AlertCircle size={14} color="#d4a5a5" />
                 <span style={{ fontFamily: "'Inter',sans-serif", fontSize: '11px', color: '#faf6f4' }}>
-                  {lang === 'fr' ? 'Aucun visage — centrez votre visage' : 'لا يوجد وجه في المنتصف'}
+                  {tl(lang, { fr: 'Aucun visage — centrez votre visage', ar: 'لا يوجد وجه في المنتصف' })}
                 </span>
               </div>
             )}
@@ -531,7 +531,7 @@ export default function VirtualHairTryOn() {
                   style={{ backgroundColor: '#d4a5a5', color: '#1a1a1a', fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '13px', border: 'none', cursor: 'pointer' }}
                 >
                   <Upload size={15} />
-                  {lang === 'fr' ? 'Utiliser une Photo' : 'استخدمي صورة'}
+                  {tl(lang, { fr: 'Utiliser une Photo', ar: 'استخدمي صورة' })}
                 </button>
               </div>
             )}
@@ -541,7 +541,7 @@ export default function VirtualHairTryOn() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
                 <Camera size={36} color="#3a3a3a" />
                 <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '13px', color: '#8a8a8a' }}>
-                  {lang === 'fr' ? 'Activez la caméra ou uploadez une photo' : 'شغّلي الكاميرا أو ارفعي صورة'}
+                  {tl(lang, { fr: 'Activez la caméra ou uploadez une photo', ar: 'شغّلي الكاميرا أو ارفعي صورة' })}
                 </p>
               </div>
             )}
@@ -555,7 +555,7 @@ export default function VirtualHairTryOn() {
               style={{ backgroundColor: isStreaming ? '#c41e3a' : '#d4a5a5', color: '#1a1a1a', fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', border: 'none', cursor: 'pointer' }}
             >
               <Camera size={14} />
-              {isStreaming ? (lang === 'fr' ? 'Arrêter' : 'إيقاف') : (lang === 'fr' ? 'Démarrer Caméra' : 'تشغيل الكاميرا')}
+              {isStreaming ? (tl(lang, { fr: 'Arrêter', ar: 'إيقاف' })) : (tl(lang, { fr: 'Démarrer Caméra', ar: 'تشغيل الكاميرا' }))}
             </button>
 
             <button
@@ -564,20 +564,20 @@ export default function VirtualHairTryOn() {
               style={{ backgroundColor: '#1a1a1a', color: '#faf6f4', fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', border: '1px solid #3a3a3a', cursor: 'pointer' }}
             >
               <Upload size={14} />
-              {lang === 'fr' ? 'Upload Photo' : 'رفع صورة'}
+              {tl(lang, { fr: 'Upload Photo', ar: 'رفع صورة' })}
             </button>
             <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleUpload(f); }} />
 
             {(isStreaming || hasUpload) && (
               <button onClick={download} className="flex items-center gap-2 px-4 py-2.5 rounded-full" style={{ backgroundColor: '#1a1a1a', color: '#faf6f4', fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', border: '1px solid #3a3a3a', cursor: 'pointer' }}>
                 <Download size={14} />
-                {lang === 'fr' ? 'Télécharger' : 'تحميل'}
+                {tl(lang, { fr: 'Télécharger', ar: 'تحميل' })}
               </button>
             )}
 
             <button onClick={resetAll} className="flex items-center gap-2 px-4 py-2.5 rounded-full" style={{ backgroundColor: 'transparent', color: '#8a8a8a', fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', border: '1px solid #2a2a2a', cursor: 'pointer' }}>
               <RotateCcw size={13} />
-              {lang === 'fr' ? 'Réinitialiser' : 'إعادة'}
+              {tl(lang, { fr: 'Réinitialiser', ar: 'إعادة' })}
             </button>
           </div>
         </div>
@@ -587,14 +587,14 @@ export default function VirtualHairTryOn() {
           {/* Category tabs */}
           <div>
             <p className="mb-2" style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8a8a8a' }}>
-              {lang === 'fr' ? 'COUPES' : 'القصات'}
+              {tl(lang, { fr: 'COUPES', ar: 'القصات' })}
             </p>
             <div className="flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
               {categories.map(cat => (
                 <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
                   className="px-3 py-1.5 rounded-full whitespace-nowrap"
                   style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', backgroundColor: activeCategory === cat.id ? '#d4a5a5' : '#1a1a1a', color: activeCategory === cat.id ? '#1a1a1a' : '#8a8a8a', border: 'none', cursor: 'pointer' }}>
-                  {lang === 'fr' ? cat.labelFr : cat.labelAr}
+                  {tl(lang, { fr: cat.labelFr, ar: cat.labelAr })}
                 </button>
               ))}
             </div>
@@ -610,7 +610,7 @@ export default function VirtualHairTryOn() {
                   style={{ filter: selectedColor.hex !== '#0a0a0a' ? getColorFilter(selectedColor.hex) : 'none' }} loading="lazy" />
                 <div className="absolute bottom-0 left-0 right-0 px-2 py-1.5" style={{ background: 'linear-gradient(to top,rgba(0,0,0,0.7),transparent)' }}>
                   <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '10px', color: '#faf6f4', textAlign: 'center' }}>
-                    {lang === 'fr' ? hs.nameFr : hs.nameAr}
+                    {tl(lang, { fr: hs.nameFr, ar: hs.nameAr })}
                   </p>
                 </div>
               </button>
@@ -622,14 +622,14 @@ export default function VirtualHairTryOn() {
             <div className="flex items-center gap-2 mb-2">
               <Droplets size={13} color="#d4a5a5" />
               <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8a8a8a' }}>
-                {lang === 'fr' ? 'COULEUR' : 'اللون'}
+                {tl(lang, { fr: 'COULEUR', ar: 'اللون' })}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
               {hairColors.map(c => (
-                <button key={c.hex} onClick={() => setSelectedColor(c)} className="flex flex-col items-center gap-1" style={{ background: 'none', border: 'none', cursor: 'pointer', transform: selectedColor.hex === c.hex ? 'scale(1.12)' : 'scale(1)' }} title={lang === 'fr' ? c.nameFr : c.nameAr}>
+                <button key={c.hex} onClick={() => setSelectedColor(c)} className="flex flex-col items-center gap-1" style={{ background: 'none', border: 'none', cursor: 'pointer', transform: selectedColor.hex === c.hex ? 'scale(1.12)' : 'scale(1)' }} title={tl(lang, { fr: c.nameFr, ar: c.nameAr })}>
                   <div className="rounded-full" style={{ width: '32px', height: '32px', backgroundColor: c.hex, boxShadow: selectedColor.hex === c.hex ? '0 0 0 3px #d4a5a5,0 0 0 5px #0f0f0f' : '0 2px 6px rgba(0,0,0,0.3)' }} />
-                  <span style={{ fontFamily: "'Inter',sans-serif", fontSize: '8px', color: selectedColor.hex === c.hex ? '#faf6f4' : '#8a8a8a' }}>{lang === 'fr' ? c.nameFr : c.nameAr}</span>
+                  <span style={{ fontFamily: "'Inter',sans-serif", fontSize: '8px', color: selectedColor.hex === c.hex ? '#faf6f4' : '#8a8a8a' }}>{tl(lang, { fr: c.nameFr, ar: c.nameAr })}</span>
                 </button>
               ))}
             </div>
@@ -641,8 +641,8 @@ export default function VirtualHairTryOn() {
               <img src={selectedHair.image} alt="" className="w-full h-full object-cover" style={{ filter: selectedColor.hex !== '#0a0a0a' ? getColorFilter(selectedColor.hex) : 'none' }} loading="lazy" />
             </div>
             <div>
-              <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '13px', color: '#faf6f4' }}>{lang === 'fr' ? selectedHair.nameFr : selectedHair.nameAr}</p>
-              <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '11px', color: '#8a8a8a' }}>{lang === 'fr' ? selectedColor.nameFr : selectedColor.nameAr}</p>
+              <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '13px', color: '#faf6f4' }}>{tl(lang, { fr: selectedHair.nameFr, ar: selectedHair.nameAr })}</p>
+              <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '11px', color: '#8a8a8a' }}>{tl(lang, { fr: selectedColor.nameFr, ar: selectedColor.nameAr })}</p>
             </div>
           </div>
         </div>

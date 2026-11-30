@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { ChevronRight, MessageCircle } from 'lucide-react';
 import Footer from '../sections/Footer';
 
@@ -261,24 +261,30 @@ export default function Accessoires() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const t = {
-    overline: lang === 'fr' ? 'POSE, SOIN & RANGEMENT' : 'التركيب والعناية والحفظ',
-    title: lang === 'fr' ? 'Accessoires' : 'إكسسوارات',
-    intro: lang === 'fr'
-      ? 'Tout ce qui entoure la pièce : ce qui la fixe, ce qui la retire, ce qui la lave, ce qui la range. Dites-nous ce qu’il vous faut, nous vous indiquons le prix avec votre commande.'
-      : 'كل ما يحيط بالقطعة: ما يثبّتها، وما يفكّها، وما يغسلها، وما يحفظها. قولي لنا وش تحتاجين، ونعطيكِ السعر مع طلبكِ.',
-    onRequest: lang === 'fr' ? 'Prix sur demande' : 'السعر عند الطلب',
-    withOrder: lang === 'fr' ? 'Communiqué avec votre commande' : 'يُحدَّد مع طلبكِ',
-    ask: lang === 'fr' ? 'Demander le prix' : 'اسألي عن السعر',
-    note: lang === 'fr'
-      ? 'Le prix dépend de la quantité et du format, c’est pourquoi il n’est pas affiché ici. Écrivez-nous et vous l’avez tout de suite.'
-      : 'السعر يختلف حسب الكمية والحجم، ولهذا ما هو معروض هنا. راسلينا ويوصلكِ على طول.',
+    overline: tl(lang, { fr: 'POSE, SOIN & RANGEMENT', ar: 'التركيب والعناية والحفظ' }),
+    title: tl(lang, { fr: 'Accessoires', ar: 'إكسسوارات' }),
+    intro: tl(lang, {
+    fr: 'Tout ce qui entoure la pièce : ce qui la fixe, ce qui la retire, ce qui la lave, ce qui la range. Dites-nous ce qu’il vous faut, nous vous indiquons le prix avec votre commande.',
+    ar: 'كل ما يحيط بالقطعة: ما يثبّتها، وما يفكّها، وما يغسلها، وما يحفظها. قولي لنا وش تحتاجين، ونعطيكِ السعر مع طلبكِ.',
+  }),
+    onRequest: tl(lang, { fr: 'Prix sur demande', ar: 'السعر عند الطلب' }),
+    withOrder: tl(lang, { fr: 'Communiqué avec votre commande', ar: 'يُحدَّد مع طلبكِ' }),
+    ask: tl(lang, { fr: 'Demander le prix', ar: 'اسألي عن السعر' }),
+    note: tl(lang, {
+    fr: 'Le prix dépend de la quantité et du format, c’est pourquoi il n’est pas affiché ici. Écrivez-nous et vous l’avez tout de suite.',
+    ar: 'السعر يختلف حسب الكمية والحجم، ولهذا ما هو معروض هنا. راسلينا ويوصلكِ على طول.',
+  }),
   };
 
   const waLink = (item: Item) => {
-    const name = lang === 'fr' ? item.nameFr : item.nameAr;
-    const msg = lang === 'fr'
-      ? `Bonjour, je voudrais connaître le prix de : ${name}`
-      : `السلام عليكم، أبغى أعرف سعر: ${name}`;
+    const name = tl(lang, { fr: item.nameFr, ar: item.nameAr });
+    const msg = tl(lang, {
+    fr: `Bonjour, je voudrais connaître le prix de : ${name}`,
+    tr: `Merhaba, şunun fiyatını öğrenmek istiyorum: ${name}`,
+    ru: `Здравствуйте, хотела бы узнать цену: ${name}`,
+    de: `Hallo, ich möchte den Preis erfahren von: ${name}`,
+    ar: `السلام عليكم، أبغى أعرف سعر: ${name}`,
+  });
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   };
 
@@ -292,10 +298,10 @@ export default function Accessoires() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-2">
         <div className="flex items-center gap-2 text-xs flex-wrap" style={{ color: 'var(--tb-text-muted)' }}>
           <button onClick={() => navigate('/')} className="hover:text-[#d4a5a5] transition-colors">
-            {lang === 'fr' ? 'Home' : 'الرئيسية'}
+            {tl(lang, { fr: 'Home', ar: 'الرئيسية' })}
           </button>
           <ChevronRight size={12} style={{ transform: isRTL ? 'rotate(180deg)' : undefined }} />
-          <span>{lang === 'fr' ? 'Cheveux' : 'الشعر'}</span>
+          <span>{tl(lang, { fr: 'Cheveux', ar: 'الشعر' })}</span>
           <ChevronRight size={12} style={{ transform: isRTL ? 'rotate(180deg)' : undefined }} />
           <span style={{ color: 'var(--tb-text)' }}>{t.title}</span>
         </div>
@@ -341,7 +347,7 @@ export default function Accessoires() {
               <div className="tb-sheen relative overflow-hidden" style={{ aspectRatio: '1 / 1' }}>
                 <img
                   src={item.image}
-                  alt={lang === 'fr' ? item.nameFr : item.nameAr}
+                  alt={tl(lang, { fr: item.nameFr, ar: item.nameAr })}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -355,13 +361,13 @@ export default function Accessoires() {
                     lineHeight: 1.3, color: 'var(--tb-text)', marginBottom: '8px',
                   }}
                 >
-                  {lang === 'fr' ? item.nameFr : item.nameAr}
+                  {tl(lang, { fr: item.nameFr, ar: item.nameAr })}
                 </h2>
                 <p
                   className="flex-1"
                   style={{ fontSize: '14px', lineHeight: 1.65, color: 'var(--tb-text-secondary)', marginBottom: '16px' }}
                 >
-                  {lang === 'fr' ? item.descFr : item.descAr}
+                  {tl(lang, { fr: item.descFr, ar: item.descAr })}
                 </p>
 
                 <div

@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { X, Trash2 } from 'lucide-react';
 
@@ -19,6 +19,8 @@ interface CartDrawerProps {
 }
 
 const hairTypeNames: Record<string, { fr: string; ar: string }> = {
+  /* These four words are in the shared dictionary, so tl fills in the other
+     languages from the French. */
   straight: { fr: 'Lisses', ar: 'الناعم' },
   wavy: { fr: 'Ondul\u00e9s', ar: 'المموج' },
   curly: { fr: 'Boucl\u00e9s', ar: 'المجعد' },
@@ -65,7 +67,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                 color: 'var(--tb-text)',
               }}
             >
-              {lang === 'fr' ? 'Votre Panier' : 'سلتكِ'}
+              {tl(lang, { fr: 'Votre Panier', ar: 'سلتكِ' })}
             </h2>
             <button
               onClick={onClose}
@@ -88,7 +90,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                     marginBottom: '24px',
                   }}
                 >
-                  {lang === 'fr' ? 'Votre panier est vide' : 'سلتكِ فارغة'}
+                  {tl(lang, { fr: 'Votre panier est vide', ar: 'سلتكِ فارغة' })}
                 </p>
                 <button
                   onClick={onClose}
@@ -105,11 +107,11 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                     letterSpacing: '0.02em',
                   }}
                 >
-                  {lang === 'fr' ? 'Continuer les achats' : 'مواصلة التسوق'}
+                  {tl(lang, { fr: 'Continuer les achats', ar: 'مواصلة التسوق' })}
                 </button>
                 <div className="mt-8">
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', color: 'var(--tb-text)', marginBottom: '4px' }}>
-                    {lang === 'fr' ? 'Vous avez un compte ?' : 'لديكِ حساب؟'}
+                    {tl(lang, { fr: 'Vous avez un compte ?', ar: 'لديكِ حساب؟' })}
                   </p>
                   <button
                     onClick={() => { onClose(); onLoginClick?.(); }}
@@ -124,11 +126,11 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                       cursor: 'pointer',
                     }}
                   >
-                    {lang === 'fr' ? 'Connectez-vous' : 'سجلي الدخول'}
+                    {tl(lang, { fr: 'Connectez-vous', ar: 'سجلي الدخول' })}
                   </button>
                   <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', color: 'var(--tb-text)' }}>
                     {' '}
-                    {lang === 'fr' ? 'pour payer plus vite.' : 'للدفع بشكل أسرع.'}
+                    {tl(lang, { fr: 'pour payer plus vite.', ar: 'للدفع بشكل أسرع.' })}
                   </span>
                 </div>
               </div>
@@ -157,7 +159,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                             color: 'var(--tb-text)',
                           }}
                         >
-                          {lang === 'fr' ? `Cheveux ${typeName.fr}` : `شعر ${typeName.ar}`}
+                          {tl(lang, { fr: 'Cheveux', ar: 'شعر' })} {tl(lang, typeName)}
                         </p>
                         <p
                           style={{
@@ -212,7 +214,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                     color: 'var(--tb-text)',
                   }}
                 >
-                  {lang === 'fr' ? 'Total' : 'المجموع'}
+                  {tl(lang, { fr: 'Total', ar: 'المجموع' })}
                 </span>
                 <span
                   style={{
@@ -248,7 +250,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                   e.currentTarget.style.backgroundColor = 'var(--tb-text)';
                 }}
               >
-                {lang === 'fr' ? 'Commander' : 'اطلبي الآن'}
+                {tl(lang, { fr: 'Commander', ar: 'اطلبي الآن' })}
               </button>
             </div>
           )}

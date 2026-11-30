@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Star } from 'lucide-react';
@@ -127,7 +127,7 @@ export default function Haircare() {
               marginBottom: '10px',
             }}
           >
-            {lang === 'fr' ? 'SOIN & STYLE' : 'العناية والأناقة'}
+            {tl(lang, { fr: 'SOIN & STYLE', ar: 'العناية والأناقة' })}
           </p>
           <h2
             style={{
@@ -139,7 +139,7 @@ export default function Haircare() {
               marginBottom: '12px',
             }}
           >
-            {lang === 'fr' ? 'Haircare & Accessoires' : 'العناية بالشعر والإكسسوارات'}
+            {tl(lang, { fr: 'Haircare & Accessoires', ar: 'العناية بالشعر والإكسسوارات' })}
           </h2>
           <p
             className="mx-auto"
@@ -152,9 +152,10 @@ export default function Haircare() {
               lineHeight: 1.6,
             }}
           >
-            {lang === 'fr'
-              ? 'Des produits professionnels et des accessoires soigneusement sélectionnés pour sublimer vos cheveux au quotidien.'
-              : 'منتجات مهنية وإكسسوارات مختارة بعناية لتجميل شعركِ يوميًا.'}
+            {tl(lang, {
+    fr: 'Des produits professionnels et des accessoires soigneusement sélectionnés pour sublimer vos cheveux au quotidien.',
+    ar: 'منتجات مهنية وإكسسوارات مختارة بعناية لتجميل شعركِ يوميًا.',
+  })}
           </p>
         </div>
 
@@ -199,7 +200,7 @@ export default function Haircare() {
               >
                 <img
                   src={p.image}
-                  alt={lang === 'fr' ? p.nameFr : p.nameAr}
+                  alt={tl(lang, { fr: p.nameFr, ar: p.nameAr })}
                   className="hc-img w-full h-full object-cover"
                   style={{ transition: 'transform 0.6s ease' }}
                   loading="lazy"
@@ -218,7 +219,7 @@ export default function Haircare() {
                     textTransform: 'uppercase',
                   }}
                 >
-                  {lang === 'fr' ? p.tagFr : p.tagAr}
+                  {tl(lang, { fr: p.tagFr, ar: p.tagAr })}
                 </span>
                 <h3
                   style={{
@@ -231,7 +232,7 @@ export default function Haircare() {
                     lineHeight: 1.3,
                   }}
                 >
-                  {lang === 'fr' ? p.nameFr : p.nameAr}
+                  {tl(lang, { fr: p.nameFr, ar: p.nameAr })}
                 </h3>
                 <div className="flex items-center gap-1 mb-2">
                   {[1, 2, 3, 4, 5].map((s) => (
@@ -250,7 +251,7 @@ export default function Haircare() {
                     color: 'var(--tb-accent-text)',
                   }}
                 >
-                  {lang === 'fr' ? 'Prix sur demande' : 'السعر عند الطلب'}
+                  {tl(lang, { fr: 'Prix sur demande', ar: 'السعر عند الطلب' })}
                 </span>
                 <button
                   onClick={() => navigate('/accessoires')}
@@ -276,7 +277,7 @@ export default function Haircare() {
                     e.currentTarget.style.backgroundColor = 'var(--tb-text)';
                   }}
                 >
-                  {lang === 'fr' ? 'Voir le produit' : 'شوفي المنتج'}
+                  {tl(lang, { fr: 'Voir le produit', ar: 'شوفي المنتج' })}
                 </button>
               </div>
             </div>

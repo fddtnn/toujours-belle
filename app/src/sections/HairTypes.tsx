@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -121,13 +121,13 @@ export default function HairTypes({ onSelectType }: HairTypesProps) {
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)'; }}
               onClick={() => onSelectType(hair.id)}>
               <div className="rounded-lg overflow-hidden mb-5" style={{ aspectRatio: '3/4', maxHeight: '320px' }}>
-                <img src={hair.image} alt={lang === 'fr' ? hair.nameFr : hair.nameAr} className="w-full h-full object-cover" loading="lazy" />
+                <img src={hair.image} alt={tl(lang, { fr: hair.nameFr, ar: hair.nameAr })} className="w-full h-full object-cover" loading="lazy" />
               </div>
               <h3 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: '1.5rem', color: 'var(--tb-text)', marginBottom: '8px' }}>
-                {lang === 'fr' ? hair.nameFr : hair.nameAr}
+                {tl(lang, { fr: hair.nameFr, ar: hair.nameAr })}
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '14px', lineHeight: 1.5, color: 'var(--tb-text-secondary)', marginBottom: '12px' }}>
-                {lang === 'fr' ? hair.descFr : hair.descAr}
+                {tl(lang, { fr: hair.descFr, ar: hair.descAr })}
               </p>
               <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.08em', color: 'var(--tb-accent-text)' }}>
                 {isRTL ? '← ' : ''}{t({ fr: 'Voir plus', ar: 'المزيد' })}{!isRTL ? ' →' : ''}

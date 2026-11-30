@@ -1,4 +1,4 @@
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { Truck, ShieldCheck } from 'lucide-react';
 
 const items = [
@@ -34,7 +34,7 @@ export default function TrustBar() {
               color: 'var(--tb-text-secondary)',
             }}
           >
-            {lang === 'fr' ? item.labelFr : item.labelAr}
+            {tl(lang, { fr: item.labelFr, ar: item.labelAr })}
           </span>
         </div>
       ))}

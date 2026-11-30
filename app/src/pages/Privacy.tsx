@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { ChevronRight } from 'lucide-react';
 import Footer from '../sections/Footer';
 
@@ -180,11 +180,11 @@ export default function Privacy() {
       <div className="max-w-4xl mx-auto px-6 pt-28 pb-2">
         <div className="flex items-center gap-2 text-xs flex-wrap" style={{ color: 'var(--tb-text-muted)' }}>
           <button onClick={() => navigate('/')} className="hover:text-[#d4a5a5] transition-colors">
-            {lang === 'fr' ? 'Home' : 'الرئيسية'}
+            {tl(lang, { fr: 'Home', ar: 'الرئيسية' })}
           </button>
           <ChevronRight size={12} style={{ transform: isRTL ? 'rotate(180deg)' : undefined }} />
           <span style={{ color: 'var(--tb-text)' }}>
-            {lang === 'fr' ? 'Confidentialité' : 'الخصوصية'}
+            {tl(lang, { fr: 'Confidentialité', ar: 'الخصوصية' })}
           </span>
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function Privacy() {
             color: 'var(--tb-accent-text)', marginBottom: '12px',
           }}
         >
-          {lang === 'fr' ? 'VOS DONNÉES' : 'بياناتكِ'}
+          {tl(lang, { fr: 'VOS DONNÉES', ar: 'بياناتكِ' })}
         </p>
         <h1
           style={{
@@ -205,7 +205,7 @@ export default function Privacy() {
             fontWeight: 400, color: 'var(--tb-text)', lineHeight: 1.15, marginBottom: '16px',
           }}
         >
-          {lang === 'fr' ? 'Politique de confidentialité' : 'سياسة الخصوصية'}
+          {tl(lang, { fr: 'Politique de confidentialité', ar: 'سياسة الخصوصية' })}
         </h1>
         <p
           style={{
@@ -213,9 +213,10 @@ export default function Privacy() {
             color: 'var(--tb-text-secondary)', maxWidth: '62ch',
           }}
         >
-          {lang === 'fr'
-            ? 'Ce que nous collectons, pourquoi, et ce que nous ne faisons pas. Écrit en clair, sans formules creuses.'
-            : 'ما الذي نجمعه، ولماذا، وما الذي لا نفعله. مكتوبة بوضوح وبدون عبارات فارغة.'}
+          {tl(lang, {
+    fr: 'Ce que nous collectons, pourquoi, et ce que nous ne faisons pas. Écrit en clair, sans formules creuses.',
+    ar: 'ما الذي نجمعه، ولماذا، وما الذي لا نفعله. مكتوبة بوضوح وبدون عبارات فارغة.',
+  })}
         </p>
       </div>
 
@@ -232,10 +233,10 @@ export default function Privacy() {
                   color: 'var(--tb-text)', marginBottom: '12px',
                 }}
               >
-                {lang === 'fr' ? sec.fr : sec.ar}
+                {tl(lang, { fr: sec.fr, ar: sec.ar })}
               </h2>
               <ul className="space-y-3">
-                {(lang === 'fr' ? sec.bodyFr : sec.bodyAr).map((line, j) => (
+                {(tl(lang, { fr: sec.bodyFr, ar: sec.bodyAr })).map((line, j) => (
                   <li key={j} className="flex gap-3">
                     <span
                       aria-hidden="true"
@@ -260,7 +261,7 @@ export default function Privacy() {
             fontSize: '13px', color: 'var(--tb-text-muted)',
           }}
         >
-          {lang === 'fr' ? UPDATED_FR : UPDATED_AR} · www.toujours-belle.com
+          {tl(lang, { fr: UPDATED_FR, ar: UPDATED_AR })} · www.toujours-belle.com
         </p>
       </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Users, Award, Leaf, Star } from 'lucide-react';
@@ -35,9 +35,9 @@ export default function TrustStrip() {
           },
           onUpdate: () => {
             if (stat.isDecimal) {
-              el.textContent = obj.val.toFixed(1) + (lang === 'fr' ? stat.suffix : stat.suffixAr);
+              el.textContent = obj.val.toFixed(1) + (tl(lang, { fr: stat.suffix, ar: stat.suffixAr }));
             } else {
-              el.textContent = Math.floor(obj.val) + (lang === 'fr' ? stat.suffix : stat.suffixAr);
+              el.textContent = Math.floor(obj.val) + (tl(lang, { fr: stat.suffix, ar: stat.suffixAr }));
             }
           },
         });
@@ -63,10 +63,10 @@ export default function TrustStrip() {
                   lineHeight: 1.2,
                 }}
               >
-                0{lang === 'fr' ? stat.suffix : stat.suffixAr}
+                0{tl(lang, { fr: stat.suffix, ar: stat.suffixAr })}
               </span>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '13px', color: 'var(--tb-text-secondary)', marginTop: '4px' }}>
-                {lang === 'fr' ? stat.labelFr : stat.labelAr}
+                {tl(lang, { fr: stat.labelFr, ar: stat.labelAr })}
               </p>
             </div>
           ))}

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -59,14 +59,14 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
               <div className="overflow-hidden flex items-center justify-center" style={{ aspectRatio: '1/1.2', backgroundColor: '#f5ece8' }}>
-                <img src={p.image} alt={lang === 'fr' ? p.nameFr : p.nameAr} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <img src={p.image} alt={tl(lang, { fr: p.nameFr, ar: p.nameAr })} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               </div>
               <div className="p-4">
-                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: 'var(--tb-accent-text)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{lang === 'fr' ? p.typeFr : p.typeAr}</span>
-                <h3 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '14px', color: 'var(--tb-text)', marginTop: '4px', marginBottom: '6px' }}>{lang === 'fr' ? p.nameFr : p.nameAr}</h3>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: 'var(--tb-accent-text)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{tl(lang, { fr: p.typeFr, ar: p.typeAr })}</span>
+                <h3 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '14px', color: 'var(--tb-text)', marginTop: '4px', marginBottom: '6px' }}>{tl(lang, { fr: p.nameFr, ar: p.nameAr })}</h3>
                 <div className="flex items-center gap-1 mb-2">{[1,2,3,4,5].map(s => <Star key={s} size={12} fill="#d4a5a5" color="#d4a5a5" />)}</div>
                 <div className="flex items-center justify-between">
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px', color: 'var(--tb-accent-text)' }}>{t({ fr: `À partir de ${money(p.price)}`, ar: `ابتداءً من ${money(p.price)}` })}</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px', color: 'var(--tb-accent-text)' }}>{t({ fr: `À partir de ${money(p.price)}`, ar: `ابتداءً من ${money(p.price)}`, tr: `${money(p.price)} başlangıç`, ru: `от ${money(p.price)}`, de: `ab ${money(p.price)}` })}</span>
                 </div>
                 <button onClick={() => onSelectType(p.type)} className="w-full mt-3 py-2.5 rounded-lg transition-colors duration-300" style={{ backgroundColor: 'var(--tb-text)', color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', border: 'none', cursor: 'pointer' }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d4a5a5'; e.currentTarget.style.color = 'var(--tb-text)'; }}

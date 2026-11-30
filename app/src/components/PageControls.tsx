@@ -1,14 +1,15 @@
 import { useLocation } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon } from 'lucide-react';
 import CurrencySwitcher from './CurrencySwitcher';
+import LanguageSwitcher from './LanguageSwitcher';
 
-/* Language + theme toggles for pages that don't render <Navigation>.
-   The nav bar only exists on the home page, so on every other route these
-   two controls were unreachable. Rendered globally from App, hidden on "/". */
+/* Language, currency and theme controls for pages that don't render
+   <Navigation>. The nav bar only exists on the home page, so on every other
+   route these would be unreachable. Rendered globally from App, hidden on "/". */
 export default function PageControls() {
-  const { lang, toggleLang, isRTL } = useLanguage();
+  const { lang, isRTL } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
 
@@ -44,15 +45,7 @@ export default function PageControls() {
         flexDirection: isRTL ? 'row-reverse' : 'row',
       }}
     >
-      <button
-        onClick={toggleLang}
-        style={btn}
-        onMouseEnter={(e) => { e.currentTarget.style.color = '#d4a5a5'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--tb-text)'; }}
-        aria-label={lang === 'fr' ? 'Passer en arabe' : 'التبديل إلى الفرنسية'}
-      >
-        {lang === 'fr' ? 'AR' : 'FR'}
-      </button>
+      <LanguageSwitcher />
       <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
       <CurrencySwitcher />
       <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
@@ -61,7 +54,7 @@ export default function PageControls() {
         style={btn}
         onMouseEnter={(e) => { e.currentTarget.style.color = '#d4a5a5'; }}
         onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--tb-text)'; }}
-        aria-label={lang === 'fr' ? 'Changer de thème' : 'تغيير المظهر'}
+        aria-label={tl(lang, { fr: 'Changer de thème', ar: 'تغيير المظهر' })}
       >
         {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </button>

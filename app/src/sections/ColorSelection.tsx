@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -313,7 +313,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
               marginBottom: '16px',
             }}
           >
-            {lang === 'fr' ? 'PALETTE DE COULEURS' : 'لوحة الألوان'}
+            {tl(lang, { fr: 'PALETTE DE COULEURS', ar: 'لوحة الألوان' })}
           </p>
 
           <h2
@@ -326,7 +326,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
               marginBottom: '12px',
             }}
           >
-            {lang === 'fr' ? 'Choisissez Votre Teinte' : 'اختاري لونكِ'}
+            {tl(lang, { fr: 'Choisissez Votre Teinte', ar: 'اختاري لونكِ' })}
           </h2>
 
           <p
@@ -340,9 +340,10 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
               lineHeight: 1.6,
             }}
           >
-            {lang === 'fr'
-              ? 'Explorez nos 8 familles de couleurs et trouvez la teinte parfaite pour vous.'
-              : 'استكشفي عائلاتنا الثماني من الألوان واعثري على الظل المثالي لكِ.'}
+            {tl(lang, {
+    fr: 'Explorez nos 8 familles de couleurs et trouvez la teinte parfaite pour vous.',
+    ar: 'استكشفي عائلاتنا الثماني من الألوان واعثري على الظل المثالي لكِ.',
+  })}
           </p>
         </div>
       </div>
@@ -405,7 +406,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
                 >
                   <img
                     src={cat.image}
-                    alt={lang === 'fr' ? cat.labelFr : cat.labelAr}
+                    alt={tl(lang, { fr: cat.labelFr, ar: cat.labelAr })}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
@@ -422,7 +423,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {lang === 'fr' ? cat.labelFr : cat.labelAr}
+                  {tl(lang, { fr: cat.labelFr, ar: cat.labelAr })}
                 </span>
               </button>
             );
@@ -476,7 +477,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
               >
                 <img
                   src={shade.image || currentCategory.image}
-                  alt={lang === 'fr' ? shade.nameFr : shade.nameAr}
+                  alt={tl(lang, { fr: shade.nameFr, ar: shade.nameAr })}
                   className="shade-img w-full h-full object-cover"
                   style={{
                     transition: 'transform 0.6s ease',
@@ -516,9 +517,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
                     marginBottom: '12px',
                   }}
                 >
-                  {lang === 'fr'
-                    ? `${shade.nameFr} (${shade.code})`
-                    : `${shade.nameAr} (${shade.code})`}
+                  {tl(lang, { fr: shade.nameFr, ar: shade.nameAr })} ({shade.code})
                 </p>
 
                 <button
@@ -549,9 +548,10 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
                     e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
-                  {lang === 'fr'
-                    ? 'Voir les Produits'
-                    : 'عرض المنتجات'}
+                  {tl(lang, {
+    fr: 'Voir les Produits',
+    ar: 'عرض المنتجات',
+  })}
                 </button>
               </div>
             </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl, type Lang } from '../context/LanguageContext';
 import { Sparkles, ChevronDown, ArrowLeft, Home } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -78,7 +78,7 @@ function FAQItemComponent({ item, isOpen, onToggle, lang }: {
   item: FAQItem;
   isOpen: boolean;
   onToggle: () => void;
-  lang: string;
+  lang: Lang;
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -100,7 +100,7 @@ function FAQItemComponent({ item, isOpen, onToggle, lang }: {
             paddingRight: '16px',
           }}
         >
-          {lang === 'fr' ? item.questionFr : item.questionAr}
+          {tl(lang, { fr: item.questionFr, ar: item.questionAr })}
         </span>
         <ChevronDown
           size={20}
@@ -127,7 +127,7 @@ function FAQItemComponent({ item, isOpen, onToggle, lang }: {
             color: 'var(--tb-text-muted)',
           }}
         >
-          {lang === 'fr' ? item.answerFr : item.answerAr}
+          {tl(lang, { fr: item.answerFr, ar: item.answerAr })}
         </p>
       </div>
     </div>
@@ -170,7 +170,7 @@ export default function FAQ() {
         >
           <ArrowLeft size={20} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 500 }}>
-            {lang === 'fr' ? 'Retour' : 'رجوع'}
+            {tl(lang, { fr: 'Retour', ar: 'رجوع' })}
           </span>
         </button>
 
@@ -202,7 +202,7 @@ export default function FAQ() {
                 marginBottom: '16px',
               }}
             >
-              {lang === 'fr' ? 'QUESTIONS FR\u00c9QUENTES' : 'الأسئلة الشائعة'}
+              {tl(lang, { fr: 'QUESTIONS FR\u00c9QUENTES', ar: 'الأسئلة الشائعة' })}
             </p>
             <h1
               style={{
@@ -214,7 +214,7 @@ export default function FAQ() {
                 marginBottom: '12px',
               }}
             >
-              {lang === 'fr' ? 'FAQ' : 'الأسئلة الشائعة'}
+              {tl(lang, { fr: 'FAQ', ar: 'الأسئلة الشائعة' })}
             </h1>
             <p
               style={{
@@ -224,9 +224,10 @@ export default function FAQ() {
                 lineHeight: 1.6,
               }}
             >
-              {lang === 'fr'
-                ? 'Trouvez les r\u00e9ponses aux questions les plus fr\u00e9quentes sur nos produits et services.'
-                : 'اعثري على إجابات لأكثر الأسئلة شيوعًا حول منتجاتنا وخدماتنا.'}
+              {tl(lang, {
+    fr: 'Trouvez les r\u00e9ponses aux questions les plus fr\u00e9quentes sur nos produits et services.',
+    ar: 'اعثري على إجابات لأكثر الأسئلة شيوعًا حول منتجاتنا وخدماتنا.',
+  })}
             </p>
           </div>
 
@@ -251,9 +252,10 @@ export default function FAQ() {
                 marginBottom: '16px',
               }}
             >
-              {lang === 'fr'
-                ? 'Vous ne trouvez pas la r\u00e9ponse \u00e0 votre question ?'
-                : 'لم تجدي إجابة على سؤالكِ؟'}
+              {tl(lang, {
+    fr: 'Vous ne trouvez pas la r\u00e9ponse \u00e0 votre question ?',
+    ar: 'لم تجدي إجابة على سؤالكِ؟',
+  })}
             </p>
             <a
               href="mailto:contact@toujoursbelle.com"
@@ -280,7 +282,7 @@ export default function FAQ() {
                 e.currentTarget.style.color = 'var(--tb-bg)';
               }}
             >
-              {lang === 'fr' ? 'Contactez-nous' : 'تواصلي معنا'}
+              {tl(lang, { fr: 'Contactez-nous', ar: 'تواصلي معنا' })}
             </a>
           </div>
         </div>

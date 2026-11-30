@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail, Phone } from 'lucide-react';
@@ -38,18 +38,18 @@ export default function Footer() {
       {/* Newsletter */}
       <div ref={newsletterRef} style={{ backgroundColor: '#1a1a1a', padding: '100px 40px', textAlign: 'center' }}>
         <h2 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', color: '#faf6f4', marginBottom: '12px' }}>
-          {lang === 'fr' ? 'Rejoignez Notre Communauté' : 'انضمي إلى مجتمعنا'}
+          {tl(lang, { fr: 'Rejoignez Notre Communauté', ar: 'انضمي إلى مجتمعنا' })}
         </h2>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', color: '#d4a5a5', marginBottom: '8px' }}>
-          {lang === 'fr' ? '10% de réduction sur votre première commande' : 'خصم 10٪ على طلبكِ الأول'}
+          {tl(lang, { fr: '10% de réduction sur votre première commande', ar: 'خصم 10٪ على طلبكِ الأول' })}
         </p>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: '#8a8a8a', maxWidth: '480px', margin: '0 auto 28px', lineHeight: 1.6 }}>
-          {lang === 'fr' ? 'Inscrivez-vous pour recevoir nos offres exclusives et découvrir nos nouvelles collections.' : 'سجلي للحصول على عروضنا الحصرية واكتشاف مجموعاتنا الجديدة.'}
+          {tl(lang, { fr: 'Inscrivez-vous pour recevoir nos offres exclusives et découvrir nos nouvelles collections.', ar: 'سجلي للحصول على عروضنا الحصرية واكتشاف مجموعاتنا الجديدة.' })}
         </p>
 
         {subscribed ? (
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '14px', color: 'var(--tb-accent-text)' }}>
-            {lang === 'fr' ? 'Merci ! Vérifiez votre email ✓' : 'شكرًا! تحققي من بريدكِ ✓'}
+            {tl(lang, { fr: 'Merci ! Vérifiez votre email ✓', ar: 'شكرًا! تحققي من بريدكِ ✓' })}
           </p>
         ) : (
           <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -57,7 +57,7 @@ export default function Footer() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={lang === 'fr' ? 'Votre adresse email' : 'بريدكِ الإلكتروني'}
+              placeholder={tl(lang, { fr: 'Votre adresse email', ar: 'بريدكِ الإلكتروني' })}
               required
               style={{
                 width: '100%', maxWidth: '320px', padding: '14px 24px', borderRadius: '100px',
@@ -75,12 +75,12 @@ export default function Footer() {
               }}
               className="hover:brightness-110"
             >
-              {lang === 'fr' ? "S'inscrire" : 'اشتركي'}
+              {tl(lang, { fr: "S'inscrire", ar: 'اشتركي' })}
             </button>
           </form>
         )}
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#8a8a8a', marginTop: '12px' }}>
-          {lang === 'fr' ? 'Nous respectons votre vie privée. Désabonnement en un clic.' : 'نحترم خصوصيتكِ. يمكنكِ إلغاء الاشتراك بنقرة واحدة.'}
+          {tl(lang, { fr: 'Nous respectons votre vie privée. Désabonnement en un clic.', ar: 'نحترم خصوصيتكِ. يمكنكِ إلغاء الاشتراك بنقرة واحدة.' })}
         </p>
       </div>
 
@@ -113,7 +113,7 @@ export default function Footer() {
             {/* Boutique */}
             <div>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text)', marginBottom: '16px' }}>
-                {lang === 'fr' ? 'Boutique' : 'المتجر'}
+                {tl(lang, { fr: 'Boutique', ar: 'المتجر' })}
               </p>
               <ul className="space-y-2">
                 {[
@@ -125,7 +125,7 @@ export default function Footer() {
                 ].map((link) => (
                   <li key={link.fr}>
                     <a href={link.href} onClick={(e) => { e.preventDefault(); document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none' }}>
-                      {lang === 'fr' ? link.fr : link.ar}
+                      {tl(lang, { fr: link.fr, ar: link.ar })}
                     </a>
                   </li>
                 ))}
@@ -135,7 +135,7 @@ export default function Footer() {
             {/* Informations */}
             <div>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text)', marginBottom: '16px' }}>
-                {lang === 'fr' ? 'Informations' : 'معلومات'}
+                {tl(lang, { fr: 'Informations', ar: 'معلومات' })}
               </p>
               <ul className="space-y-2">
                 {[
@@ -147,7 +147,7 @@ export default function Footer() {
                 ].map((link) => (
                   <li key={link.fr}>
                     <a href={link.href} onClick={(e) => { e.preventDefault(); if (link.href.startsWith('/')) navigate(link.href); else document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none', cursor: 'pointer' }}>
-                      {lang === 'fr' ? link.fr : link.ar}
+                      {tl(lang, { fr: link.fr, ar: link.ar })}
                     </a>
                   </li>
                 ))}
@@ -157,7 +157,7 @@ export default function Footer() {
             {/* Aide */}
             <div>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text)', marginBottom: '16px' }}>
-                {lang === 'fr' ? 'Aide' : 'مساعدة'}
+                {tl(lang, { fr: 'Aide', ar: 'مساعدة' })}
               </p>
               <ul className="space-y-2">
                 {[
@@ -169,7 +169,7 @@ export default function Footer() {
                 ].map((link) => (
                   <li key={link.fr}>
                     <a href={link.href || '#'} onClick={(e) => { e.preventDefault(); if (link.href?.startsWith('/')) navigate(link.href); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none', cursor: link.href ? 'pointer' : 'default' }}>
-                      {lang === 'fr' ? link.fr : link.ar}
+                      {tl(lang, { fr: link.fr, ar: link.ar })}
                     </a>
                   </li>
                 ))}
@@ -179,7 +179,7 @@ export default function Footer() {
             {/* Contact */}
             <div>
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text)', marginBottom: '16px' }}>
-                {lang === 'fr' ? 'Contact' : 'تواصل'}
+                {tl(lang, { fr: 'Contact', ar: 'تواصل' })}
               </p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
@@ -201,7 +201,7 @@ export default function Footer() {
           {/* Bottom Bar */}
           <div className="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors duration-500" style={{ borderTop: '1px solid var(--tb-border)', flexDirection: isRTL ? 'row-reverse' : undefined }}>
             <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)' }}>
-              © {new Date().getFullYear()} Toujours Belle. {lang === 'fr' ? 'Tous droits réservés.' : 'جميع الحقوق محفوظة.'}
+              © {new Date().getFullYear()} Toujours Belle. {tl(lang, { fr: 'Tous droits réservés.', ar: 'جميع الحقوق محفوظة.' })}
             </p>
             {/* Payment Methods */}
             <img
@@ -211,8 +211,8 @@ export default function Footer() {
               style={{ display: 'block' }}
             loading="lazy" />
             <div className="flex items-center gap-4" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}>{lang === 'fr' ? 'Conditions' : 'الشروط'}</span>
-              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}>{lang === 'fr' ? 'Confidentialité' : 'الخصوصية'}</span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}>{tl(lang, { fr: 'Conditions', ar: 'الشروط' })}</span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}>{tl(lang, { fr: 'Confidentialité', ar: 'الخصوصية' })}</span>
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { Sparkles, ArrowLeft, AlertTriangle } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -165,7 +165,7 @@ export default function Conditions() {
         >
           <ArrowLeft size={20} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 500 }}>
-            {lang === 'fr' ? 'Retour' : 'رجوع'}
+            {tl(lang, { fr: 'Retour', ar: 'رجوع' })}
           </span>
         </button>
 
@@ -197,7 +197,7 @@ export default function Conditions() {
                 marginBottom: '16px',
               }}
             >
-              {lang === 'fr' ? 'INFORMATIONS L\u00c9GALES' : 'المعلومات القانونية'}
+              {tl(lang, { fr: 'INFORMATIONS L\u00c9GALES', ar: 'المعلومات القانونية' })}
             </p>
             <h1
               style={{
@@ -209,7 +209,7 @@ export default function Conditions() {
                 marginBottom: '12px',
               }}
             >
-              {lang === 'fr' ? 'Conditions G\u00e9n\u00e9rales' : 'الشروط العامة'}
+              {tl(lang, { fr: 'Conditions G\u00e9n\u00e9rales', ar: 'الشروط العامة' })}
             </h1>
             <p
               style={{
@@ -219,9 +219,10 @@ export default function Conditions() {
                 lineHeight: 1.6,
               }}
             >
-              {lang === 'fr'
-                ? 'Veuillez lire attentivement nos conditions avant de passer commande.'
-                : 'يرجى قراءة شروطنا بعناية قبل تقديم الطلب.'}
+              {tl(lang, {
+    fr: 'Veuillez lire attentivement nos conditions avant de passer commande.',
+    ar: 'يرجى قراءة شروطنا بعناية قبل تقديم الطلب.',
+  })}
             </p>
           </div>
 
@@ -242,9 +243,10 @@ export default function Conditions() {
                 lineHeight: 1.6,
               }}
             >
-              {lang === 'fr'
-                ? 'Important : Tous nos services sont payants. Aucun service (consultation, conseil, estimation) n\u2019est gratuit. Les commandes de cheveux n\u00e9cessitent un acompte de 50% non remboursable.'
-                : 'مهم: جميع خدماتنا مدفوعة. لا توجد خدمة (استشارة، نصيحة، تقدير) مجانية. تتطلب طلبات الشعر دفعة أولى بنسبة 50٪ غير قابلة للاسترداد.'}
+              {tl(lang, {
+    fr: 'Important : Tous nos services sont payants. Aucun service (consultation, conseil, estimation) n\u2019est gratuit. Les commandes de cheveux n\u00e9cessitent un acompte de 50% non remboursable.',
+    ar: 'مهم: جميع خدماتنا مدفوعة. لا توجد خدمة (استشارة، نصيحة، تقدير) مجانية. تتطلب طلبات الشعر دفعة أولى بنسبة 50٪ غير قابلة للاسترداد.',
+  })}
             </p>
           </div>
 
@@ -265,10 +267,10 @@ export default function Conditions() {
                     marginBottom: '16px',
                   }}
                 >
-                  {lang === 'fr' ? section.titleFr : section.titleAr}
+                  {tl(lang, { fr: section.titleFr, ar: section.titleAr })}
                 </h2>
                 <ul className="space-y-3">
-                  {(lang === 'fr' ? section.itemsFr : section.itemsAr).map((item, i) => (
+                  {(tl(lang, { fr: section.itemsFr, ar: section.itemsAr })).map((item, i) => (
                     <li
                       key={i}
                       className="flex items-start gap-3"
@@ -309,9 +311,10 @@ export default function Conditions() {
                 lineHeight: 1.6,
               }}
             >
-              {lang === 'fr'
-                ? 'Pour toute question concernant nos conditions g\u00e9n\u00e9rales, veuillez nous contacter \u00e0 contact@toujoursbelle.com'
-                : 'لأي استفسار حول شروطنا العامة، يرجى التواصل معنا على contact@toujoursbelle.com'}
+              {tl(lang, {
+    fr: 'Pour toute question concernant nos conditions g\u00e9n\u00e9rales, veuillez nous contacter \u00e0 contact@toujoursbelle.com',
+    ar: 'لأي استفسار حول شروطنا العامة، يرجى التواصل معنا على contact@toujoursbelle.com',
+  })}
             </p>
           </div>
         </div>

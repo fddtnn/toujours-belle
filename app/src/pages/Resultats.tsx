@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { ChevronRight, ChevronLeft, X } from 'lucide-react';
 import Footer from '../sections/Footer';
 
@@ -43,20 +43,25 @@ export default function Resultats() {
   }, [open, close, step, isRTL]);
 
   const t = {
-    overline: lang === 'fr' ? 'TRANSFORMATIONS' : 'تحوّلات',
-    title: lang === 'fr' ? 'Résultats' : 'النتائج',
-    intro: lang === 'fr'
-      ? 'Des poses réalisées dans notre salon, photographiées avant et après. Chaque pièce est choisie, coupée et ajustée sur place, sans retouche sur les photos.'
-      : 'تركيبات تمّت في صالوننا، مصوّرة قبل وبعد. كل قطعة تُختار وتُقصّ وتُضبط في المكان، وبدون أي تعديل على الصور.',
-    count: lang === 'fr' ? `${RESULTS.length} transformations` : `${RESULTS.length} تحوّل`,
-    badge: lang === 'fr' ? 'Avant / Après' : 'قبل / بعد',
-    cta: lang === 'fr' ? 'Prendre rendez-vous' : 'احجزي موعد',
-    closeLabel: lang === 'fr' ? 'Fermer' : 'إغلاق',
-    prevLabel: lang === 'fr' ? 'Précédent' : 'السابق',
-    nextLabel: lang === 'fr' ? 'Suivant' : 'التالي',
-    alt: (i: number) => lang === 'fr'
-      ? `Transformation ${i} : cliente avant et après la pose en salon`
-      : `تحوّل ${i}: الزبونة قبل وبعد التركيب في الصالون`,
+    overline: tl(lang, { fr: 'TRANSFORMATIONS', ar: 'تحوّلات' }),
+    title: tl(lang, { fr: 'Résultats', ar: 'النتائج' }),
+    intro: tl(lang, {
+    fr: 'Des poses réalisées dans notre salon, photographiées avant et après. Chaque pièce est choisie, coupée et ajustée sur place, sans retouche sur les photos.',
+    ar: 'تركيبات تمّت في صالوننا، مصوّرة قبل وبعد. كل قطعة تُختار وتُقصّ وتُضبط في المكان، وبدون أي تعديل على الصور.',
+  }),
+    count: tl(lang, { fr: `${RESULTS.length} transformations`, ar: `${RESULTS.length} تحوّل`, tr: `${RESULTS.length} değişim`, ru: `${RESULTS.length} преображений`, de: `${RESULTS.length} Verwandlungen` }),
+    badge: tl(lang, { fr: 'Avant / Après', ar: 'قبل / بعد' }),
+    cta: tl(lang, { fr: 'Prendre rendez-vous', ar: 'احجزي موعد' }),
+    closeLabel: tl(lang, { fr: 'Fermer', ar: 'إغلاق' }),
+    prevLabel: tl(lang, { fr: 'Précédent', ar: 'السابق' }),
+    nextLabel: tl(lang, { fr: 'Suivant', ar: 'التالي' }),
+    alt: (i: number) => tl(lang, {
+    fr: `Transformation ${i} : cliente avant et après la pose en salon`,
+    tr: `Değişim ${i}: salonda uygulama öncesi ve sonrası müşteri`,
+    ru: `Преображение ${i}: клиентка до и после работы в салоне`,
+    de: `Verwandlung ${i}: Kundin vor und nach dem Anlegen im Salon`,
+    ar: `تحوّل ${i}: الزبونة قبل وبعد التركيب في الصالون`,
+  }),
   };
 
   return (
@@ -68,7 +73,7 @@ export default function Resultats() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-2">
         <div className="flex items-center gap-2 text-xs flex-wrap" style={{ color: 'var(--tb-text-muted)' }}>
           <button onClick={() => navigate('/')} className="hover:text-[#d4a5a5] transition-colors">
-            {lang === 'fr' ? 'Home' : 'الرئيسية'}
+            {tl(lang, { fr: 'Home', ar: 'الرئيسية' })}
           </button>
           <ChevronRight size={12} style={{ transform: isRTL ? 'rotate(180deg)' : undefined }} />
           <span style={{ color: 'var(--tb-text)' }}>{t.title}</span>

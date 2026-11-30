@@ -1,7 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import CurrencySwitcher, { CurrencyRow } from './CurrencySwitcher';
+import LanguageSwitcher, { LanguageRow } from './LanguageSwitcher';
 import { useTheme } from '../context/ThemeContext';
 import { ShoppingCart, Menu, X, Search, Sun, Moon, ChevronDown, User } from 'lucide-react';
 import gsap from 'gsap';
@@ -79,7 +80,7 @@ const cheveuxSubmenu: CheveuxItem[] = [
 ];
 
 export default function Navigation({ cartCount, onCartClick, onLoginClick, onMenuOpenChange }: NavigationProps) {
-  const { lang, toggleLang, isRTL } = useLanguage();
+  const { lang, isRTL } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
@@ -156,7 +157,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
 
   const filteredResults = searchQuery.length > 1
     ? searchableItems.filter((item) =>
-        (lang === 'fr' ? item.nameFr : item.nameAr).toLowerCase().includes(searchQuery.toLowerCase())
+        (tl(lang, { fr: item.nameFr, ar: item.nameAr })).toLowerCase().includes(searchQuery.toLowerCase())
       )
     : [];
 
@@ -220,7 +221,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
             className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300"
             style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}
           >
-            {lang === 'fr' ? 'Accueil' : 'الرئيسية'}
+            {tl(lang, { fr: 'Accueil', ar: 'الرئيسية' })}
           </a>
 
           {/* Cheveux Dropdown - Hover only */}
@@ -233,7 +234,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
               className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300 flex items-center gap-1 pointer-events-none"
               style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em', background: 'none', border: 'none', cursor: 'default' }}
             >
-              {lang === 'fr' ? 'Cheveux' : 'الشعر'}
+              {tl(lang, { fr: 'Cheveux', ar: 'الشعر' })}
               <ChevronDown size={12} className={`transition-transform duration-200 ${cheveuxOpen ? 'rotate-180' : ''}`} />
             </button>
 
@@ -259,7 +260,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                         className="block px-5 py-2.5 text-sm hover:text-[#d4a5a5] transition-colors duration-200"
                         style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text)', whiteSpace: 'nowrap' }}
                       >
-                        {lang === 'fr' ? item.fr : item.ar}
+                        {tl(lang, { fr: item.fr, ar: item.ar })}
                       </a>
                     ) : (
                       <a
@@ -268,7 +269,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                         className="block px-5 py-2.5 text-sm hover:text-[#d4a5a5] transition-colors duration-200"
                         style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text)', whiteSpace: 'nowrap' }}
                       >
-                        {lang === 'fr' ? item.fr : item.ar}
+                        {tl(lang, { fr: item.fr, ar: item.ar })}
                       </a>
                     )}
                     {/* Sub-items */}
@@ -282,7 +283,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                             className="block px-4 py-1.5 text-xs hover:text-[#d4a5a5] transition-colors duration-200"
                             style={{ fontFamily: "'Inter', sans-serif", color: '#999', whiteSpace: 'nowrap' }}
                           >
-                            {lang === 'fr' ? child.fr : child.ar}
+                            {tl(lang, { fr: child.fr, ar: child.ar })}
                           </a>
                         ))}
                       </div>
@@ -294,31 +295,31 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           </div>
 
           <a href="#colors" onClick={(e) => { e.preventDefault(); scrollToSection('#colors'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Couleurs' : 'الألوان'}
+            {tl(lang, { fr: 'Couleurs', ar: 'الألوان' })}
           </a>
           <a href="/try-on" onClick={(e) => { e.preventDefault(); scrollToSection('/try-on'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Essayage IA' : 'تجربة ذكية'}
+            {tl(lang, { fr: 'Essayage IA', ar: 'تجربة ذكية' })}
           </a>
           <a href="/rewards" onClick={(e) => { e.preventDefault(); scrollToSection('/rewards'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             VIP
           </a>
           <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('#about'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Expert' : 'خبير'}
+            {tl(lang, { fr: 'Expert', ar: 'خبير' })}
           </a>
           <a href="/resultats" onClick={(e) => { e.preventDefault(); scrollToSection('/resultats'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Resultats' : 'النتائج'}
+            {tl(lang, { fr: 'Resultats', ar: 'النتائج' })}
           </a>
           <a href="#product" onClick={(e) => { e.preventDefault(); scrollToSection('#product'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Livraison' : 'التوصيل'}
+            {tl(lang, { fr: 'Livraison', ar: 'التوصيل' })}
           </a>
           <a href="/wedding" onClick={(e) => { e.preventDefault(); scrollToSection('/wedding'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Mariage' : 'زفاف'}
+            {tl(lang, { fr: 'Mariage', ar: 'زفاف' })}
           </a>
           <a href="/faq" onClick={(e) => { e.preventDefault(); scrollToSection('/faq'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             FAQ
           </a>
           <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('#footer'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {lang === 'fr' ? 'Contact' : 'تواصل'}
+            {tl(lang, { fr: 'Contact', ar: 'تواصل' })}
           </a>
         </div>
 
@@ -327,9 +328,9 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           <button onClick={() => setSearchOpen(!searchOpen)} className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#d4a5a5] transition-colors duration-300" style={{ color: textColor }} aria-label="Search">
             <Search size={18} />
           </button>
-          <button onClick={toggleLang} aria-label="Changer de langue" className="text-xs uppercase tracking-widest min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: textColor }}>
-            {lang === 'fr' ? 'AR' : 'FR'}
-          </button>
+          {/* Below sm the nav has no room for these - the mobile menu
+              carries both rows instead. */}
+          <span className="hidden sm:flex"><LanguageSwitcher color={textColor} /></span>
           {/* Below sm the nav has no room for it - the mobile menu carries
               the currency row instead. */}
           <span className="hidden sm:flex"><CurrencySwitcher color={textColor} /></span>
@@ -360,20 +361,20 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           <div className="max-w-[600px] mx-auto">
             <div className="relative">
               <Search size={18} color="#8a8a8a" className="absolute left-4 top-1/2 -translate-y-1/2" />
-              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={lang === 'fr' ? 'Rechercher...' : 'بحث...'} autoFocus className="w-full rounded-full" style={{ padding: '14px 20px 14px 44px', border: `1px solid ${searchBorder}`, backgroundColor: searchInputBg, fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)', outline: 'none' }} />
+              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={tl(lang, { fr: 'Rechercher...', ar: 'بحث...' })} autoFocus className="w-full rounded-full" style={{ padding: '14px 20px 14px 44px', border: `1px solid ${searchBorder}`, backgroundColor: searchInputBg, fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)', outline: 'none' }} />
             </div>
             {filteredResults.length > 0 && (
               <div className="mt-3 rounded-xl overflow-hidden shadow-sm" style={{ border: `1px solid ${searchBorder}`, maxHeight: '280px', overflowY: 'auto', backgroundColor: searchInputBg }}>
                 {filteredResults.map((item, idx) => (
                   <button key={idx} className="w-full text-left px-4 py-3 transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)', borderBottom: `1px solid ${searchBorder}` }} onClick={() => { scrollToSection(item.href); setSearchQuery(''); }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = resultHover; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}>
-                    {lang === 'fr' ? item.nameFr : item.nameAr}
+                    {tl(lang, { fr: item.nameFr, ar: item.nameAr })}
                   </button>
                 ))}
               </div>
             )}
             {searchQuery.length > 1 && filteredResults.length === 0 && (
               <p className="mt-3 text-center" style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: '#8a8a8a' }}>
-                {lang === 'fr' ? 'Aucun résultat' : 'لا توجد نتائج'}
+                {tl(lang, { fr: 'Aucun résultat', ar: 'لا توجد نتائج' })}
               </p>
             )}
           </div>
@@ -394,7 +395,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                 className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300 flex items-center gap-2 w-full text-left"
                 style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em', background: 'none', border: 'none' }}
               >
-                {lang === 'fr' ? 'Cheveux' : 'الشعر'}
+                {tl(lang, { fr: 'Cheveux', ar: 'الشعر' })}
                 <ChevronDown size={14} className={`transition-transform duration-200 ${mobileCheveuxOpen ? 'rotate-180' : ''}`} />
               </button>
               {mobileCheveuxOpen && (
@@ -403,18 +404,18 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                     <div key={item.fr}>
                       {item.external ? (
                         <a href={item.href} onClick={() => { setMobileCheveuxOpen(false); }} className="text-sm hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 400, color: 'var(--tb-text)' }}>
-                          {lang === 'fr' ? item.fr : item.ar}
+                          {tl(lang, { fr: item.fr, ar: item.ar })}
                         </a>
                       ) : (
                         <a href={item.href} onClick={(e) => { e.preventDefault(); scrollToSection(item.href); setMobileCheveuxOpen(false); }} className="text-sm hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 400, color: 'var(--tb-text)' }}>
-                          {lang === 'fr' ? item.fr : item.ar}
+                          {tl(lang, { fr: item.fr, ar: item.ar })}
                         </a>
                       )}
                       {item.children && (
                         <div className="ml-3 mt-1 flex flex-col gap-2" style={{ borderLeft: '2px solid #f0e0e0', paddingLeft: '10px' }}>
                           {item.children.map((child) => (
                             <a key={child.fr} href={child.href} onClick={(e) => { e.preventDefault(); scrollToSection(child.href); setMobileCheveuxOpen(false); }} className="text-xs hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 400, color: '#999' }}>
-                              {lang === 'fr' ? child.fr : child.ar}
+                              {tl(lang, { fr: child.fr, ar: child.ar })}
                             </a>
                           ))}
                         </div>
@@ -434,6 +435,8 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
             <a href="/wedding" onClick={(e) => { e.preventDefault(); scrollToSection('/wedding'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Mariage</a>
             <a href="/faq" onClick={(e) => { e.preventDefault(); scrollToSection('/faq'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>FAQ</a>
             <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('#footer'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Contact</a>
+
+            <LanguageRow />
 
             <CurrencyRow />
           </div>

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { Star, ChevronDown, Minus, Plus } from 'lucide-react';
 import gsap from 'gsap';
@@ -39,17 +39,18 @@ export default function EGiftCards() {
   };
 
   const t = {
-    title: lang === 'fr' ? 'Toujours Belle E-Gift Card' : 'بطاقة هدايا توجور بيل الإلكترونية',
-    reviews: lang === 'fr' ? '(4 Avis)' : '(4 تقييمات)',
-    features: lang === 'fr' ? 'Caractéristiques' : 'المميزات',
-    desc: lang === 'fr'
-      ? "Le cadeau qui ne cesse de faire plaisir ? Nous l'avons. Cette carte e-cadeau est la solution parfaite : à partir de 25 TND, choisissez votre montant et envoyez-la à une personne chère pour qu'elle puisse choisir le produit qu'elle aime le plus. Durable, instantanée et polyvalente : votre geste d'appréciation est livré immédiatement par email."
-      : "الهدية التي تستمر في الإبهار؟ لدينا ذلك. بطاقة الهدايا الإلكترونية هي الحل المثالي: ابتداءً من 25 د.ت، اختاري المبلغ وأرسليها لشخص عزيز لتختار المنتج الذي تحبه أكثر. مستدامة وفورية ومتعددة الاستخدامات.",
-    selectAmount: lang === 'fr' ? 'CHOISIR LE MONTANT' : 'اختيار المبلغ',
-    giftLabel: lang === 'fr' ? 'Je veux envoyer cela comme cadeau' : 'أريد إرسالها كهدية',
-    addToBag: lang === 'fr' ? 'Ajouter au Panier' : 'أضيفي إلى السلة',
-    added: lang === 'fr' ? 'Ajouté !' : 'تمت الإضافة!',
-    currency: lang === 'fr' ? 'TND' : 'د.ت',
+    title: tl(lang, { fr: 'Toujours Belle E-Gift Card', ar: 'بطاقة هدايا توجور بيل الإلكترونية' }),
+    reviews: tl(lang, { fr: '(4 Avis)', ar: '(4 تقييمات)' }),
+    features: tl(lang, { fr: 'Caractéristiques', ar: 'المميزات' }),
+    desc: tl(lang, {
+    fr: "Le cadeau qui ne cesse de faire plaisir ? Nous l'avons. Cette carte e-cadeau est la solution parfaite : à partir de 25 TND, choisissez votre montant et envoyez-la à une personne chère pour qu'elle puisse choisir le produit qu'elle aime le plus. Durable, instantanée et polyvalente : votre geste d'appréciation est livré immédiatement par email.",
+    ar: "الهدية التي تستمر في الإبهار؟ لدينا ذلك. بطاقة الهدايا الإلكترونية هي الحل المثالي: ابتداءً من 25 د.ت، اختاري المبلغ وأرسليها لشخص عزيز لتختار المنتج الذي تحبه أكثر. مستدامة وفورية ومتعددة الاستخدامات.",
+  }),
+    selectAmount: tl(lang, { fr: 'CHOISIR LE MONTANT', ar: 'اختيار المبلغ' }),
+    giftLabel: tl(lang, { fr: 'Je veux envoyer cela comme cadeau', ar: 'أريد إرسالها كهدية' }),
+    addToBag: tl(lang, { fr: 'Ajouter au Panier', ar: 'أضيفي إلى السلة' }),
+    added: tl(lang, { fr: 'Ajouté !', ar: 'تمت الإضافة!' }),
+    currency: tl(lang, { fr: 'TND', ar: 'د.ت' }),
   };
 
   return (
@@ -57,7 +58,7 @@ export default function EGiftCards() {
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-6 pt-6 pb-2">
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-muted)' }}>
-          {lang === 'fr' ? 'Accueil / Accessoires / E-Gift Cards' : 'الرئيسية / إكسسوارات / بطاقات الهدايا'}
+          {tl(lang, { fr: 'Accueil / Accessoires / E-Gift Cards', ar: 'الرئيسية / إكسسوارات / بطاقات الهدايا' })}
         </p>
       </div>
 
@@ -152,9 +153,13 @@ export default function EGiftCards() {
             </p>
             {isConverted && (
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-muted)', marginBottom: '24px' }}>
-                {lang === 'fr'
-                  ? `soit environ ${money(selectedAmount ?? 25)}`
-                  : `أي حوالي ${money(selectedAmount ?? 25)}`}
+                {tl(lang, {
+    fr: `soit environ ${money(selectedAmount ?? 25)}`,
+    tr: `yaklaşık ${money(selectedAmount ?? 25)}`,
+    ru: `примерно ${money(selectedAmount ?? 25)}`,
+    de: `etwa ${money(selectedAmount ?? 25)}`,
+    ar: `أي حوالي ${money(selectedAmount ?? 25)}`,
+  })}
               </p>
             )}
 
@@ -241,7 +246,7 @@ export default function EGiftCards() {
             >
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                aria-label={lang === 'fr' ? 'Diminuer la quantité' : 'إنقاص الكمية'}
+                aria-label={tl(lang, { fr: 'Diminuer la quantité', ar: 'إنقاص الكمية' })}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px' }}
               >
                 <Minus size={18} color="var(--tb-text-muted)" />
@@ -249,7 +254,7 @@ export default function EGiftCards() {
               <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', color: 'var(--tb-text)', fontWeight: 500 }}>{quantity}</span>
               <button
                 onClick={() => setQuantity(quantity + 1)}
-                aria-label={lang === 'fr' ? 'Augmenter la quantité' : 'زيادة الكمية'}
+                aria-label={tl(lang, { fr: 'Augmenter la quantité', ar: 'زيادة الكمية' })}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '4px' }}
               >
                 <Plus size={18} color="var(--tb-text-muted)" />
@@ -260,7 +265,7 @@ export default function EGiftCards() {
             <div className="flex items-center gap-3 mb-6">
               <button
                 onClick={() => setIsGift(!isGift)}
-                aria-label={lang === 'fr' ? 'Offrir en cadeau' : 'إرسالها كهدية'}
+                aria-label={tl(lang, { fr: 'Offrir en cadeau', ar: 'إرسالها كهدية' })}
                 aria-pressed={isGift}
                 style={{
                   width: '20px',
@@ -310,7 +315,7 @@ export default function EGiftCards() {
           className="text-sm hover:text-[#d4a5a5] transition-colors duration-300"
           style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text-muted)', textDecoration: 'underline', background: 'none', border: 'none', cursor: 'pointer' }}
         >
-          {lang === 'fr' ? "← Retour à l'accueil" : 'العودة إلى الرئيسية →'}
+          {tl(lang, { fr: "← Retour à l'accueil", ar: 'العودة إلى الرئيسية →' })}
         </button>
       </div>
 

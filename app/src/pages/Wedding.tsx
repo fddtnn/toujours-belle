@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -169,31 +169,35 @@ export default function Wedding() {
     : galleryItems.filter((item) => item.category === activeFilter);
 
   const t = {
-    heroTitle: lang === 'fr'
-      ? 'Extensions pour Mariage — Collection Mariée 2026'
-      : 'إكسسوارات شعر الزفاف — مجموكة العروس 2026',
-    heroSub: lang === 'fr'
-      ? 'Naturellement Vous'
-      : 'طبيعياً أنتِ',
-    musesTitle: lang === 'fr' ? 'Rencontrez Nos Muses' : 'تعرفي على ملهماتنا',
-    musesText: lang === 'fr'
-      ? 'Découvrez nos vraies mariées et leurs looks approuvés pour l\'allée. Des extensions naturelles qui subliment chaque coiffure de mariage, des chignons sophistiqués aux ondulations hollywoodiennes. Chaque mariée mérite de se sentir exceptionnelle le jour de son mariage.'
-      : 'اكتشفي عرائسنا الحقيقيات وأناقتهن المعتمدة. إكسسوارات طبيعية تُجمّل كل تسريحة زفاف، من الكعكات الراقية إلى الموجات الهوليوودية. كل عروس تستحق أن تشعر باستثنائية في يوم زفافها.',
-    readMore: lang === 'fr' ? 'Lire la suite' : 'اقرأي المزيد',
-    readLess: lang === 'fr' ? 'Réduire' : 'أقل',
-    chooseStyle: lang === 'fr' ? 'Choisir par style' : 'اختاري حسب التسريحة',
-    all: lang === 'fr' ? 'Tout' : 'الكل',
-    hairUp: lang === 'fr' ? 'Chignon' : 'شعر مرفوع',
-    hairDown: lang === 'fr' ? 'Cheveux Lâchés' : 'شهر منسدل',
-    halfUp: lang === 'fr' ? 'Mi-Haut Mi-Bas' : 'نصف مرفوع',
-    braids: lang === 'fr' ? 'Tresses' : 'ضفائر',
-    ctaTitle: lang === 'fr' ? 'Toujours incertaine ? On vous guide.' : 'ما زلتِ محتارة؟ نحن هنا.',
-    reviewsTitle: lang === 'fr' ? 'Les avis de nos Mariées' : 'لنسمع من عرائسنا',
-    ugcTitle: lang === 'fr' ? 'Les Mariées qui nous inspirent.' : 'عرائس يلهموننا.',
-    ugcSub: lang === 'fr'
-      ? 'Vous pourriez être notre prochaine muse. Partagez votre coiffure de mariée et inspirez celles qui vous suivront.'
-      : 'يمكنكِ أن تكوني ملهمتنا القادمة. شاركي تسريحة زفافكِ وألهمي العروس التي تليها.',
-    shopNow: lang === 'fr' ? 'Acheter' : 'تسوقي',
+    heroTitle: tl(lang, {
+    fr: 'Extensions pour Mariage — Collection Mariée 2026',
+    ar: 'إكسسوارات شعر الزفاف — مجموكة العروس 2026',
+  }),
+    heroSub: tl(lang, {
+    fr: 'Naturellement Vous',
+    ar: 'طبيعياً أنتِ',
+  }),
+    musesTitle: tl(lang, { fr: 'Rencontrez Nos Muses', ar: 'تعرفي على ملهماتنا' }),
+    musesText: tl(lang, {
+    fr: 'Découvrez nos vraies mariées et leurs looks approuvés pour l\'allée. Des extensions naturelles qui subliment chaque coiffure de mariage, des chignons sophistiqués aux ondulations hollywoodiennes. Chaque mariée mérite de se sentir exceptionnelle le jour de son mariage.',
+    ar: 'اكتشفي عرائسنا الحقيقيات وأناقتهن المعتمدة. إكسسوارات طبيعية تُجمّل كل تسريحة زفاف، من الكعكات الراقية إلى الموجات الهوليوودية. كل عروس تستحق أن تشعر باستثنائية في يوم زفافها.',
+  }),
+    readMore: tl(lang, { fr: 'Lire la suite', ar: 'اقرأي المزيد' }),
+    readLess: tl(lang, { fr: 'Réduire', ar: 'أقل' }),
+    chooseStyle: tl(lang, { fr: 'Choisir par style', ar: 'اختاري حسب التسريحة' }),
+    all: tl(lang, { fr: 'Tout', ar: 'الكل' }),
+    hairUp: tl(lang, { fr: 'Chignon', ar: 'شعر مرفوع' }),
+    hairDown: tl(lang, { fr: 'Cheveux Lâchés', ar: 'شهر منسدل' }),
+    halfUp: tl(lang, { fr: 'Mi-Haut Mi-Bas', ar: 'نصف مرفوع' }),
+    braids: tl(lang, { fr: 'Tresses', ar: 'ضفائر' }),
+    ctaTitle: tl(lang, { fr: 'Toujours incertaine ? On vous guide.', ar: 'ما زلتِ محتارة؟ نحن هنا.' }),
+    reviewsTitle: tl(lang, { fr: 'Les avis de nos Mariées', ar: 'لنسمع من عرائسنا' }),
+    ugcTitle: tl(lang, { fr: 'Les Mariées qui nous inspirent.', ar: 'عرائس يلهموننا.' }),
+    ugcSub: tl(lang, {
+    fr: 'Vous pourriez être notre prochaine muse. Partagez votre coiffure de mariée et inspirez celles qui vous suivront.',
+    ar: 'يمكنكِ أن تكوني ملهمتنا القادمة. شاركي تسريحة زفافكِ وألهمي العروس التي تليها.',
+  }),
+    shopNow: tl(lang, { fr: 'Acheter', ar: 'تسوقي' }),
   };
 
   const filterLabels: Record<string, string> = {
@@ -242,7 +246,7 @@ export default function Wedding() {
               className="uppercase tracking-widest mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#c8adad', fontWeight: 600, letterSpacing: '0.25em' }}
             >
-              {lang === 'fr' ? 'COLLECTION MARIAGE 2026' : 'مجموعة الزفاف 2026'}
+              {tl(lang, { fr: 'COLLECTION MARIAGE 2026', ar: 'مجموعة الزفاف 2026' })}
             </p>
             <h1
               style={{
@@ -279,7 +283,7 @@ export default function Wedding() {
                   cursor: 'pointer',
                 }}
               >
-                {lang === 'fr' ? 'Découvrir la Collection' : 'اكتشفي المجموعة'} →
+                {tl(lang, { fr: 'Découvrir la Collection', ar: 'اكتشفي المجموعة' })} →
               </button>
             </div>
           </div>
@@ -441,10 +445,10 @@ export default function Wedding() {
                 return (
                   <div>
                     <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '28px', fontWeight: 500, color: 'var(--tb-text)', marginBottom: '12px' }}>
-                      {lang === 'fr' ? detail.titleFr : detail.titleAr}
+                      {tl(lang, { fr: detail.titleFr, ar: detail.titleAr })}
                     </h3>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: '#5a5a5a', lineHeight: 1.7, marginBottom: '24px' }}>
-                      {lang === 'fr' ? detail.descFr : detail.descAr}
+                      {tl(lang, { fr: detail.descFr, ar: detail.descAr })}
                     </p>
 
                     {/* Product Grid */}
@@ -477,7 +481,7 @@ export default function Wedding() {
                           fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500, border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
                         }}
                       >
-                        {lang === 'fr' ? 'Acheter' : 'تسوقي'}
+                        {tl(lang, { fr: 'Acheter', ar: 'تسوقي' })}
                       </button>
                     </div>
 
@@ -540,10 +544,10 @@ export default function Wedding() {
                 />
                 <div style={{ position: 'relative', zIndex: 2 }}>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '22px', fontWeight: 500, color: 'var(--tb-card)', marginBottom: '8px', textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
-                    {card.title}
+                    {tl(lang, { fr: card.title })}
                   </h3>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'rgba(255,255,255,0.9)', marginBottom: '16px', lineHeight: 1.6 }}>
-                    {card.desc}
+                    {tl(lang, { fr: card.desc })}
                   </p>
                   <button
                     className="transition-all duration-200 hover:opacity-80"
@@ -559,7 +563,7 @@ export default function Wedding() {
                       cursor: 'pointer',
                     }}
                   >
-                    {card.btn} →
+                    {tl(lang, { fr: card.btn })} →
                   </button>
                 </div>
               </div>
@@ -740,10 +744,10 @@ export default function Wedding() {
                   />
                   <div>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', lineHeight: 1.5, marginBottom: '4px' }}>
-                      <strong>{card.name}</strong> — coiffure par {card.stylist}, porte <strong>{card.product}</strong>
+                      <strong>{card.name}</strong> — {tl(lang, { fr: 'coiffure par', ar: 'تصفيف بواسطة', tr: 'saç tasarımı', ru: 'причёска', de: 'Frisur von' })} {card.stylist}, {tl(lang, { fr: 'porte', ar: 'ترتدي', tr: 'kullandığı', ru: 'носит', de: 'trägt' })} <strong>{card.product}</strong>
                     </p>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c8adad', fontWeight: 500 }}>
-                      {card.caption}
+                      {tl(lang, { fr: card.caption })}
                     </p>
                     <button
                       className="mt-2 hover:opacity-70 transition-opacity"
@@ -766,7 +770,7 @@ export default function Wedding() {
           className="text-sm hover:text-[#c8adad] transition-colors duration-300"
           style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text-muted)', textDecoration: 'underline' }}
         >
-          {lang === 'fr' ? "← Retour à l'accueil" : 'العودة إلى الرئيسية →'}
+          {tl(lang, { fr: "← Retour à l'accueil", ar: 'العودة إلى الرئيسية →' })}
         </button>
       </div>
 

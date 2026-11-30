@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -27,18 +27,19 @@ const hairColors = [
 ];
 
 const lengths = [
-  { inch: '12"', cm: '30سم', price: 290 },
-  { inch: '14"', cm: '35سم', price: 330 },
-  { inch: '16"', cm: '40سم', price: 370 },
-  { inch: '18"', cm: '45سم', price: 410 },
-  { inch: '20"', cm: '50سم', price: 450 },
-  { inch: '22"', cm: '55سم', price: 490 },
-  { inch: '24"', cm: '60سم', price: 530 },
+  { inch: '12"', cm: 30, price: 290 },
+  { inch: '14"', cm: 35, price: 330 },
+  { inch: '16"', cm: 40, price: 370 },
+  { inch: '18"', cm: 45, price: 410 },
+  { inch: '20"', cm: 50, price: 450 },
+  { inch: '22"', cm: 55, price: 490 },
+  { inch: '24"', cm: 60, price: 530 },
 ];
 
 export default function ProductSection({ onAddToCart, initialType }: ProductSectionProps) {
   const { t, lang, isRTL } = useLanguage();
   const { price: money } = useCurrency();
+  const cmUnit = t({ fr: 'cm', ar: 'سم', tr: 'cm', ru: 'см', de: 'cm' });
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
         <div className="mb-8 flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>{t({ fr: 'Accueil', ar: 'الرئيسية' })} /</span>
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>{t({ fr: 'Nos Cheveux', ar: 'شعرنا' })} /</span>
-          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)' }}>{lang === 'fr' ? currentType.nameFr : currentType.nameAr}</span>
+          <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)' }}>{tl(lang, { fr: currentType.nameFr, ar: currentType.nameAr })}</span>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16" style={{ flexDirection: isRTL ? 'row-reverse' : undefined }}>
@@ -107,7 +108,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
 
           <div ref={detailsRef} className="w-full lg:w-[45%]">
             <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', color: 'var(--tb-text)', marginBottom: '12px' }}>
-              {t({ fr: 'Cheveux', ar: 'شعر' })} {lang === 'fr' ? currentType.nameFr : currentType.nameAr} {t({ fr: 'Naturels', ar: 'الطبيعي' })}
+              {t({ fr: 'Cheveux', ar: 'شعر' })} {tl(lang, { fr: currentType.nameFr, ar: currentType.nameAr })} {t({ fr: 'Naturels', ar: 'الطبيعي' })}
             </h1>
             <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '24px', color: 'var(--tb-accent-text)', marginBottom: '8px' }}>
               {t({ fr: '\u00c0 partir de', ar: 'ابتداءً من' })} {money(price)}
@@ -126,7 +127,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               <div className="flex flex-wrap gap-2">
                 {hairTypes.map((type) => (
                   <button key={type.id} onClick={() => setSelectedType(type.id)} style={{ padding: '10px 20px', borderRadius: '8px', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', backgroundColor: selectedType === type.id ? 'var(--tb-text)' : 'var(--tb-border)', color: selectedType === type.id ? 'var(--tb-bg)' : 'var(--tb-text)', transition: 'all 0.3s ease', border: 'none', cursor: 'pointer' }}>
-                    {lang === 'fr' ? type.nameFr : type.nameAr}
+                    {tl(lang, { fr: type.nameFr, ar: type.nameAr })}
                   </button>
                 ))}
               </div>
@@ -137,10 +138,10 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text-secondary)', marginBottom: '10px' }}>{t({ fr: 'Couleur', ar: 'اللون' })}</p>
               <div className="flex gap-3">
                 {hairColors.map((color, idx) => (
-                  <button key={color.hex} onClick={() => setSelectedColor(idx)} aria-label={lang === 'fr' ? color.nameFr : color.nameAr} style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: color.hex, border: selectedColor === idx ? '3px solid var(--tb-text)' : '3px solid transparent', boxShadow: selectedColor === idx ? '0 0 0 2px #fff' : 'none', cursor: 'pointer', transition: 'all 0.3s ease' }} />
+                  <button key={color.hex} onClick={() => setSelectedColor(idx)} aria-label={tl(lang, { fr: color.nameFr, ar: color.nameAr })} style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: color.hex, border: selectedColor === idx ? '3px solid var(--tb-text)' : '3px solid transparent', boxShadow: selectedColor === idx ? '0 0 0 2px #fff' : 'none', cursor: 'pointer', transition: 'all 0.3s ease' }} />
                 ))}
               </div>
-              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', marginTop: '8px' }}>{lang === 'fr' ? currentColor.nameFr : currentColor.nameAr}</p>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', marginTop: '8px' }}>{tl(lang, { fr: currentColor.nameFr, ar: currentColor.nameAr })}</p>
             </div>
 
             {/* Length Selector */}
@@ -148,7 +149,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--tb-text-secondary)', marginBottom: '10px' }}>{t({ fr: 'Longueur', ar: 'الطول' })}</p>
               <select value={selectedLength} onChange={(e) => setSelectedLength(Number(e.target.value))} style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--tb-border)', backgroundColor: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)', cursor: 'pointer' }}>
                 {lengths.map((len, idx) => (
-                  <option key={idx} value={idx}>{len.inch} / {len.cm} — {money(len.price)}</option>
+                  <option key={idx} value={idx}>{len.inch} / {len.cm} {cmUnit} — {money(len.price)}</option>
                 ))}
               </select>
             </div>
@@ -173,7 +174,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
               {[{ icon: Truck, fr: 'Livraison Rapide', ar: 'توصيل سريع' }, { icon: RotateCcw, fr: 'Retours 30 Jours', ar: 'إرجاع خلال 30 يومًا' }, { icon: ShieldCheck, fr: 'Paiement S\u00e9curis\u00e9', ar: 'دفع آمن' }].map((badge) => (
                 <div key={badge.fr} className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <badge.icon size={18} color="var(--tb-text-secondary)" />
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-secondary)' }}>{lang === 'fr' ? badge.fr : badge.ar}</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-secondary)' }}>{tl(lang, { fr: badge.fr, ar: badge.ar })}</span>
                 </div>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { CURRENCIES, useCurrency, type Currency } from '../context/CurrencyContext';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tl } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 
 /* The nav bar already carries six controls, so three side-by-side currency
@@ -39,7 +39,7 @@ export default function CurrencySwitcher({ color }: { color?: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={lang === 'fr' ? `Devise : ${active.labelFr}` : `العملة: ${active.labelAr}`}
+        aria-label={`${tl(lang, { fr: 'Devise', ar: 'العملة' })} : ${tl(lang, { fr: active.labelFr, ar: active.labelAr })}`}
         className="text-xs uppercase tracking-widest min-w-[44px] min-h-[44px] flex items-center justify-center hover:text-[#d4a5a5] transition-colors duration-300"
         style={{ fontWeight: 500, color: color ?? 'var(--tb-text)', cursor: 'pointer' }}
       >
@@ -87,7 +87,7 @@ export default function CurrencySwitcher({ color }: { color?: string }) {
               }}
             >
               <span style={{ width: '22px', fontWeight: 600, color: 'var(--tb-accent-text)' }}>{c.symbol}</span>
-              <span style={{ flex: 1, textAlign: isRTL ? 'right' : 'left' }}>{lang === 'fr' ? c.labelFr : c.labelAr}</span>
+              <span style={{ flex: 1, textAlign: isRTL ? 'right' : 'left' }}>{tl(lang, { fr: c.labelFr, ar: c.labelAr })}</span>
               {c.code === currency && <Check size={14} style={{ color: 'var(--tb-accent-text)' }} />}
             </button>
           ))}
@@ -104,13 +104,15 @@ export default function CurrencySwitcher({ color }: { color?: string }) {
               borderTop: `1px solid ${isDark ? '#2a2020' : '#f5e9e9'}`,
             }}
           >
-            {lang === 'fr'
-              ? isConverted
-                ? 'Montants convertis à titre indicatif. Facturation en dinar tunisien.'
-                : 'Taux de change mis à jour quotidiennement.'
-              : isConverted
-                ? 'المبالغ المحوّلة للاستدلال فقط. الفاتورة بالدينار التونسي.'
-                : 'أسعار الصرف تُحدَّث يومياً.'}
+            {isConverted
+              ? tl(lang, {
+                fr: 'Montants convertis à titre indicatif. Facturation en dinar tunisien.',
+                ar: 'المبالغ المحوّلة للاستدلال فقط. الفاتورة بالدينار التونسي.',
+              })
+              : tl(lang, {
+                fr: 'Taux de change mis à jour quotidiennement.',
+                ar: 'أسعار الصرف تُحدَّث يومياً.',
+              })}
           </p>
         </div>
       )}
@@ -130,7 +132,7 @@ export function CurrencyRow() {
         className="text-sm uppercase tracking-widest"
         style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em', margin: '0 0 10px' }}
       >
-        {lang === 'fr' ? 'Devise' : 'العملة'}
+        {tl(lang, { fr: 'Devise', ar: 'العملة' })}
       </p>
       <div className="flex gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
         {CURRENCIES.map((c) => {
@@ -140,7 +142,7 @@ export function CurrencyRow() {
               key={c.code}
               onClick={() => setCurrency(c.code)}
               aria-pressed={on}
-              aria-label={lang === 'fr' ? c.labelFr : c.labelAr}
+              aria-label={tl(lang, { fr: c.labelFr, ar: c.labelAr })}
               className="flex-1 rounded-lg transition-colors duration-200"
               style={{
                 minHeight: '44px',
