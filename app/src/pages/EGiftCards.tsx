@@ -158,6 +158,7 @@ export default function EGiftCards() {
     tr: `yaklaşık ${money(selectedAmount ?? 25)}`,
     ru: `примерно ${money(selectedAmount ?? 25)}`,
     de: `etwa ${money(selectedAmount ?? 25)}`,
+    en: `about ${money(selectedAmount ?? 25)}`,
     ar: `أي حوالي ${money(selectedAmount ?? 25)}`,
   })}
               </p>

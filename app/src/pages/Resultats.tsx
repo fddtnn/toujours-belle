@@ -49,7 +49,7 @@ export default function Resultats() {
     fr: 'Des poses réalisées dans notre salon, photographiées avant et après. Chaque pièce est choisie, coupée et ajustée sur place, sans retouche sur les photos.',
     ar: 'تركيبات تمّت في صالوننا، مصوّرة قبل وبعد. كل قطعة تُختار وتُقصّ وتُضبط في المكان، وبدون أي تعديل على الصور.',
   }),
-    count: tl(lang, { fr: `${RESULTS.length} transformations`, ar: `${RESULTS.length} تحوّل`, tr: `${RESULTS.length} değişim`, ru: `${RESULTS.length} преображений`, de: `${RESULTS.length} Verwandlungen` }),
+    count: tl(lang, { fr: `${RESULTS.length} transformations`, ar: `${RESULTS.length} تحوّل`, tr: `${RESULTS.length} değişim`, ru: `${RESULTS.length} преображений`, de: `${RESULTS.length} Verwandlungen`, en: `${RESULTS.length} transformations` }),
     badge: tl(lang, { fr: 'Avant / Après', ar: 'قبل / بعد' }),
     cta: tl(lang, { fr: 'Prendre rendez-vous', ar: 'احجزي موعد' }),
     closeLabel: tl(lang, { fr: 'Fermer', ar: 'إغلاق' }),
@@ -60,6 +60,7 @@ export default function Resultats() {
     tr: `Değişim ${i}: salonda uygulama öncesi ve sonrası müşteri`,
     ru: `Преображение ${i}: клиентка до и после работы в салоне`,
     de: `Verwandlung ${i}: Kundin vor und nach dem Anlegen im Salon`,
+    en: `Transformation ${i}: client before and after the fitting in the salon`,
     ar: `تحوّل ${i}: الزبونة قبل وبعد التركيب في الصالون`,
   }),
   };

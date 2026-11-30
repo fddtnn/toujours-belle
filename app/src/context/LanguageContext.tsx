@@ -3,6 +3,7 @@ import { DICT } from '../i18n/dict';
 import { DICT_DATA } from '../i18n/dict-data';
 import { DICT_PAGES } from '../i18n/dict-pages';
 import { DICT_REVIEWS } from '../i18n/dict-reviews';
+import { DICT_EN } from '../i18n/dict-en';
 
 /* French is the source language: it is the one every string is written in, so
    it is also the fallback. A translation that has not been written yet shows
@@ -16,6 +17,7 @@ export const LANGS = [
   { code: 'tr', label: 'Türkçe', short: 'TR', rtl: false },
   { code: 'ru', label: 'Русский', short: 'RU', rtl: false },
   { code: 'de', label: 'Deutsch', short: 'DE', rtl: false },
+  { code: 'en', label: 'English', short: 'EN', rtl: false },
 ] as const;
 
 export type Lang = (typeof LANGS)[number]['code'];
@@ -99,6 +101,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 const lookup = (fr: string) =>
   DICT[fr] ?? DICT_DATA[fr] ?? DICT_PAGES[fr] ?? DICT_REVIEWS[fr];
 
+function translate(fr: string, lang: Exclude<Lang, 'fr' | 'ar'>): string | undefined {
+  if (lang === 'en') return DICT_EN[fr];
+  return lookup(fr)?.[lang];
+}
+
 export function tl<T>(lang: Lang, obj: { fr: T } & Partial<Record<Lang, T>>): T {
   const own = obj[lang];
   if (own !== undefined) return own;
@@ -107,15 +114,15 @@ export function tl<T>(lang: Lang, obj: { fr: T } & Partial<Record<Lang, T>>): T 
      always written inline, so it never goes through here. */
   if (lang !== 'fr' && lang !== 'ar') {
     if (typeof obj.fr === 'string') {
-      const hit = lookup(obj.fr);
-      if (hit && hit[lang]) return hit[lang] as unknown as T;
+      const hit = translate(obj.fr, lang);
+      if (hit) return hit as unknown as T;
     }
     /* Several pages pass a whole list through at once - the terms and privacy
        sections, for instance. Translating element by element means those get
        the dictionary too, instead of falling back to French wholesale. */
     if (Array.isArray(obj.fr) && obj.fr.every((v) => typeof v === 'string')) {
       const list = obj.fr as string[];
-      const out = list.map((v) => lookup(v)?.[lang] ?? v);
+      const out = list.map((v) => translate(v, lang) ?? v);
       if (out.some((v, i) => v !== list[i])) return out as unknown as T;
     }
   }

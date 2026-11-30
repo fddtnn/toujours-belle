@@ -66,7 +66,7 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
                 <h3 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '14px', color: 'var(--tb-text)', marginTop: '4px', marginBottom: '6px' }}>{tl(lang, { fr: p.nameFr, ar: p.nameAr })}</h3>
                 <div className="flex items-center gap-1 mb-2">{[1,2,3,4,5].map(s => <Star key={s} size={12} fill="#d4a5a5" color="#d4a5a5" />)}</div>
                 <div className="flex items-center justify-between">
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px', color: 'var(--tb-accent-text)' }}>{t({ fr: `À partir de ${money(p.price)}`, ar: `ابتداءً من ${money(p.price)}`, tr: `${money(p.price)} başlangıç`, ru: `от ${money(p.price)}`, de: `ab ${money(p.price)}` })}</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px', color: 'var(--tb-accent-text)' }}>{t({ fr: `À partir de ${money(p.price)}`, ar: `ابتداءً من ${money(p.price)}`, tr: `${money(p.price)} başlangıç`, ru: `от ${money(p.price)}`, de: `ab ${money(p.price)}`, en: `from ${money(p.price)}` })}</span>
                 </div>
                 <button onClick={() => onSelectType(p.type)} className="w-full mt-3 py-2.5 rounded-lg transition-colors duration-300" style={{ backgroundColor: 'var(--tb-text)', color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', border: 'none', cursor: 'pointer' }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d4a5a5'; e.currentTarget.style.color = 'var(--tb-text)'; }}

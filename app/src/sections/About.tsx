@@ -155,6 +155,7 @@ export default function About() {
                 tr: `Sonrasında sipariş verirseniz, ${money(200)} ürününüzün fiyatından düşülür.`,
                 ru: `Если затем вы сделаете заказ, ${money(200)} вычтутся из стоимости товара.`,
                 de: `Wenn Sie danach bestellen, werden die ${money(200)} vom Preis Ihres Produkts abgezogen.`,
+                en: `And if you order afterwards, the ${money(200)} comes off the price of your product.`,
                 ar: `وإذا طلبتِ بعدها، تُخصم ${money(200)} من سعر منتجكِ.`,
               })}
             </p>

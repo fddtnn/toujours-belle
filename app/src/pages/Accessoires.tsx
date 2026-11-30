@@ -283,6 +283,7 @@ export default function Accessoires() {
     tr: `Merhaba, şunun fiyatını öğrenmek istiyorum: ${name}`,
     ru: `Здравствуйте, хотела бы узнать цену: ${name}`,
     de: `Hallo, ich möchte den Preis erfahren von: ${name}`,
+    en: `Hello, I would like to know the price of: ${name}`,
     ar: `السلام عليكم، أبغى أعرف سعر: ${name}`,
   });
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;

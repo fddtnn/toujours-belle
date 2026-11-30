@@ -744,7 +744,7 @@ export default function Wedding() {
                   />
                   <div>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', lineHeight: 1.5, marginBottom: '4px' }}>
-                      <strong>{card.name}</strong> — {tl(lang, { fr: 'coiffure par', ar: 'تصفيف بواسطة', tr: 'saç tasarımı', ru: 'причёска', de: 'Frisur von' })} {card.stylist}, {tl(lang, { fr: 'porte', ar: 'ترتدي', tr: 'kullandığı', ru: 'носит', de: 'trägt' })} <strong>{card.product}</strong>
+                      <strong>{card.name}</strong> — {tl(lang, { fr: 'coiffure par', ar: 'تصفيف بواسطة', tr: 'saç tasarımı', ru: 'причёска', de: 'Frisur von', en: 'hair by' })} {card.stylist}, {tl(lang, { fr: 'porte', ar: 'ترتدي', tr: 'kullandığı', ru: 'носит', de: 'trägt', en: 'wearing' })} <strong>{card.product}</strong>
                     </p>
                     <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c8adad', fontWeight: 500 }}>
                       {tl(lang, { fr: card.caption })}
