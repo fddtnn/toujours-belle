@@ -101,7 +101,7 @@ export const DICT_EN: Record<string, string> = {
   'Accessoires': 'Accessories',
   'Carré Court': 'Short bob',
   'Description': 'Description',
-  'Essayage IA': 'AI try-on',
+  'Essayage IA': 'AI try‑on',   // non-breaking hyphen: the nav column is narrow
   'Full Volume': 'Full volume',
   'Niveaux VIP': 'VIP tiers',
   'Nos Cheveux': 'Our hair',
