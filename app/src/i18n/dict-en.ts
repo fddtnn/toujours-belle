@@ -565,7 +565,6 @@ export const DICT_EN: Record<string, string> = {
   'Feuilles adhésives & toile de maintien': 'Adhesive sheets & grip fabric',
   'Dissolvants — trois formules': 'Removers — three formulas',
   'Colle Ultra Hold — Maximum Wear': 'Ultra Hold glue — Maximum Wear',
-  'Hair Spray — soin sans rinçage': 'Hair spray — leave-in care',
   'Fixing Spray — fixateur de maquillage': 'Fixing spray — makeup setter',
   'Shampoing colorant & shampoing violet': 'Colour shampoo & purple shampoo',
   'Assortiment Express de Couleur': 'Express colour match',
@@ -597,7 +596,6 @@ export const DICT_EN: Record<string, string> = {
   'Shampoing, après-shampoing, masque et huile. La routine entière pour cheveux naturels et perruques.': 'Shampoo, conditioner, mask and oil. The full routine for human hair and wigs.',
   'Adhésif liquide waterproof pour lace et polyuréthane. Trois couches pour la tenue la plus forte.': 'Waterproof liquid adhesive for lace and polyurethane. Three coats for the strongest hold.',
   'L’un ravive un brun qui a terni, l’autre annule les reflets jaunes d’un blond. À alterner avec votre shampoing habituel.': 'One revives a brown that has gone dull, the other cancels yellow tones in blonde. Alternate with your usual shampoo.',
-  'Nourrit, protège et fait briller sans alourdir. Huile d’argan, kératine et vitamine E. À vaporiser sur longueurs sèches ou humides. 100 ml.': 'Nourishes, protects and adds shine without weighing hair down. Argan oil, keratin and vitamin E. Spray on dry or damp lengths. 100 ml.',
   'Fixe le maquillage et le rafraîchit en cours de journée. Acide hyaluronique, eau de rose et vitamine E, fini naturel. 100 ml.': 'Sets makeup and refreshes it through the day. Hyaluronic acid, rose water and vitamin E, natural finish. 100 ml.',
 
   // ======================= terms of sale =================================
