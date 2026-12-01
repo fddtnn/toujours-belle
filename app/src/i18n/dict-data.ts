@@ -133,7 +133,6 @@ export const DICT_DATA: Record<string, DictEntry> = {
   'Après-Shampoing Hydratant': { tr: 'Nemlendirici saç kremi', ru: 'Увлажняющий кондиционер', de: 'Feuchtigkeitsspendende Spülung' },
   'Masque Réparateur': { tr: 'Onarıcı maske', ru: 'Восстанавливающая маска', de: 'Reparaturmaske' },
   'Sérum Elixir Argan': { tr: 'Argan elixir serum', ru: 'Сыворотка-эликсир с аргановым маслом', de: 'Argan-Elixier-Serum' },
-  'Hair Spray Nourrissant': { tr: 'Besleyici saç spreyi', ru: 'Питательный спрей для волос', de: 'Nährendes Haarspray' },
   'Brosse Lissante': { tr: 'Düzleştirici fırça', ru: 'Разглаживающая щётка', de: 'Glättbürste' },
   'Colle Perruque': { tr: 'Peruk yapıştırıcısı', ru: 'Клей для парика', de: 'Perückenkleber' },
   'Bonnet Satin': { tr: 'Saten bone', ru: 'Атласная шапочка', de: 'Satinhaube' },

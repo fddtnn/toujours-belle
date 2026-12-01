@@ -446,7 +446,6 @@ export const DICT_EN: Record<string, string> = {
   'Après-Shampoing Hydratant': 'Hydrating conditioner',
   'Masque Réparateur': 'Repair mask',
   'Sérum Elixir Argan': 'Argan elixir serum',
-  'Hair Spray Nourrissant': 'Nourishing hair spray',
   'Brosse Lissante': 'Smoothing brush',
   'Colle Perruque': 'Wig glue',
   'Bonnet Satin': 'Satin cap',

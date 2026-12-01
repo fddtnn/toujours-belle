@@ -139,24 +139,26 @@ export default function Wedding() {
       <section
         className="relative w-full overflow-hidden"
         style={{
-          minHeight: '85vh',
+          minHeight: '92vh',
           background: 'var(--tb-bg)',
         }}
       >
-        <div className="wed-reveal max-w-[1400px] mx-auto flex flex-col md:flex-row items-stretch" style={{ minHeight: '85vh' }}>
-          {/* Image left — BIG & STRETCHED */}
-          <div className="w-full md:w-3/5 relative overflow-hidden">
+        <div className="wed-reveal max-w-[1400px] mx-auto flex flex-col md:flex-row items-stretch" style={{ minHeight: '92vh' }}>
+          {/* Image left — full height, its own proportions.
+              The photo is a tall portrait; cropping it to a landscape panel
+              cut the dress off, so the column follows the image instead. */}
+          <div className="w-full md:w-auto relative flex items-center justify-center overflow-hidden">
             <img
               src="/images/bridal-hero-2027.jpg"
               alt="Bride wedding hair"
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ objectPosition: 'center 15%' }}
-            loading="lazy" />
-            {/* Subtle gradient overlay on right edge for blend */}
+              className="block w-full md:w-auto md:h-full object-contain"
+              style={{ maxHeight: '92vh' }}
+            />
+            {/* softens the edge where the photo meets the page */}
             <div
-              className="absolute top-0 right-0 bottom-0 hidden md:block"
+              className="absolute top-0 right-0 bottom-0 hidden md:block pointer-events-none"
               style={{
-                width: '120px',
+                width: '90px',
                 background: 'linear-gradient(to right, transparent 0%, var(--tb-bg) 100%)',
               }}
             />
@@ -164,8 +166,8 @@ export default function Wedding() {
 
           {/* Text right */}
           <div
-            className="w-full md:w-2/5 flex flex-col justify-center"
-            style={{ padding: '80px 40px', backgroundColor: 'var(--tb-bg)' }}
+            className="w-full md:flex-1 flex flex-col justify-center"
+            style={{ padding: '80px 48px', backgroundColor: 'var(--tb-bg)', maxWidth: '640px' }}
           >
             <p
               className="uppercase tracking-widest mb-6"
