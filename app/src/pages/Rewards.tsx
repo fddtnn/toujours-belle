@@ -22,7 +22,7 @@ const waysToEarn = [
   { icon: ShoppingBag, points: '200', labelFr: 'Après votre premier achat', labelAr: 'بعد أول عملية شراء' },
   { icon: Calendar, points: '500', labelFr: 'Célébrez votre anniversaire', labelAr: 'احتفل بعيد ميلادك' },
   { icon: MessageSquare, points: '300', labelFr: 'Écrivez un avis produit', labelAr: 'اكتب تقييم منتج' },
-  { icon: Star, points: '1', labelFr: 'Par 1 TND dépensé', labelAr: ' por كل 1 TND' },
+  { icon: Star, points: '1', labelFr: 'Par 1 TND dépensé', labelAr: 'عن كل 1 د.ت' },
   { icon: UserPlus, points: '45', labelFr: 'Parrainez une amie', labelAr: 'أحيلي صديقة' },
   { icon: Heart, points: '500', labelFr: 'Récompense anniversaire', labelAr: 'مكافأة الذكرى' },
 ];
@@ -387,12 +387,6 @@ export default function Rewards() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.55) 100%)' }} />
-                  <div
-                    className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: '#c8adad' }}
-                  >
-                    <Star size={18} color="var(--tb-bg-secondary)" fill="var(--tb-bg-secondary)" />
-                  </div>
                   <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '22px', color: 'var(--tb-bg-secondary)', fontWeight: 400, marginBottom: '2px' }}>
                     Toujours Belle {tl(lang, { fr: tier.name })}
                   </h3>
