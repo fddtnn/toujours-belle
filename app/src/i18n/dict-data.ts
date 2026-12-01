@@ -162,9 +162,6 @@ export const DICT_DATA: Record<string, DictEntry> = {
   '7. Dispositions Générales': { tr: '7. Genel hükümler', ru: '7. Общие положения', de: '7. Allgemeine Bestimmungen' },
 
   // --- online-only notice -------------------------------------------------
-  'Nous n’avons aucun magasin où se rendre.': { tr: 'Ziyaret edebileceğiniz bir mağazamız yok.', ru: 'У нас нет магазина, который можно посетить.', de: 'Wir haben kein Ladengeschäft, das Sie besuchen können.' },
-  'Tout se passe ici et sur WhatsApp.': { tr: 'Her şey burada ve WhatsApp üzerinden yürür.', ru: 'Всё происходит здесь и в WhatsApp.', de: 'Alles läuft hier und über WhatsApp.' },
-  'Votre commande vous est envoyée.': { tr: 'Siparişiniz adresinize gönderilir.', ru: 'Ваш заказ отправляется вам.', de: 'Ihre Bestellung wird Ihnen zugeschickt.' },
 
   // --- wedding style descriptions ----------------------------------------
   'Des ondulations naturelles ou un lissé parfait, nos extensions cheveux lâchés ajoutent volume et longueur pour un look romantique et aérien.': { tr: 'Doğal dalgalar ya da kusursuz düzlük: açık saç kaynaklarımız romantik ve hafif bir görünüm için hacim ve uzunluk katar.', ru: 'Естественные волны или идеальная гладкость: наши пряди для распущенных волос добавляют объём и длину для романтичного, воздушного образа.', de: 'Natürliche Wellen oder perfekte Glätte: unsere Extensions für offenes Haar schenken Volumen und Länge für einen romantischen, luftigen Look.' },

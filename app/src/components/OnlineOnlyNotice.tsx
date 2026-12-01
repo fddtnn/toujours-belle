@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Globe, Store, Truck, MessageCircle } from 'lucide-react';
+import { Globe, UserCheck, Truck, MessageCircle } from 'lucide-react';
+import { SocialRow } from './SocialLinks';
 
-/* The one thing a visitor has to know before anything else: there is no shop
-   to walk into.
+/* What a visitor meets first: the shop is online, and there is someone to
+   guide them through it.
 
    It only goes away on the button - no backdrop click, no Escape - because a
-   visitor who dismisses it by accident is exactly the one who turns up at an
+   visitor who dismisses it by accident is the one who later looks for an
    address that does not exist. Shown once per visit, not once ever: someone
-   who comes back a month later needs telling again. */
+   who comes back a month later needs telling again.
+
+   These strings carry all six languages inline rather than going through the
+   shared dictionary, because they exist only in this component. */
 const SEEN = 'tb-online-only-ack';
 
 export default function OnlineOnlyNotice() {
@@ -42,28 +46,51 @@ export default function OnlineOnlyNotice() {
 
   const points = [
     {
-      icon: Store,
-      fr: 'Pas de boutique physique',
-      ar: 'ما عندنا محل',
-      subFr: 'Nous n’avons aucun magasin où se rendre.',
-      subAr: 'ما عندنا أي فرع تزورينه.',
+      icon: UserCheck,
+      fr: 'Accompagnement personnalisé',
+      ar: 'مرافقة شخصية',
+      tr: 'Kişiye özel destek',
+      ru: 'Персональное сопровождение',
+      de: 'Persönliche Begleitung',
+      en: 'Personal guidance',
+      subFr: 'À travers une consultation avec nos experts.',
+      subAr: 'من خلال استشارة مع خبيراتنا.',
+      subTr: 'Uzmanlarımızla yapılan bir danışmanlık ile.',
+      subRu: 'Через консультацию с нашими экспертами.',
+      subDe: 'Über eine Beratung mit unseren Expertinnen.',
+      subEn: 'Through a consultation with our experts.',
     },
     {
       icon: Globe,
-      fr: 'Vente 100% en ligne',
-      ar: 'البيع أونلاين 100٪',
-      subFr: 'Tout se passe ici et sur WhatsApp.',
-      subAr: 'كل شي يتم هنا وعبر واتساب.',
+      fr: 'Vente exclusivement en ligne',
+      ar: 'البيع أونلاين حصرياً',
+      tr: 'Yalnızca online satış',
+      ru: 'Продажи только онлайн',
+      de: 'Verkauf ausschließlich online',
+      en: 'Online sales only',
+      subFr: 'Commandez facilement via notre site.',
+      subAr: 'اطلبي بسهولة عبر موقعنا.',
+      subTr: 'Sitemizden kolayca sipariş verin.',
+      subRu: 'Заказывайте легко на нашем сайте.',
+      subDe: 'Bestellen Sie bequem über unsere Website.',
+      subEn: 'Order easily through our site.',
     },
     {
       icon: Truck,
-      fr: 'Livraison partout',
-      ar: 'التوصيل لكل مكان',
-      subFr: 'Votre commande vous est envoyée.',
-      subAr: 'طلبكِ يوصلكِ لين عندكِ.',
+      fr: 'Livraison à domicile',
+      ar: 'التوصيل إلى باب بيتكِ',
+      tr: 'Adrese teslimat',
+      ru: 'Доставка на дом',
+      de: 'Lieferung nach Hause',
+      en: 'Delivery to your door',
+      subFr: 'Recevez votre commande chez vous, en Tunisie et à l’international.',
+      subAr: 'يصلكِ طلبكِ إلى بيتكِ، داخل تونس وخارجها.',
+      subTr: 'Siparişinizi evinizde teslim alın — Tünus’ta ve yurt dışında.',
+      subRu: 'Получайте заказ дома — в Тунисе и за рубежом.',
+      subDe: 'Erhalten Sie Ihre Bestellung zu Hause, in Tunesien und international.',
+      subEn: 'Receive your order at home, in Tunisia and internationally.',
     },
   ];
-
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
@@ -112,7 +139,14 @@ export default function OnlineOnlyNotice() {
               color: 'var(--tb-text)', marginBottom: '10px',
             }}
           >
-            {t({ fr: 'Nous vendons uniquement en ligne', ar: 'نبيع أونلاين فقط' })}
+            {t({
+              fr: 'L’élégance de Toujours Belle, où que vous soyez',
+              ar: 'أناقة توجور بيل، أينما كنتِ',
+              tr: 'Nerede olursanız olun, Toujours Belle zarafeti',
+              ru: 'Элегантность Toujours Belle, где бы вы ни были',
+              de: 'Die Eleganz von Toujours Belle, wo immer Sie sind',
+              en: 'The elegance of Toujours Belle, wherever you are',
+            })}
           </h2>
 
           <p
@@ -122,17 +156,23 @@ export default function OnlineOnlyNotice() {
             }}
           >
             {t({
-              fr: 'Toujours Belle n’a pas de boutique à visiter. Tout se fait en ligne, et votre commande vous est livrée.',
-              ar: 'توجور بيل ما عندها محل تزورينه. كل شي يتم أونلاين، وطلبكِ يوصلكِ لين عندكِ.',
+              fr: 'Une expérience personnalisée, entièrement en ligne.',
+              ar: 'تجربة شخصية، أونلاين بالكامل.',
+              tr: 'Tamamen online, kişiye özel bir deneyim.',
+              ru: 'Персональный опыт, полностью онлайн.',
+              de: 'Ein persönliches Erlebnis, vollständig online.',
+              en: 'A personal experience, entirely online.',
             })}
           </p>
         </div>
 
         <div className="px-8 pb-2">
           <ul className="space-y-3">
-            {points.map(({ icon: Icon, fr, ar, subFr, subAr }) => (
+            {points.map((p) => {
+              const Icon = p.icon;
+              return (
               <li
-                key={fr}
+                key={p.fr}
                 className="flex items-start gap-3"
                 style={{
                   backgroundColor: 'var(--tb-surface)',
@@ -158,7 +198,7 @@ export default function OnlineOnlyNotice() {
                       color: 'var(--tb-text)', lineHeight: 1.35,
                     }}
                   >
-                    {t({ fr, ar })}
+                    {t({ fr: p.fr, ar: p.ar, tr: p.tr, ru: p.ru, de: p.de, en: p.en })}
                   </span>
                   <span
                     className="block"
@@ -167,11 +207,12 @@ export default function OnlineOnlyNotice() {
                       color: 'var(--tb-text-secondary)', lineHeight: 1.5, marginTop: '2px',
                     }}
                   >
-                    {t({ fr: subFr, ar: subAr })}
+                    {t({ fr: p.subFr, ar: p.subAr, tr: p.subTr, ru: p.subRu, de: p.subDe, en: p.subEn })}
                   </span>
                 </span>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
 
@@ -201,6 +242,27 @@ export default function OnlineOnlyNotice() {
             <MessageCircle size={13} />
             {t({ fr: 'Une question ? Écrivez-nous sur WhatsApp.', ar: 'عندكِ سؤال؟ راسلينا على واتساب.' })}
           </p>
+
+          {/* The accounts the shop actually posts on, under the button where
+              a visitor looks for them after reading the card. */}
+          <p
+            className="text-center"
+            style={{
+              fontFamily: "'Inter', sans-serif", fontSize: '11px',
+              letterSpacing: '0.14em', textTransform: 'uppercase',
+              color: 'var(--tb-text-muted)', margin: '18px 0 10px',
+            }}
+          >
+            {t({
+              fr: 'Suivez-nous',
+              ar: 'تابعينا',
+              tr: 'Bizi takip edin',
+              ru: 'Подписывайтесь',
+              de: 'Folgen Sie uns',
+              en: 'Follow us',
+            })}
+          </p>
+          <SocialRow only={['instagram', 'tiktok', 'facebook']} size={19} gap={10} boxed />
         </div>
       </div>
     </div>

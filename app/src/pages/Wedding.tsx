@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
-import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '../sections/Footer';
@@ -12,65 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
 /*  DATA                                                               */
 /* ------------------------------------------------------------------ */
 
-const galleryItems = [
-  { id: 1, category: 'hair-up', label: 'Chignon', image: null, video: '/images/chignon-video.mp4' },
-  { id: 2, category: 'hair-up', label: 'Chignon', image: null },
-  { id: 3, category: 'hair-up', label: 'Chignon', image: null },
-  { id: 4, category: 'hair-down', label: 'Cheveux Lâchés', image: null },
-  { id: 5, category: 'hair-down', label: 'Cheveux Lâchés', image: null },
-  { id: 6, category: 'hair-down', label: 'Cheveux Lâchés', image: null },
-  { id: 7, category: 'half-up', label: 'Mi-Haut Mi-Bas', image: null, video: true },
-  { id: 8, category: 'half-up', label: 'Mi-Haut Mi-Bas', image: null },
-  { id: 9, category: 'half-up', label: 'Mi-Haut Mi-Bas', image: null },
-  { id: 10, category: 'braids', label: 'Tresses', image: '/images/braid-1.jpg' },
-  { id: 11, category: 'braids', label: 'Tresses', image: '/images/braid-2.jpg' },
-  { id: 12, category: 'braids', label: 'Tresses', image: '/images/braid-3.jpg' },
-];
 
-const styleDetails: Record<string, { titleFr: string; titleAr: string; descFr: string; descAr: string; productName: string; stylistName: string; stylistTitle: string; testimonial: string; }> = {
-  'hair-up': {
-    titleFr: 'Chignon',
-    titleAr: 'شعر مرفوع',
-    descFr: 'Élégants et intemporels, nos chignons subliment votre silhouette et tiennent parfaitement en place toute la journée de cérémonie.',
-    descAr: 'أنيقة وخالدة، تسريحات شعرنا المرفوع تبرز أنوثتكِ وتبقى مثالية طوال يوم الاحتفال.',
-    productName: 'Extension Chignon - 150g',
-    stylistName: 'Zoe Stevenson',
-    stylistTitle: 'Spécialiste Coiffure de Mariée',
-    testimonial: 'Cliphair est la seule marque avec laquelle je choisis de travailler, et celle que je recommande en toute confiance à toutes mes mariées pour leur grand jour.',
-  },
-  'hair-down': {
-    titleFr: 'Cheveux Lâchés',
-    titleAr: 'شعر منسدل',
-    descFr: 'Des ondulations naturelles ou un lissé parfait, nos extensions cheveux lâchés ajoutent volume et longueur pour un look romantique et aérien.',
-    descAr: 'خصلات طبيعية أو شعر ناعم مثالي، إضافاتنا تمنحكِ الحجم والطول لإطلالة رومانسية وخفيفة.',
-    productName: 'Extension Lisses - 160g',
-    stylistName: 'Mika Laurent',
-    stylistTitle: 'Styliste Bridal Paris',
-    testimonial: 'La qualité est incroyable, elles restent parfaitement en place toute la journée. Mes clientes sont toujours ravies du résultat final.',
-  },
-  'half-up': {
-    titleFr: 'Mi-Haut Mi-Bas',
-    titleAr: 'نصف مرفوع',
-    descFr: 'Le meilleur des deux mondes : volume en haut, fluidité en bas. Idéal pour un look de mariée à la fois sophistiqué et naturel.',
-    descAr: 'أفضل ما في العالمين: حجم في الأعلى، انسيابية في الأسفل. مثالي لإطلالة عروس أنيقة وطبيعية.',
-    productName: 'Extension Mi-Haut - 140g',
-    stylistName: 'Sabrina Elbaz',
-    stylistTitle: 'Maquilleuse & Coiffeuse',
-    testimonial: 'Je les ai utilisées pour des dizaines de mariées, le résultat est toujours impeccable. La couleur se fond parfaitement avec les cheveux naturels.',
-  },
-  'braids': {
-    titleFr: 'Tresses',
-    titleAr: 'ضفائر',
-    descFr: 'Des tresses romantiques et travaillées qui apportent une touche bohème chic à votre look de mariée. Résistantes et confortables.',
-    descAr: 'ضفائر رومانسية وأنيقة تضيف لمسة بوهيمية شيك إلى إطلالة العروس. متينة ومريحة.',
-    productName: 'Extension Tressée - 130g',
-    stylistName: 'Lucy Martin',
-    stylistTitle: 'Coiffeuse Événementielle',
-    testimonial: 'Excellent rapport qualité-prix. Les extensions tiennent parfaitement pendant le coiffage en tresse. Je les recommande à toutes mes clientes.',
-  },
-};
 
-const filters = ['all', 'hair-up', 'hair-down', 'half-up', 'braids'];
 
 const ctaCards = [
   {
@@ -102,12 +45,6 @@ const reviews = [
   { name: 'Jessica', text: "Je ne peux que recommander ! La qualité était incroyable et l'assortiment de couleur était parfait. J'étais nerveuse à l'idée d'acheter des extensions en ligne mais le guide des couleurs était exact. Ma coiffure de mariée était tout ce dont j'avais rêvé et plus encore !" },
 ];
 
-const ugcCards = [
-  { name: 'Emma', stylist: '@hairbyemma', product: 'Seamless Full Head 150g', caption: 'Ondulations de mariée romantiques pour le vignoble d\'Emma' },
-  { name: 'Sophia', stylist: '@bridalglam', product: 'Classic Full Head 130g', caption: 'Chignon élégant de Sophia pour sa cérémonie en cathédrale' },
-  { name: 'Isabella', stylist: '@weddinghairpro', product: 'Double Weft 180g', caption: 'Style bohème mi-haut d\'Isabella au bord de la mer' },
-  { name: 'Olivia', stylist: '@luxelocks', product: 'Ultra-Volume 240g', caption: 'Glamour hollywoodien d\'Olivia pour son mariage en ville' },
-];
 
 /* ------------------------------------------------------------------ */
 /*  COMPONENT                                                          */
@@ -117,11 +54,9 @@ export default function Wedding() {
   const { lang } = useLanguage();
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
-  const [activeFilter, setActiveFilter] = useState('all');
   const [readMore, setReadMore] = useState(false);
   const [carouselIdx, setCarouselIdx] = useState(0);
   const [expandedReview, setExpandedReview] = useState<number | null>(null);
-  const [videoModal, setVideoModal] = useState<string | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -164,14 +99,11 @@ export default function Wedding() {
     startAutoplay();
   };
 
-  const filteredGallery = activeFilter === 'all'
-    ? galleryItems
-    : galleryItems.filter((item) => item.category === activeFilter);
 
   const t = {
     heroTitle: tl(lang, {
-    fr: 'Extensions pour Mariage — Collection Mariée 2026',
-    ar: 'إكسسوارات شعر الزفاف — مجموكة العروس 2026',
+    fr: 'Extensions pour Mariage — Collection Mariée 2027',
+    ar: 'إكسسوارات شعر الزفاف — مجموعة العروس 2027',
   }),
     heroSub: tl(lang, {
     fr: 'Naturellement Vous',
@@ -200,13 +132,6 @@ export default function Wedding() {
     shopNow: tl(lang, { fr: 'Acheter', ar: 'تسوقي' }),
   };
 
-  const filterLabels: Record<string, string> = {
-    all: t.all,
-    'hair-up': t.hairUp,
-    'hair-down': t.hairDown,
-    'half-up': t.halfUp,
-    braids: t.braids,
-  };
 
   return (
     <div ref={pageRef} style={{ backgroundColor: 'var(--tb-card)', fontFamily: "'Inter', sans-serif" }}>
@@ -246,7 +171,7 @@ export default function Wedding() {
               className="uppercase tracking-widest mb-6"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: '#c8adad', fontWeight: 600, letterSpacing: '0.25em' }}
             >
-              {tl(lang, { fr: 'COLLECTION MARIAGE 2026', ar: 'مجموعة الزفاف 2026' })}
+              {tl(lang, { fr: 'COLLECTION MARIAGE 2027', ar: 'مجموعة الزفاف 2027' })}
             </p>
             <h1
               style={{
@@ -316,192 +241,57 @@ export default function Wedding() {
         </div>
       </section>
 
-      {/* ========== SECTION 3 — STYLE FILTER + GALLERY ========== */}
-      <section style={{ padding: '0 0 80px', backgroundColor: 'var(--tb-card)' }}>
-        <div className="max-w-[1200px] mx-auto px-6">
-          <h2
-            className="wed-reveal mb-8"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.02em' }}
+      {/* ========== SECTION 3 — COLLECTION COMING SOON ========== */}
+      {/* The 2027 collection is not photographed yet. Rather than show empty
+          placeholder tiles and a single old clip, the section says so. */}
+      <section style={{ padding: '0 24px 80px', backgroundColor: 'var(--tb-card)' }}>
+        <div className="max-w-[1200px] mx-auto wed-reveal">
+          <div
+            className="flex flex-col items-center justify-center text-center"
+            style={{
+              borderRadius: '24px',
+              border: '1px solid var(--tb-border)',
+              backgroundColor: 'var(--tb-bg)',
+              padding: '72px 24px',
+            }}
           >
-            {t.chooseStyle}
-          </h2>
-
-          {/* Filter buttons */}
-          <div className="wed-reveal flex gap-3 mb-8 flex-wrap">
-            {filters.map((f) => (
-              <button
-                key={f}
-                onClick={() => setActiveFilter(f)}
-                className="transition-all duration-200"
-                style={{
-                  padding: '10px 24px',
-                  borderRadius: '50px',
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                  backgroundColor: activeFilter === f ? 'var(--tb-text)' : 'var(--tb-card)',
-                  color: activeFilter === f ? 'var(--tb-card)' : 'var(--tb-text)',
-                  border: activeFilter === f ? '1px solid var(--tb-text)' : '1px solid var(--tb-border)',
-                }}
-              >
-                {filterLabels[f]}
-              </button>
-            ))}
-          </div>
-
-          {/* Gallery — 2-column layout: Image Grid + Details */}
-          <div className="wed-reveal flex flex-col lg:flex-row gap-8">
-            {/* LEFT: Image Grid (2 cols × 3 rows) */}
-            <div className="relative" style={{ flex: '1.4' }}>
-              <div
-                className="grid grid-cols-2 gap-3"
-                style={{ minHeight: '480px' }}
-              >
-                {filteredGallery.slice(0, 6).map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className="overflow-hidden transition-all duration-300 hover:scale-[1.02] relative"
-                    style={{
-                      borderRadius: '16px',
-                      aspectRatio: '1/1.05',
-                      background: item.image || item.video ? 'var(--tb-surface)' : `linear-gradient(135deg, #F9E8E4 0%, #f0e0d8 50%, #E8D5B0 100%)`,
-                      cursor: item.video ? 'pointer' : 'default',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    {item.video ? (
-                      <>
-                        <video
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="w-full h-full object-cover"
-                          style={{ borderRadius: '16px' }}
-                        >
-                          <source src={item.video} type="video/mp4" />
-                        </video>
-                        <button
-                          type="button"
-                          onClick={() => setVideoModal(item.video)}
-                          style={{
-                            position: 'absolute', inset: 0, zIndex: 2,
-                            background: 'rgba(0,0,0,0.1)', border: 'none', cursor: 'pointer',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            borderRadius: '16px', transition: 'background 0.3s ease',
-                          }}
-                          onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(0,0,0,0.05)'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(0,0,0,0.1)'; }}
-                        >
-                          <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 16px rgba(0,0,0,0.12)' }}>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--tb-text)"><polygon points="8,5 8,19 19,12" /></svg>
-                          </div>
-                        </button>
-                      </>
-                    ) : item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.label}
-                        className="w-full h-full object-cover"
-                        style={{ borderRadius: '16px' }}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '16px', color: 'var(--tb-text)', opacity: 0.35 }}>
-                        {item.label}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-              {/* Navigation arrows */}
-              {filteredGallery.length > 6 && (
-                <div className="flex justify-center gap-4 mt-4">
-                  <button
-                    className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-                    style={{ backgroundColor: 'var(--tb-bg)', border: '1px solid var(--tb-border)', cursor: 'pointer' }}
-                  >
-                    <ChevronLeft size={18} color="var(--tb-text)" />
-                  </button>
-                  <button
-                    className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-                    style={{ backgroundColor: 'var(--tb-bg)', border: '1px solid var(--tb-border)', cursor: 'pointer' }}
-                  >
-                    <ChevronRight size={18} color="var(--tb-text)" />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* RIGHT: Details Panel */}
-            <div style={{ flex: '1', maxWidth: '400px' }}>
-              {(() => {
-                const firstItem = filteredGallery[0];
-                const detail = firstItem ? styleDetails[firstItem.category] : null;
-                if (!detail) return null;
-                return (
-                  <div>
-                    <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: '28px', fontWeight: 500, color: 'var(--tb-text)', marginBottom: '12px' }}>
-                      {tl(lang, { fr: detail.titleFr, ar: detail.titleAr })}
-                    </h3>
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: '#5a5a5a', lineHeight: 1.7, marginBottom: '24px' }}>
-                      {tl(lang, { fr: detail.descFr, ar: detail.descAr })}
-                    </p>
-
-                    {/* Product Grid */}
-                    <div className="grid grid-cols-2 gap-2 mb-4">
-                      <div style={{ borderRadius: '12px', overflow: 'hidden', aspectRatio: '1', backgroundColor: 'var(--tb-surface)' }}>
-                        <img src="/images/braid-1.jpg" alt="Product" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <div style={{ borderRadius: '12px', overflow: 'hidden', aspectRatio: '1', backgroundColor: 'var(--tb-surface)' }}>
-                          <img src="/images/braid-2.jpg" alt="Product" className="w-full h-full object-cover" loading="lazy" />
-                        </div>
-                        <div style={{ borderRadius: '12px', overflow: 'hidden', aspectRatio: '1', backgroundColor: 'var(--tb-surface)' }}>
-                          <img src="/images/braid-3.jpg" alt="Product" className="w-full h-full object-cover" loading="lazy" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Shop Now Card */}
-                    <div className="flex items-center gap-3 mb-6" style={{ backgroundColor: 'var(--tb-surface)', borderRadius: '12px', padding: '14px 16px' }}>
-                      <div style={{ width: '48px', height: '48px', borderRadius: '8px', overflow: 'hidden', flexShrink: 0 }}>
-                        <img src="/images/braid-1.jpg" alt="Product" className="w-full h-full object-cover" loading="lazy" />
-                      </div>
-                      <div style={{ flex: 1 }}>
-                        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', fontWeight: 500 }}>{detail.productName}</p>
-                      </div>
-                      <button
-                        className="transition-all hover:opacity-80"
-                        style={{
-                          padding: '10px 20px', borderRadius: '8px', backgroundColor: 'var(--tb-text)', color: 'var(--tb-card)',
-                          fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500, border: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {tl(lang, { fr: 'Acheter', ar: 'تسوقي' })}
-                      </button>
-                    </div>
-
-                    {/* Stylist Testimonial */}
-                    <div style={{ backgroundColor: 'var(--tb-bg)', borderRadius: '16px', padding: '24px', border: '1px solid var(--tb-border)' }}>
-                      <div className="flex items-center gap-2 mb-3">
-                        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 600, color: 'var(--tb-text)' }}>{detail.stylistName}</span>
-                        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-muted)' }}>{detail.stylistTitle}</span>
-                        <div className="flex gap-0.5">
-                          {[1,2,3,4,5].map(s => <Star key={s} size={12} fill="var(--tb-text)" color="var(--tb-text)" />)}
-                        </div>
-                      </div>
-                      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: '#5a5a5a', lineHeight: 1.7 }}>
-                        "{detail.testimonial}"
-                      </p>
-                    </div>
-                  </div>
-                );
-              })()}
-            </div>
+            <Sparkles size={26} style={{ color: 'var(--tb-accent-text)', marginBottom: '18px' }} />
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '11px',
+                letterSpacing: '0.18em', textTransform: 'uppercase',
+                color: 'var(--tb-accent-text)', marginBottom: '14px',
+              }}
+            >
+              {tl(lang, {
+                fr: 'COLLECTION MARIAGE 2027',
+                ar: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0632\u0641\u0627\u0641 2027',
+              })}
+            </p>
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', serif", fontWeight: 400,
+                fontSize: 'clamp(2rem, 5vw, 3rem)', lineHeight: 1.15,
+                color: 'var(--tb-text)', marginBottom: '14px',
+              }}
+            >
+              Coming soon
+            </h2>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '15px', lineHeight: 1.7,
+                color: 'var(--tb-text-secondary)', maxWidth: '46ch',
+              }}
+            >
+              {tl(lang, {
+                fr: 'Les photos de la collection arrivent bient\u00f4t. \u00c9crivez-nous en attendant, nous vous conseillons d\u00e8s maintenant.',
+                ar: '\u0635\u0648\u0631 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0629 \u0642\u0631\u064a\u0628\u0627\u064b. \u0631\u0627\u0633\u0644\u064a\u0646\u0627 \u0641\u064a \u0627\u0644\u0623\u062b\u0646\u0627\u0621 \u0648\u0646\u0633\u0627\u0639\u062f\u0643\u0650 \u0645\u0646 \u0627\u0644\u0622\u0646.',
+                tr: 'Koleksiyonun foto\u011fraflar\u0131 \u00e7ok yak\u0131nda. Bu arada bize yaz\u0131n, \u015fimdiden size yol g\u00f6sterelim.',
+                ru: '\u0424\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438 \u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u0438 \u0441\u043a\u043e\u0440\u043e \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f. \u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u043d\u0430\u043c \u2014 \u043c\u044b \u043f\u043e\u0434\u0441\u043a\u0430\u0436\u0435\u043c \u0443\u0436\u0435 \u0441\u0435\u0439\u0447\u0430\u0441.',
+                de: 'Die Fotos der Kollektion folgen in K\u00fcrze. Schreiben Sie uns in der Zwischenzeit, wir beraten Sie schon jetzt.',
+                en: 'The collection photos are coming shortly. Write to us in the meantime and we will advise you now.',
+              })}
+            </p>
           </div>
         </div>
       </section>
@@ -692,77 +482,6 @@ export default function Wedding() {
         </div>
       </section>
 
-      {/* ========== SECTION 6 — UGC SOCIAL PROOF ========== */}
-      <section style={{ padding: '80px 24px', backgroundColor: 'var(--tb-bg)' }}>
-        <div className="max-w-[1200px] mx-auto">
-          <h2
-            className="wed-reveal text-center mb-4"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.02em' }}
-          >
-            {t.ugcTitle}
-          </h2>
-          <p
-            className="wed-reveal text-center mb-12 max-w-2xl mx-auto"
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', lineHeight: 1.7, color: '#666666' }}
-          >
-            {t.ugcSub}
-          </p>
-
-          <div
-            className="flex gap-4 overflow-x-auto pb-4"
-            style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'thin' }}
-          >
-            {ugcCards.map((card, idx) => (
-              <div
-                key={idx}
-                className="wed-reveal flex-shrink-0"
-                style={{ width: '300px', scrollSnapAlign: 'start' }}
-              >
-                {/* Main image */}
-                <div
-                  className="mb-4"
-                  style={{
-                    width: '300px',
-                    height: '380px',
-                    borderRadius: '12px',
-                    background: `linear-gradient(135deg, #F9E8E4 0%, #E8D5B0 50%, #f0e0d0 100%)`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '48px', color: 'var(--tb-text)', opacity: 0.15 }}>
-                    {card.name.charAt(0)}
-                  </span>
-                </div>
-
-                {/* Product thumb + caption */}
-                <div className="flex items-start gap-3">
-                  <div
-                    className="flex-shrink-0"
-                    style={{ width: '40px', height: '40px', borderRadius: '6px', backgroundColor: 'var(--tb-border)' }}
-                  />
-                  <div>
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text)', lineHeight: 1.5, marginBottom: '4px' }}>
-                      <strong>{card.name}</strong> — {tl(lang, { fr: 'coiffure par', ar: 'تصفيف بواسطة', tr: 'saç tasarımı', ru: 'причёска', de: 'Frisur von', en: 'hair by' })} {card.stylist}, {tl(lang, { fr: 'porte', ar: 'ترتدي', tr: 'kullandığı', ru: 'носит', de: 'trägt', en: 'wearing' })} <strong>{card.product}</strong>
-                    </p>
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c8adad', fontWeight: 500 }}>
-                      {tl(lang, { fr: card.caption })}
-                    </p>
-                    <button
-                      className="mt-2 hover:opacity-70 transition-opacity"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 600, color: '#c8adad', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline' }}
-                    >
-                      {t.shopNow} →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Back link */}
       <div className="max-w-7xl mx-auto px-6 py-6" style={{ backgroundColor: 'var(--tb-card)' }}>
         <button
@@ -773,47 +492,6 @@ export default function Wedding() {
           {tl(lang, { fr: "← Retour à l'accueil", ar: 'العودة إلى الرئيسية →' })}
         </button>
       </div>
-
-      {/* Video Modal Popup */}
-      {videoModal && (
-        <div
-          style={{
-            position: 'fixed', inset: 0, zIndex: 9999,
-            backgroundColor: 'rgba(0,0,0,0.85)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            padding: '20px',
-          }}
-          onClick={() => setVideoModal(null)}
-        >
-          <div
-            style={{ position: 'relative', maxWidth: '900px', width: '100%', borderRadius: '12px', overflow: 'hidden' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Close button */}
-            <button
-              onClick={() => setVideoModal(null)}
-              style={{
-                position: 'absolute', top: '12px', right: '12px', zIndex: 10,
-                width: '36px', height: '36px', borderRadius: '50%',
-                backgroundColor: 'rgba(0,0,0,0.6)', border: 'none', cursor: 'pointer',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: 'var(--tb-card)', fontSize: '18px', transition: 'background 0.2s',
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.9)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(0,0,0,0.6)'; }}
-            >
-              ✕
-            </button>
-            <video
-              src={videoModal}
-              autoPlay
-              controls
-              playsInline
-              style={{ width: '100%', height: 'auto', maxHeight: '80vh', display: 'block', borderRadius: '12px' }}
-            />
-          </div>
-        </div>
-      )}
 
       <Footer />
     </div>
