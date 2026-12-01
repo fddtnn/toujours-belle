@@ -147,7 +147,7 @@ export default function Wedding() {
           {/* Image left — BIG & STRETCHED */}
           <div className="w-full md:w-3/5 relative overflow-hidden">
             <img
-              src="/images/bridal-hero.jpg"
+              src="/images/bridal-hero-2027.jpg"
               alt="Bride wedding hair"
               className="absolute inset-0 w-full h-full object-cover"
               style={{ objectPosition: 'center 15%' }}

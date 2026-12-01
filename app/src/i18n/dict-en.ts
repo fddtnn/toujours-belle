@@ -241,7 +241,6 @@ export const DICT_EN: Record<string, string> = {
   '100% Cheveux Humains Remy': '100% Remy human hair',
   'Cheveux Ondulé - perruque': 'Wavy hair - wig',
   'Cookies et stockage local': 'Cookies and local storage',
-  'À LIRE AVANT DE COMMENCER': 'READ BEFORE YOU START',
   'ESSAYAGE VIRTUEL IA OFFERT': 'FREE AI VIRTUAL TRY-ON',
   'Rejoignez Notre Communauté': 'Join our community',
   'Toujours Belle E-Gift Card': 'Toujours Belle e-gift card',

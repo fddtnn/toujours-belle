@@ -128,7 +128,14 @@ export default function OnlineOnlyNotice() {
               color: 'var(--tb-accent-text)', marginBottom: '10px',
             }}
           >
-            {t({ fr: 'À LIRE AVANT DE COMMENCER', ar: 'اقرئي قبل أن تبدئي' })}
+            {t({
+              fr: 'Bienvenue',
+              ar: 'أهلاً بكِ',
+              tr: 'Hoş geldiniz',
+              ru: 'Добро пожаловать',
+              de: 'Willkommen',
+              en: 'Welcome',
+            })}
           </p>
 
           <h2

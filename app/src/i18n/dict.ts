@@ -245,7 +245,6 @@ export const DICT: Record<string, DictEntry> = {
   '100% Cheveux Humains Remy': { tr: '%100 Remy insan saçı', ru: '100% натуральные волосы Remy', de: '100% Remy-Echthaar' },
   'Cheveux Ondulé - perruque': { tr: 'Dalgalı saç - peruk', ru: 'Волнистые волосы - парик', de: 'Gewelltes Haar - Perücke' },
   'Cookies et stockage local': { tr: 'Çerezler ve yerel depolama', ru: 'Cookies и локальное хранилище', de: 'Cookies und lokaler Speicher' },
-  'À LIRE AVANT DE COMMENCER': { tr: 'BAŞLAMADAN ÖNCE OKUYUN', ru: 'ПРОЧТИТЕ ПЕРЕД НАЧАЛОМ', de: 'VOR DEM START LESEN' },
   'ESSAYAGE VIRTUEL IA OFFERT': { tr: 'ÜCRETSİZ YAPAY ZEKÂ DENEMESİ', ru: 'БЕСПЛАТНАЯ ИИ-ПРИМЕРКА', de: 'KOSTENLOSE KI-ANPROBE' },
   'Rejoignez Notre Communauté': { tr: 'Topluluğumuza katılın', ru: 'Присоединяйтесь к нам', de: 'Werden Sie Teil unserer Community' },
   'Toujours Belle E-Gift Card': { tr: 'Toujours Belle hediye kartı', ru: 'Подарочная карта Toujours Belle', de: 'Toujours Belle Geschenkkarte' },
