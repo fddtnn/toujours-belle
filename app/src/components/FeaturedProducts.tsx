@@ -59,7 +59,7 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
               <div className="overflow-hidden flex items-center justify-center" style={{ aspectRatio: '1/1.2', backgroundColor: '#f5ece8' }}>
-                <img src={p.image} alt={tl(lang, { fr: p.nameFr, ar: p.nameAr })} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <img src={p.image} alt={tl(lang, { fr: p.nameFr, ar: p.nameAr })} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               </div>
               <div className="p-4">
                 <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: 'var(--tb-accent-text)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{tl(lang, { fr: p.typeFr, ar: p.typeAr })}</span>
