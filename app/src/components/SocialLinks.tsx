@@ -25,6 +25,12 @@ export const SOCIAL: Social[] = [
   { name: 'threads', url: 'https://www.threads.com/@boutique_toujours_belle', label: 'Threads' },
 ];
 
+/* The shop's WhatsApp, in both the forms the site needs: digits for a wa.me
+   link, and spaced for reading. It used to be a placeholder repeated in four
+   files. */
+export const WHATSAPP = '21654983989';
+export const WHATSAPP_DISPLAY = '+216 54 983 989';
+
 export function SocialIcon({ name, size = 18 }: { name: string; size?: number }) {
   const iconColor = 'var(--tb-text)';
   const s = String(size);

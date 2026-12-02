@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import { WHATSAPP } from '../components/SocialLinks';
 import { useEffect, useRef } from 'react';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
@@ -8,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /* Same number the rest of the site uses. */
-const WHATSAPP = '33123456789';
+
 
 export default function About() {
   const { t, lang, isRTL } = useLanguage();
@@ -156,6 +157,8 @@ export default function About() {
                 ru: `Если затем вы сделаете заказ, ${money(200)} вычтутся из стоимости товара.`,
                 de: `Wenn Sie danach bestellen, werden die ${money(200)} vom Preis Ihres Produkts abgezogen.`,
                 en: `And if you order afterwards, the ${money(200)} comes off the price of your product.`,
+                es: `Y si después compra, los ${money(200)} se descuentan del precio de su producto.`,
+                it: `E se poi ordina, i ${money(200)} vengono scalati dal prezzo del suo prodotto.`,
                 ar: `وإذا طلبتِ بعدها، تُخصم ${money(200)} من سعر منتجكِ.`,
               })}
             </p>

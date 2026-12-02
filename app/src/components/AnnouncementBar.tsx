@@ -5,11 +5,11 @@ import { useLanguage, type Phrase } from '../context/LanguageContext';
 /* These five were hard-coded French and stayed French in every language,
    Arabic included. */
 const messages: Phrase[] = [
-  { fr: 'Essayage Virtuel IA Offert', ar: 'تجربة افتراضية مجانية بالذكاء الاصطناعي', tr: 'Ücretsiz yapay zekâ ile sanal deneme', ru: 'Бесплатная виртуальная ИИ-примерка', de: 'Kostenlose virtuelle KI-Anprobe', en: 'Free AI virtual try-on' },
-  { fr: 'Paiement par Facilité Sans Intérêt', ar: 'دفع بالتقسيط بدون فوائد', tr: 'Faizsiz taksitle ödeme', ru: 'Рассрочка без процентов', de: 'Ratenzahlung ohne Zinsen', en: 'Interest-free instalments' },
-  { fr: 'Livraison Rapide dans Toute la Tunisie', ar: 'توصيل سريع إلى كل تونس', tr: 'Tüm Tünus’a hızlı teslimat', ru: 'Быстрая доставка по всему Тунису', de: 'Schnelle Lieferung in ganz Tunesien', en: 'Fast delivery across Tunisia' },
-  { fr: 'Livraison Internationale Disponible', ar: 'الشحن الدولي متاح', tr: 'Uluslararası gönderim mevcut', ru: 'Доступна международная доставка', de: 'Internationaler Versand verfügbar', en: 'International shipping available' },
-  { fr: 'Accompagnement Personnalisé par Expert', ar: 'مرافقة شخصية من خبيرة', tr: 'Uzman eşliğinde kişiye özel destek', ru: 'Персональное сопровождение эксперта', de: 'Persönliche Begleitung durch eine Expertin', en: 'Personal guidance from an expert' },
+  { fr: 'Essayage Virtuel IA Offert', ar: 'تجربة افتراضية مجانية بالذكاء الاصطناعي', tr: 'Ücretsiz yapay zekâ ile sanal deneme', ru: 'Бесплатная виртуальная ИИ-примерка', de: 'Kostenlose virtuelle KI-Anprobe', en: 'Free AI virtual try-on', es: 'Prueba virtual con IA gratuita', it: 'Prova virtuale con IA gratuita' },
+  { fr: 'Paiement par Facilité Sans Intérêt', ar: 'دفع بالتقسيط بدون فوائد', tr: 'Faizsiz taksitle ödeme', ru: 'Рассрочка без процентов', de: 'Ratenzahlung ohne Zinsen', en: 'Interest-free instalments', es: 'Pago a plazos sin intereses', it: 'Pagamento a rate senza interessi' },
+  { fr: 'Livraison Rapide dans Toute la Tunisie', ar: 'توصيل سريع إلى كل تونس', tr: 'Tüm Tünus’a hızlı teslimat', ru: 'Быстрая доставка по всему Тунису', de: 'Schnelle Lieferung in ganz Tunesien', en: 'Fast delivery across Tunisia', es: 'Envío rápido a toda Túnez', it: 'Spedizione rapida in tutta la Tunisia' },
+  { fr: 'Livraison Internationale Disponible', ar: 'الشحن الدولي متاح', tr: 'Uluslararası gönderim mevcut', ru: 'Доступна международная доставка', de: 'Internationaler Versand verfügbar', en: 'International shipping available', es: 'Envío internacional disponible', it: 'Spedizione internazionale disponibile' },
+  { fr: 'Accompagnement Personnalisé par Expert', ar: 'مرافقة شخصية من خبيرة', tr: 'Uzman eşliğinde kişiye özel destek', ru: 'Персональное сопровождение эксперта', de: 'Persönliche Begleitung durch eine Expertin', en: 'Personal guidance from an expert', es: 'Acompañamiento personal de una experta', it: 'Accompagnamento personale di un\u2019esperta' },
 ];
 
 export default function AnnouncementBar() {

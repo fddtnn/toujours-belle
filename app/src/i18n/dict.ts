@@ -231,7 +231,6 @@ export const DICT: Record<string, DictEntry> = {
   'Chargement MediaPipe...': { tr: 'MediaPipe yükleniyor...', ru: 'Загрузка MediaPipe...', de: 'MediaPipe wird geladen...' },
   'Choisissez Votre Teinte': { tr: 'Tonunuzu seçin', ru: 'Выберите свой оттенок', de: 'Wählen Sie Ihren Farbton' },
   'Découvrir la Collection': { tr: 'Koleksiyonu keşfedin', ru: 'Смотреть коллекцию', de: 'Kollektion entdecken' },
-  'Les avis de nos Mariées': { tr: 'Gelinlerimizin yorumları', ru: 'Отзывы наших невест', de: 'Stimmen unserer Bräute' },
   'Perruques Extra Longues': { tr: 'Ekstra uzun peruklar', ru: 'Очень длинные парики', de: 'Extra lange Perücken' },
   'Quatre Types de Cheveux': { tr: 'Dört saç tipi', ru: 'Четыре типа волос', de: 'Vier Haartypen' },
   'Cheveux Boucles - frange': { tr: 'Bukleli saç - kâkül', ru: 'Кудрявые волосы - чёлка', de: 'Lockiges Haar - Pony' },

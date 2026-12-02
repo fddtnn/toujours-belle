@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { WHATSAPP } from '../components/SocialLinks';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { ChevronRight, MessageCircle } from 'lucide-react';
@@ -8,7 +9,7 @@ import Footer from '../sections/Footer';
    order - quantity, format, what is already in the basket - so the card asks
    for the price instead of inventing one, and hands the question straight to
    WhatsApp with the product already named. */
-const WHATSAPP = '33123456789';
+
 
 type Item = {
   id: string;
@@ -276,6 +277,8 @@ export default function Accessoires() {
     ru: `Здравствуйте, хотела бы узнать цену: ${name}`,
     de: `Hallo, ich möchte den Preis erfahren von: ${name}`,
     en: `Hello, I would like to know the price of: ${name}`,
+    es: `Hola, me gustaría saber el precio de: ${name}`,
+    it: `Buongiorno, vorrei sapere il prezzo di: ${name}`,
     ar: `السلام عليكم، أبغى أعرف سعر: ${name}`,
   });
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;

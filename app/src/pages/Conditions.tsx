@@ -252,6 +252,61 @@ export default function Conditions() {
 
           {/* Sections */}
           <div className="space-y-6">
+            {/* Set apart from the numbered sections: these two lines decide
+                whether an order is confirmed at all, so they are read first. */}
+            <div
+              className="cond-animate rounded-xl p-6 lg:p-8"
+              style={{
+                backgroundColor: 'var(--tb-tint)',
+                border: '1px solid var(--tb-accent-text)',
+                boxShadow: '0 4px 24px rgba(0,0,0,0.04)',
+              }}
+            >
+              <ul className="space-y-3">
+                {[
+                  {
+                    fr: 'Commandes en Tunisie : Confirmation de commande uniquement apr\u00e8s versement d\u2019un acompte.',
+                    ar: '\u0627\u0644\u0637\u0644\u0628\u0627\u062a \u062f\u0627\u062e\u0644 \u062a\u0648\u0646\u0633: \u0644\u0627 \u064a\u064f\u0624\u0643\u0651\u062f \u0627\u0644\u0637\u0644\u0628 \u0625\u0644\u0627 \u0628\u0639\u062f \u062f\u0641\u0639 \u0639\u0631\u0628\u0648\u0646.',
+                    tr: 'T\u00fcnus i\u00e7i sipari\u015fler: Sipari\u015f yaln\u0131zca kapora \u00f6dendikten sonra onaylan\u0131r.',
+                    ru: '\u0417\u0430\u043a\u0430\u0437\u044b \u0432 \u0422\u0443\u043d\u0438\u0441\u0435: \u0437\u0430\u043a\u0430\u0437 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u0441\u043b\u0435 \u0432\u043d\u0435\u0441\u0435\u043d\u0438\u044f \u043f\u0440\u0435\u0434\u043e\u043f\u043b\u0430\u0442\u044b.',
+                    de: 'Bestellungen in Tunesien: Die Bestellung wird erst nach Zahlung einer Anzahlung best\u00e4tigt.',
+                    en: 'Orders within Tunisia: an order is only confirmed once a deposit has been paid.',
+                    es: 'Pedidos en Túnez: el pedido solo se confirma una vez abonado un anticipo.',
+                    it: 'Ordini in Tunisia: l’ordine viene confermato solo dopo il versamento di un acconto.',
+                  },
+                  {
+                    fr: 'Commandes internationales : Paiement int\u00e9gral \u00e0 l\u2019avance, frais de livraison internationale non inclus.',
+                    ar: '\u0627\u0644\u0637\u0644\u0628\u0627\u062a \u0627\u0644\u062f\u0648\u0644\u064a\u0629: \u0627\u0644\u062f\u0641\u0639 \u0643\u0627\u0645\u0644\u0627\u064b \u0645\u0642\u062f\u0651\u0645\u0627\u064b\u060c \u0648\u0631\u0633\u0648\u0645 \u0627\u0644\u0634\u062d\u0646 \u0627\u0644\u062f\u0648\u0644\u064a \u063a\u064a\u0631 \u0645\u0634\u0645\u0648\u0644\u0629.',
+                    tr: 'Uluslararas\u0131 sipari\u015fler: \u00d6deme pe\u015finen ve tam olarak yap\u0131l\u0131r; uluslararas\u0131 kargo \u00fccreti dahil de\u011fildir.',
+                    ru: '\u041c\u0435\u0436\u0434\u0443\u043d\u0430\u0440\u043e\u0434\u043d\u044b\u0435 \u0437\u0430\u043a\u0430\u0437\u044b: \u043f\u043e\u043b\u043d\u0430\u044f \u043e\u043f\u043b\u0430\u0442\u0430 \u0437\u0430\u0440\u0430\u043d\u0435\u0435; \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u043c\u0435\u0436\u0434\u0443\u043d\u0430\u0440\u043e\u0434\u043d\u043e\u0439 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0438 \u043d\u0435 \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0430.',
+                    de: 'Internationale Bestellungen: vollst\u00e4ndige Vorauszahlung; internationale Versandkosten nicht inbegriffen.',
+                    en: 'International orders: payment in full in advance; international shipping costs not included.',
+                    es: 'Pedidos internacionales: pago íntegro por adelantado; gastos de envío internacional no incluidos.',
+                    it: 'Ordini internazionali: pagamento integrale in anticipo; spese di spedizione internazionale escluse.',
+                  },
+                ].map((line, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3"
+                    style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}
+                  >
+                    <span
+                      className="flex-shrink-0 mt-2 rounded-full"
+                      style={{ width: '6px', height: '6px', backgroundColor: 'var(--tb-accent-text)' }}
+                    />
+                    <span
+                      style={{
+                        fontFamily: "'Inter', sans-serif", fontSize: '14.5px',
+                        lineHeight: 1.75, color: 'var(--tb-text)', fontWeight: 500,
+                      }}
+                    >
+                      {tl(lang, line)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {conditionsData.map((section, idx) => (
               <div
                 key={idx}

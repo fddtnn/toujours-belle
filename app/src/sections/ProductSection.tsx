@@ -39,7 +39,7 @@ const lengths = [
 export default function ProductSection({ onAddToCart, initialType }: ProductSectionProps) {
   const { t, lang, isRTL } = useLanguage();
   const { price: money } = useCurrency();
-  const cmUnit = t({ fr: 'cm', ar: 'سم', tr: 'cm', ru: 'см', de: 'cm', en: 'cm' });
+  const cmUnit = t({ fr: 'cm', ar: 'سم', tr: 'cm', ru: 'см', de: 'cm', en: 'cm', es: 'cm', it: 'cm' });
   const sectionRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);

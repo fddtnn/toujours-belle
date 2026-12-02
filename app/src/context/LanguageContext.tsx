@@ -2,8 +2,9 @@ import { createContext, useContext, useState, useCallback, type ReactNode } from
 import { DICT } from '../i18n/dict';
 import { DICT_DATA } from '../i18n/dict-data';
 import { DICT_PAGES } from '../i18n/dict-pages';
-import { DICT_REVIEWS } from '../i18n/dict-reviews';
 import { DICT_EN } from '../i18n/dict-en';
+import { DICT_ES } from '../i18n/dict-es';
+import { DICT_IT } from '../i18n/dict-it';
 
 /* French is the source language: it is the one every string is written in, so
    it is also the fallback. A translation that has not been written yet shows
@@ -18,6 +19,8 @@ export const LANGS = [
   { code: 'ru', label: 'Русский', short: 'RU', rtl: false },
   { code: 'de', label: 'Deutsch', short: 'DE', rtl: false },
   { code: 'en', label: 'English', short: 'EN', rtl: false },
+  { code: 'es', label: 'Español', short: 'ES', rtl: false },
+  { code: 'it', label: 'Italiano', short: 'IT', rtl: false },
 ] as const;
 
 export type Lang = (typeof LANGS)[number]['code'];
@@ -99,11 +102,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
    `lang` is passed in rather than read from the context, which keeps this a
    plain function usable anywhere, including outside a component. */
 const lookup = (fr: string) =>
-  DICT[fr] ?? DICT_DATA[fr] ?? DICT_PAGES[fr] ?? DICT_REVIEWS[fr];
+  DICT[fr] ?? DICT_DATA[fr] ?? DICT_PAGES[fr];
+
+/* English, Spanish and Italian each live in a flat file of their own; the
+   first three added languages share the DictEntry rows. */
+const FLAT: Partial<Record<Lang, Record<string, string>>> = {
+  en: DICT_EN, es: DICT_ES, it: DICT_IT,
+};
 
 function translate(fr: string, lang: Exclude<Lang, 'fr' | 'ar'>): string | undefined {
-  if (lang === 'en') return DICT_EN[fr];
-  return lookup(fr)?.[lang];
+  const flat = FLAT[lang];
+  if (flat) return flat[fr];
+  return lookup(fr)?.[lang as 'tr' | 'ru' | 'de'];
 }
 
 export function tl<T>(lang: Lang, obj: { fr: T } & Partial<Record<Lang, T>>): T {

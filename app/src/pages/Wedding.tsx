@@ -36,14 +36,6 @@ const ctaCards = [
   },
 ];
 
-const reviews = [
-  { name: 'Mika', text: "J'ai récemment acheté des extensions Cliphair pour mon mariage et elles étaient absolument parfaites. Si légères et confortables tout au long de la journée. J'ai dansé toute la nuit et elles sont restées solidement en place. Mon photographe a été étonné de voir à quel point elles semblaient naturelles sur les photos !" },
-  { name: 'Sabrina', text: "Achetées pour une mariée qui voulait des ondulations hollywoodiennes pour son grand jour. La couleur se fondait parfaitement avec ses cheveux naturels, et la styliste a dit que c'étaient les meilleures extensions avec lesquelles elle avait jamais travaillé. La mariée était aux anges avec le résultat final !" },
-  { name: 'Holly', text: "Je les ai portées le jour de mon mariage et elles étaient fantastiques et sont restées en place toute la journée. De la cérémonie à la dernière danse, mes cheveux étaient impeccables. J'ai reçu tant de compliments des invités qui me demandaient où je m'étais faite coiffer !" },
-  { name: 'Lucy', text: "Excellent rapport qualité-prix. Je les ai utilisées pour mon mariage et elles ont rendu mes cheveux tellement plus beaux. La qualité est incroyable pour le prix, et je les réutilise pour les occasions spéciales depuis. Le meilleur achat de ma mariée !" },
-  { name: 'Shannon', text: "J'ai reçu tellement de compliments et la styliste les a adorées. Elles m'ont donné tellement de confiance en moi pour mon jour spécial. Les extensions ont ajouté le volume et la longueur parfaits pour mon chignon de mariée de rêve. Je me sentais comme une princesse !" },
-  { name: 'Jessica', text: "Je ne peux que recommander ! La qualité était incroyable et l'assortiment de couleur était parfait. J'étais nerveuse à l'idée d'acheter des extensions en ligne mais le guide des couleurs était exact. Ma coiffure de mariée était tout ce dont j'avais rêvé et plus encore !" },
-];
 
 
 /* ------------------------------------------------------------------ */
@@ -55,10 +47,8 @@ export default function Wedding() {
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
   const [readMore, setReadMore] = useState(false);
-  const [carouselIdx, setCarouselIdx] = useState(0);
   const [expandedReview, setExpandedReview] = useState<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const autoplayRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -74,30 +64,6 @@ export default function Wedding() {
     return () => ctx.revert();
   }, []);
 
-  /* Carousel autoplay */
-  const totalSlides = Math.ceil(reviews.length / 2);
-
-  const startAutoplay = useCallback(() => {
-    if (autoplayRef.current) clearInterval(autoplayRef.current);
-    autoplayRef.current = setInterval(() => {
-      setCarouselIdx((prev) => (prev + 1) % totalSlides);
-    }, 5000);
-  }, [totalSlides]);
-
-  useEffect(() => {
-    startAutoplay();
-    return () => { if (autoplayRef.current) clearInterval(autoplayRef.current); };
-  }, [startAutoplay]);
-
-  const handlePrev = () => {
-    setCarouselIdx((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
-    startAutoplay();
-  };
-
-  const handleNext = () => {
-    setCarouselIdx((prev) => (prev + 1) % totalSlides);
-    startAutoplay();
-  };
 
 
   const t = {
@@ -123,7 +89,6 @@ export default function Wedding() {
     halfUp: tl(lang, { fr: 'Mi-Haut Mi-Bas', ar: 'نصف مرفوع' }),
     braids: tl(lang, { fr: 'Tresses', ar: 'ضفائر' }),
     ctaTitle: tl(lang, { fr: 'Toujours incertaine ? On vous guide.', ar: 'ما زلتِ محتارة؟ نحن هنا.' }),
-    reviewsTitle: tl(lang, { fr: 'Les avis de nos Mariées', ar: 'لنسمع من عرائسنا' }),
     ugcTitle: tl(lang, { fr: 'Les Mariées qui nous inspirent.', ar: 'عرائس يلهموننا.' }),
     ugcSub: tl(lang, {
     fr: 'Vous pourriez être notre prochaine muse. Partagez votre coiffure de mariée et inspirez celles qui vous suivront.',
@@ -292,6 +257,8 @@ export default function Wedding() {
                 ru: '\u0424\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438 \u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u0438 \u0441\u043a\u043e\u0440\u043e \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f. \u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u043d\u0430\u043c \u2014 \u043c\u044b \u043f\u043e\u0434\u0441\u043a\u0430\u0436\u0435\u043c \u0443\u0436\u0435 \u0441\u0435\u0439\u0447\u0430\u0441.',
                 de: 'Die Fotos der Kollektion folgen in K\u00fcrze. Schreiben Sie uns in der Zwischenzeit, wir beraten Sie schon jetzt.',
                 en: 'The collection photos are coming shortly. Write to us in the meantime and we will advise you now.',
+                es: 'Las fotos de la colección llegan muy pronto. Escríbanos mientras tanto y la asesoramos ya.',
+                it: 'Le foto della collezione arrivano a breve. Ci scriva nel frattempo e la consigliamo subito.',
               })}
             </p>
           </div>
@@ -359,126 +326,6 @@ export default function Wedding() {
                   </button>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========== SECTION 5 — BRIDES REVIEWS CAROUSEL ========== */}
-      <section
-        style={{ padding: '80px 24px', backgroundColor: 'var(--tb-card)' }}
-        onMouseEnter={() => { if (autoplayRef.current) clearInterval(autoplayRef.current); }}
-        onMouseLeave={startAutoplay}
-      >
-        <div className="max-w-[1000px] mx-auto">
-          <h2
-            className="wed-reveal text-center mb-12"
-            style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.02em' }}
-          >
-            {t.reviewsTitle}
-          </h2>
-
-          {/* Carousel */}
-          <div className="wed-reveal relative overflow-hidden" ref={carouselRef}>
-            <div
-              className="flex transition-transform duration-500"
-              style={{ transform: `translateX(-${carouselIdx * 100}%)` }}
-            >
-              {Array.from({ length: totalSlides }).map((_, slideIdx) => (
-                <div key={slideIdx} className="w-full flex-shrink-0 flex gap-6" style={{ minWidth: '100%' }}>
-                  {[reviews[slideIdx * 2], reviews[slideIdx * 2 + 1]].filter(Boolean).map((review, rIdx) => {
-                    const globalIdx = slideIdx * 2 + rIdx;
-                    const isExpanded = expandedReview === globalIdx;
-                    const initial = review.name.charAt(0);
-                    const avatarColors = ['#c8adad', '#d4a5a5', '#b8a090', '#c49393', '#b88282', '#a67c52'];
-                    return (
-                      <div
-                        key={globalIdx}
-                        className="flex-1"
-                        style={{
-                          backgroundColor: 'var(--tb-bg)',
-                          borderRadius: '16px',
-                          padding: '32px',
-                          border: '1px solid var(--tb-border)',
-                        }}
-                      >
-                        <div className="flex items-center gap-3 mb-4">
-                          <div
-                            className="w-10 h-10 rounded-full flex items-center justify-center"
-                            style={{ backgroundColor: avatarColors[globalIdx % avatarColors.length] }}
-                          >
-                            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: 600, color: 'var(--tb-card)' }}>
-                              {initial}
-                            </span>
-                          </div>
-                          <div>
-                            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 600, color: 'var(--tb-text)' }}>
-                              {review.name}
-                            </p>
-                            <div className="flex gap-0.5">
-                              {[1, 2, 3, 4, 5].map((s) => (
-                                <Star key={s} size={12} fill="#D4A843" color="#D4A843" />
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-
-                        <Quote size={16} color="#c8adad" className="mb-2" />
-
-                        <div className="overflow-hidden transition-all duration-500" style={{ maxHeight: isExpanded ? '300px' : '60px' }}>
-                          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', lineHeight: 1.7, color: '#666666' }}>
-                            <strong style={{ color: 'var(--tb-text)' }}>{review.text.split('.')[0]}.</strong>{' '}
-                            {review.text.split('.').slice(1).join('.')}
-                          </p>
-                        </div>
-
-                        <button
-                          onClick={() => setExpandedReview(isExpanded ? null : globalIdx)}
-                          className="mt-2 hover:opacity-70 transition-opacity"
-                          style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500, color: '#c8adad', background: 'none', border: 'none', cursor: 'pointer' }}
-                        >
-                          {isExpanded ? t.readLess : t.readMore}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-
-            {/* Arrows */}
-            <button
-              onClick={handlePrev}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-              style={{ backgroundColor: 'var(--tb-card)', boxShadow: '0 2px 12px rgba(0,0,0,0.1)', zIndex: 10 }}
-            >
-              <ChevronLeft size={20} color="var(--tb-text)" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-              style={{ backgroundColor: 'var(--tb-card)', boxShadow: '0 2px 12px rgba(0,0,0,0.1)', zIndex: 10 }}
-            >
-              <ChevronRight size={20} color="var(--tb-text)" />
-            </button>
-          </div>
-
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-8">
-            {Array.from({ length: totalSlides }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => { setCarouselIdx(i); startAutoplay(); }}
-                className="transition-all duration-300"
-                style={{
-                  width: carouselIdx === i ? '24px' : '8px',
-                  height: '8px',
-                  borderRadius: '4px',
-                  backgroundColor: carouselIdx === i ? '#c8adad' : 'var(--tb-border)',
-                  border: 'none',
-                  cursor: 'pointer',
-                }}
-              />
             ))}
           </div>
         </div>

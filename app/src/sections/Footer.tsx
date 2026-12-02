@@ -179,7 +179,7 @@ export default function Footer() {
                 </div>
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <Phone size={14} color="#d4a5a5" />
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>+33 1 23 45 67 89</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>+216 54 983 989</span>
                 </div>
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <WhatsAppIcon />

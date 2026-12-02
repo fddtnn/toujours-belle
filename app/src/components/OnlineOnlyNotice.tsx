@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Globe, UserCheck, Truck, MessageCircle } from 'lucide-react';
-import { SocialRow } from './SocialLinks';
+import { Globe, UserCheck, Truck } from 'lucide-react';
 
 /* What a visitor meets first: the shop is online, and there is someone to
    guide them through it.
@@ -16,18 +15,21 @@ import { SocialRow } from './SocialLinks';
 const SEEN = 'tb-online-only-ack';
 
 export default function OnlineOnlyNotice() {
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, lang } = useLanguage();
   const [open, setOpen] = useState(false);
 
+  /* Acknowledged per language, not once per visit. The site opens in French,
+     so someone who switches afterwards had already dismissed this in a
+     language they may not read. */
   useEffect(() => {
     let acked = false;
     try {
-      acked = sessionStorage.getItem(SEEN) === '1';
+      acked = sessionStorage.getItem(SEEN + ':' + lang) === '1';
     } catch {
       /* private window, blocked storage: show it rather than swallow it */
     }
-    if (!acked) setOpen(true);
-  }, []);
+    setOpen(!acked);
+  }, [lang]);
 
   /* Nothing behind it should scroll while it is up. */
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function OnlineOnlyNotice() {
   if (!open) return null;
 
   const accept = () => {
-    try { sessionStorage.setItem(SEEN, '1'); } catch { /* nothing to do */ }
+    try { sessionStorage.setItem(SEEN + ':' + lang, '1'); } catch { /* nothing to do */ }
     setOpen(false);
   };
 
@@ -53,12 +55,16 @@ export default function OnlineOnlyNotice() {
       ru: 'Персональное сопровождение',
       de: 'Persönliche Begleitung',
       en: 'Personal guidance',
+      es: 'Acompañamiento personalizado',
+      it: 'Supporto personalizzato',
       subFr: 'À travers une consultation avec nos experts.',
       subAr: 'من خلال استشارة مع خبيراتنا.',
       subTr: 'Uzmanlarımızla yapılan bir danışmanlık ile.',
       subRu: 'Через консультацию с нашими экспертами.',
       subDe: 'Über eine Beratung mit unseren Expertinnen.',
       subEn: 'Through a consultation with our experts.',
+      subEs: 'A través de una asesoría con nuestras expertas.',
+      subIt: 'Attraverso una consulenza con le nostre esperte.',
     },
     {
       icon: Globe,
@@ -68,12 +74,16 @@ export default function OnlineOnlyNotice() {
       ru: 'Продажи только онлайн',
       de: 'Verkauf ausschließlich online',
       en: 'Online sales only',
+      es: 'Venta exclusivamente en línea',
+      it: 'Vendita esclusivamente online',
       subFr: 'Commandez facilement via notre site.',
       subAr: 'اطلبي بسهولة عبر موقعنا.',
       subTr: 'Sitemizden kolayca sipariş verin.',
       subRu: 'Заказывайте легко на нашем сайте.',
       subDe: 'Bestellen Sie bequem über unsere Website.',
       subEn: 'Order easily through our site.',
+      subEs: 'Pida fácilmente desde nuestra web.',
+      subIt: 'Ordini facilmente dal nostro sito.',
     },
     {
       icon: Truck,
@@ -83,12 +93,16 @@ export default function OnlineOnlyNotice() {
       ru: 'Доставка на дом',
       de: 'Lieferung nach Hause',
       en: 'Delivery to your door',
+      es: 'Entrega a domicilio',
+      it: 'Consegna a domicilio',
       subFr: 'Recevez votre commande chez vous, en Tunisie et à l’international.',
       subAr: 'يصلكِ طلبكِ إلى بيتكِ، داخل تونس وخارجها.',
       subTr: 'Siparişinizi evinizde teslim alın — Tünus’ta ve yurt dışında.',
       subRu: 'Получайте заказ дома — в Тунисе и за рубежом.',
       subDe: 'Erhalten Sie Ihre Bestellung zu Hause, in Tunesien und international.',
       subEn: 'Receive your order at home, in Tunisia and internationally.',
+      subEs: 'Reciba su pedido en casa, en Túnez y en el extranjero.',
+      subIt: 'Riceva il suo ordine a casa, in Tunisia e all’estero.',
     },
   ];
   return (
@@ -135,6 +149,8 @@ export default function OnlineOnlyNotice() {
               ru: 'Добро пожаловать',
               de: 'Willkommen',
               en: 'Welcome',
+              es: 'Bienvenida',
+              it: 'Benvenuta',
             })}
           </p>
 
@@ -153,6 +169,8 @@ export default function OnlineOnlyNotice() {
               ru: 'Элегантность Toujours Belle, где бы вы ни были',
               de: 'Die Eleganz von Toujours Belle, wo immer Sie sind',
               en: 'The elegance of Toujours Belle, wherever you are',
+              es: 'La elegancia de Toujours Belle, esté donde esté',
+              it: 'L’eleganza di Toujours Belle, ovunque lei sia',
             })}
           </h2>
 
@@ -169,6 +187,8 @@ export default function OnlineOnlyNotice() {
               ru: 'Персональный опыт, полностью онлайн.',
               de: 'Ein persönliches Erlebnis, vollständig online.',
               en: 'A personal experience, entirely online.',
+              es: 'Una experiencia personalizada, totalmente en línea.',
+              it: 'Un’esperienza personalizzata, interamente online.',
             })}
           </p>
         </div>
@@ -205,7 +225,7 @@ export default function OnlineOnlyNotice() {
                       color: 'var(--tb-text)', lineHeight: 1.35,
                     }}
                   >
-                    {t({ fr: p.fr, ar: p.ar, tr: p.tr, ru: p.ru, de: p.de, en: p.en })}
+                    {t({ fr: p.fr, ar: p.ar, tr: p.tr, ru: p.ru, de: p.de, en: p.en, es: p.es, it: p.it })}
                   </span>
                   <span
                     className="block"
@@ -214,7 +234,7 @@ export default function OnlineOnlyNotice() {
                       color: 'var(--tb-text-secondary)', lineHeight: 1.5, marginTop: '2px',
                     }}
                   >
-                    {t({ fr: p.subFr, ar: p.subAr, tr: p.subTr, ru: p.subRu, de: p.subDe, en: p.subEn })}
+                    {t({ fr: p.subFr, ar: p.subAr, tr: p.subTr, ru: p.subRu, de: p.subDe, en: p.subEn, es: p.subEs, it: p.subIt })}
                   </span>
                 </span>
               </li>
@@ -239,37 +259,6 @@ export default function OnlineOnlyNotice() {
             {t({ fr: 'OK, j’ai compris', ar: 'تمام، فهمت' })}
           </button>
 
-          <p
-            className="text-center mt-4 flex items-center justify-center gap-1.5"
-            style={{
-              fontFamily: "'Inter', sans-serif", fontSize: '12.5px',
-              color: 'var(--tb-text-muted)',
-            }}
-          >
-            <MessageCircle size={13} />
-            {t({ fr: 'Une question ? Écrivez-nous sur WhatsApp.', ar: 'عندكِ سؤال؟ راسلينا على واتساب.' })}
-          </p>
-
-          {/* The accounts the shop actually posts on, under the button where
-              a visitor looks for them after reading the card. */}
-          <p
-            className="text-center"
-            style={{
-              fontFamily: "'Inter', sans-serif", fontSize: '11px',
-              letterSpacing: '0.14em', textTransform: 'uppercase',
-              color: 'var(--tb-text-muted)', margin: '18px 0 10px',
-            }}
-          >
-            {t({
-              fr: 'Suivez-nous',
-              ar: 'تابعينا',
-              tr: 'Bizi takip edin',
-              ru: 'Подписывайтесь',
-              de: 'Folgen Sie uns',
-              en: 'Follow us',
-            })}
-          </p>
-          <SocialRow only={['instagram', 'tiktok', 'facebook']} size={19} gap={10} boxed />
         </div>
       </div>
     </div>

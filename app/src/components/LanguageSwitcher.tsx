@@ -112,7 +112,7 @@ export function LanguageRow() {
         className="text-sm uppercase tracking-widest"
         style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em', margin: '0 0 10px' }}
       >
-        {t({ fr: 'Langue', ar: 'اللغة', tr: 'Dil', ru: 'Язык', de: 'Sprache', en: 'Language' })}
+        {t({ fr: 'Langue', ar: 'اللغة', tr: 'Dil', ru: 'Язык', de: 'Sprache', en: 'Language', es: 'Idioma', it: 'Lingua' })}
       </p>
       <div className="flex flex-wrap gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
         {LANGS.map((l) => {
