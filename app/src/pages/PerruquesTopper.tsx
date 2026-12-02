@@ -412,7 +412,7 @@ export default function PerruquesTopper() {
               {[
                 { icon: <Truck size={18} color="#d4a5a5" />, text: t.shipping },
                 { icon: <Shield size={18} color="#d4a5a5" />, text: t.guarantee },
-                { icon: <Package size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Livr\u00e9e en 2-5 jours', ar: '\u062a\u0648\u0635\u064a\u0644 \u0641\u064a 2-5 \u0623\u064a\u0627\u0645' })},
+                { icon: <Package size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Livr\u00e9e en 5-7 jours', ar: '\u062a\u0648\u0635\u064a\u0644 \u0641\u064a 5-7 \u0623\u064a\u0627\u0645' })},
                 { icon: <Sparkles size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Qualit\u00e9 Premium', ar: '\u062c\u0648\u062f\u0629 \u0628\u0631\u064a\u0645\u064a\u0648\u0645' })},
               ].map((badge, i) => (
                 <div key={i} className="flex items-center gap-2 p-3 rounded-lg" style={{ backgroundColor: 'var(--tb-bg)' }}>

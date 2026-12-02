@@ -57,8 +57,8 @@ const faqData: FAQItem[] = [
   {
     questionFr: 'Quels sont vos d\u00e9lais de livraison ?',
     questionAr: 'ما هي مدة التوصيل لديكم؟',
-    answerFr: 'Nos d\u00e9lais de livraison sont de 2 \u00e0 5 jours ouvr\u00e9s en France m\u00e9tropolitaine. Pour les commandes internationales, comptez 5 \u00e0 10 jours ouvr\u00e9s. Vous recevrez un num\u00e9ro de suivi d\u00e8s l\u2019exp\u00e9dition de votre colis.',
-    answerAr: 'مدة توصيلنا من 2 إلى 5 أيام عمل في فرنسا Metropolitan. للطلبات الدولية، يستغرق 5 إلى 10 أيام عمل. ستتلقين رقم تتبع فور شحن طلبكِ.',
+    answerFr: 'Nos d\u00e9lais de livraison sont de 5 \u00e0 7 jours ouvr\u00e9s en Tunisie. Pour les commandes internationales, comptez 5 \u00e0 10 jours ouvr\u00e9s. Vous recevrez un num\u00e9ro de suivi d\u00e8s l\u2019exp\u00e9dition de votre colis.',
+    answerAr: 'مدة توصيلنا من 5 إلى 7 أيام عمل داخل تونس. للطلبات الدولية، يستغرق 5 إلى 10 أيام عمل. ستتلقين رقم تتبع فور شحن طلبكِ.',
   },
   {
     questionFr: 'Puis-je colorer ou d\u00e9colorer les cheveux ?',

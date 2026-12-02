@@ -68,14 +68,14 @@ const conditionsData: ConditionSection[] = [
     titleFr: '4. Livraison',
     titleAr: '4. التوصيل',
     itemsFr: [
-      'Les d\u00e9lais de livraison sont de 2 \u00e0 5 jours ouvr\u00e9s en France m\u00e9tropolitaine.',
+      'Les d\u00e9lais de livraison sont de 5 \u00e0 7 jours ouvr\u00e9s en Tunisie.',
       'Pour les livraisons internationales, les d\u00e9lais sont de 5 \u00e0 10 jours ouvr\u00e9s selon la destination.',
       'Les frais de livraison sont \u00e0 la charge du client et sont communiqu\u00e9s au moment de la commande.',
       'Un num\u00e9ro de suivi est fourni d\u00e8s l\u2019exp\u00e9dition du colis.',
       'Toujours Belle n\u2019est pas responsable des retards caus\u00e9s par le transporteur ou les circonstances exceptionnelles.',
     ],
     itemsAr: [
-      'مدة التوصيل من 2 إلى 5 أيام عمل في فرنسا Metropolitan.',
+      'مدة التوصيل من 5 إلى 7 أيام عمل داخل تونس.',
       'للتوصيل الدولي، المدة من 5 إلى 10 أيام عمل حسب الوجهة.',
       'رسوم التوصيل على عاتق العميلة ويتم إبلاغها وقت الطلب.',
       'يُقدم رقم تتبع فور شحن الطرد.',
@@ -117,13 +117,13 @@ const conditionsData: ConditionSection[] = [
     titleAr: '7. الأحكام العامة',
     itemsFr: [
       'Toujours Belle se r\u00e9serve le droit de modifier ses conditions g\u00e9n\u00e9rales de vente \u00e0 tout moment.',
-      'Les prix indiqu\u00e9s sont en euros (\u20ac) et peuvent \u00eatre modifi\u00e9s sans pr\u00e9avis.',
+      'Les prix indiqu\u00e9s sont en dinar tunisien (TND) et peuvent \u00eatre modifi\u00e9s sans pr\u00e9avis.',
       'Tout litige relatif \u00e0 l\u2019interpr\u00e9tation ou l\u2019ex\u00e9cution des pr\u00e9sentes conditions sera soumis au tribunal comp\u00e9tent du ressort de notre si\u00e8ge social.',
       'En passant commande, le client accepte sans r\u00e9serve l\u2019int\u00e9gralit\u00e9 des pr\u00e9sentes conditions g\u00e9n\u00e9rales.',
     ],
     itemsAr: [
       'تحتفظ Toujours Belle بالحق في تعديل شروط البيع العامة في أي وقت.',
-      'الأسعار المشار إليها باليورو (€) وقد تُعدل دون إشعار مسبق.',
+      'الأسعار المشار إليها بالدينار التونسي (TND) وقد تُعدل دون إشعار مسبق.',
       'أي نزاع يتعلق بتفسير أو تنفيذ هذه الشروط سيُحال إلى المحكمة المختصة في دائرة مقرنا الرئيسي.',
       'بتقديم الطلب، تقبل العميلة دون تحفظ الكامل لشروطنا العامة.',
     ],

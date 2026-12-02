@@ -190,7 +190,7 @@ export const DICT: Record<string, DictEntry> = {
   'Utiliser une Photo': { tr: 'Fotoğraf kullan', ru: 'Использовать фото', de: 'Foto verwenden' },
   'Voir la Collection': { tr: 'Koleksiyonu gör', ru: 'Смотреть коллекцию', de: 'Kollektion ansehen' },
   'Voir la collection': { tr: 'Koleksiyonu gör', ru: 'Смотреть коллекцию', de: 'Kollektion ansehen' },
-  'Livrée en 2-5 jours': { tr: '2-5 günde teslim', ru: 'Доставка за 2-5 дней', de: 'Lieferung in 2-5 Tagen' },
+  'Livrée en 5-7 jours': { tr: '5-7 günde teslim', ru: 'Доставка за 5-7 дней', de: 'Lieferung in 5-7 Tagen' },
   'PALETTE DE COULEURS': { tr: 'RENK PALETİ', ru: 'ПАЛИТРА ЦВЕТОВ', de: 'FARBPALETTE' },
   'Prendre rendez-vous': { tr: 'Randevu al', ru: 'Записаться', de: 'Termin buchen' },
   'Utiliser mes points': { tr: 'Puanlarımı kullan', ru: 'Потратить баллы', de: 'Punkte einlösen' },
