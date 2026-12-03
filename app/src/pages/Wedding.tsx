@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
-import { Star, ChevronLeft, ChevronRight, Quote, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '../sections/Footer';
@@ -47,8 +47,6 @@ export default function Wedding() {
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
   const [readMore, setReadMore] = useState(false);
-  const [expandedReview, setExpandedReview] = useState<number | null>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 

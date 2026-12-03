@@ -57,8 +57,44 @@ part I cannot do for you, because they need accounts in your name.
    Apple is the same shape but needs the Apple Developer Program at $99/year,
    so it is left out for now.
 
+5. **Create the loyalty tables.** Open *SQL Editor → New query* in the
+   Supabase dashboard, paste the whole of `supabase/schema.sql`, and run it.
+   It is safe to run again later.
+
 Then rebuild and redeploy — Vite bakes `VITE_*` values into the bundle, so a
 change to `.env.local` only takes effect on the next build.
+
+## Points and VIP tiers
+
+Guest mode works with none of the above: anyone can come in without an email
+and start collecting the free rewards, which are kept in her own browser. The
+steps above are what makes a balance survive a new phone — and what lets you
+credit the points from a real order.
+
+**After a WhatsApp sale**, in *Table Editor → loyalty_ledger → Insert row*:
+
+| column | what to put |
+|---|---|
+| `user_id` | her id, from *Authentication → Users* |
+| `spend_tnd` | what she actually paid, e.g. `450` |
+| `points` | that amount × her rate: Membre ×1, Insider ×1.25, Icône ×1.5, Cercle Privé ×2 |
+| `reason` | e.g. `Commande #118 - perruque Carré` |
+| `action_key` | leave empty |
+
+Her tier is the sum of `spend_tnd`, so it rises on its own: 400 TND → Insider,
+1000 → Icône, 2000 → Cercle Privé.
+
+When she spends points, add a row with a **negative** `points` value and
+`spend_tnd` 0 — 100 points = 1 TND.
+
+`select * from loyalty_summary` in the SQL Editor lists everyone with their
+balance, tier and total spend.
+
+The browser can never write points. The table grants `select` only, and the
+four free rewards (blog, Instagram, TikTok, Facebook — 100 points each, once
+each) go through a database function that decides the amount itself. The
+values live in two places and must match: `claim_action` in
+`supabase/schema.sql` and `CLAIMABLE` in `app/src/lib/loyalty.ts`.
 
 Supabase's free tier sends a limited number of emails per hour from its shared
 address. For real volume, point it at your own domain under

@@ -1,9 +1,10 @@
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, User, UserCheck } from 'lucide-react';
 import CurrencySwitcher from './CurrencySwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
+import { useAccount } from '../context/AccountContext';
 
 /* Language, currency and theme controls for pages that don't render
    <Navigation>. The nav bar only exists on the home page, so on every other
@@ -12,6 +13,8 @@ export default function PageControls() {
   const { lang, isRTL } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
+  const { mode, openLogin } = useAccount();
 
   if (location.pathname === '/') return null;
 
@@ -45,6 +48,22 @@ export default function PageControls() {
         flexDirection: isRTL ? 'row-reverse' : 'row',
       }}
     >
+      {/* The nav bar - and with it the way into an account - only exists on
+          the home page, so these pages need their own door. */}
+      <button
+        onClick={() => (mode === 'none' ? openLogin() : navigate('/rewards'))}
+        style={btn}
+        onMouseEnter={(e) => { e.currentTarget.style.color = '#d4a5a5'; }}
+        onMouseLeave={(e) => { e.currentTarget.style.color = mode === 'none' ? 'var(--tb-text)' : '#d4a5a5'; }}
+        aria-label={mode === 'none'
+          ? tl(lang, { fr: 'Se connecter', ar: 'تسجيل الدخول', tr: 'Giriş yap', ru: 'Войти', de: 'Anmelden', en: 'Sign in', es: 'Iniciar sesión', it: 'Accedi' })
+          : tl(lang, { fr: 'Mon compte', ar: 'حسابي', tr: 'Hesabım', ru: 'Мой аккаунт', de: 'Mein Konto', en: 'My account', es: 'Mi cuenta', it: 'Il mio account' })}
+      >
+        {mode === 'none'
+          ? <User size={16} />
+          : <UserCheck size={16} color="#d4a5a5" />}
+      </button>
+      <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
       <LanguageSwitcher />
       <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
       <CurrencySwitcher />

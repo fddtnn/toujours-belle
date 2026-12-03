@@ -3,11 +3,17 @@ import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import {
   Star, Heart, UserPlus, ShoppingBag, Calendar, MessageSquare,
-  Check, Mail, FileText, Instagram, Facebook
+  Check, Mail, FileText, Instagram, Facebook, Music2
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Footer from '../sections/Footer';
+import LoyaltyCard from '../components/LoyaltyCard';
+import { useAccount } from '../context/AccountContext';
+import type { ClaimKey } from '../lib/loyalty';
+import { SOCIAL } from '../components/SocialLinks';
+
+const socialUrl = (n: string) => SOCIAL.find((s) => s.name === n)?.url ?? '#';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,10 +21,21 @@ gsap.registerPlugin(ScrollTrigger);
 /*  DATA                                                               */
 /* ------------------------------------------------------------------ */
 
-const waysToEarn = [
-  { icon: FileText, points: '100', labelFr: 'Lire notre blog', labelAr: 'اقرأ مدونتنا' },
-  { icon: Instagram, points: '100', labelFr: 'Suivez-nous sur Instagram', labelAr: 'تابعنا على انستغرام' },
-  { icon: Facebook, points: '100', labelFr: 'Suivez-nous sur Facebook', labelAr: 'تابعنا على فيسبوك' },
+/* `claim` marks the handful of rewards a customer can give herself: no order
+   is involved, so nothing has to be checked against a payment. Everything
+   without it is credited by the shop after the fact.
+
+   `url` opens in a new tab, so the page - and the points that just landed -
+   stay where they are. The blog reward has none on purpose: there is no blog
+   page yet, and sending her to another route would take her off this one. */
+const waysToEarn: Array<{
+  icon: typeof Star; points: string; labelFr: string; labelAr: string;
+  claim?: ClaimKey; url?: string;
+}> = [
+  { icon: FileText, points: '100', labelFr: 'Lire notre blog', labelAr: 'اقرأ مدونتنا', claim: 'blog' },
+  { icon: Instagram, points: '100', labelFr: 'Suivez-nous sur Instagram', labelAr: 'تابعنا على انستغرام', claim: 'instagram', url: socialUrl('instagram') },
+  { icon: Music2, points: '100', labelFr: 'Suivez-nous sur TikTok', labelAr: 'تابعنا على تيك توك', claim: 'tiktok', url: socialUrl('tiktok') },
+  { icon: Facebook, points: '100', labelFr: 'Suivez-nous sur Facebook', labelAr: 'تابعنا على فيسبوك', claim: 'facebook', url: socialUrl('facebook') },
   { icon: ShoppingBag, points: '200', labelFr: 'Après votre premier achat', labelAr: 'بعد أول عملية شراء' },
   { icon: Calendar, points: '500', labelFr: 'Célébrez votre anniversaire', labelAr: 'احتفل بعيد ميلادك' },
   { icon: MessageSquare, points: '300', labelFr: 'Écrivez un avis produit', labelAr: 'اكتب تقييم منتج' },
@@ -52,7 +69,7 @@ const tiers: Tier[] = [
       '15 TND de récompense parrainage',
     ],
     benefitsAr: [
-      '1 نقطة por كل 1 TND',
+      '1 نقطة لكل 1 TND',
       '200 نقطة بعد أول عملية شراء',
       '500 نقطة عيد ميلاد',
       '500 نقطة ولاء',
@@ -73,7 +90,7 @@ const tiers: Tier[] = [
       '15 TND de récompense parrainage',
     ],
     benefitsAr: [
-      '1.25 نقطة por كل 1 TND',
+      '1.25 نقطة لكل 1 TND',
       '500 نقطة مكافأة',
       '625 نقطة عيد ميلاد',
       '500 نقطة ولاء',
@@ -94,7 +111,7 @@ const tiers: Tier[] = [
       '15 TND de récompense parrainage',
     ],
     benefitsAr: [
-      '1.5 نقطة por كل 1 TND',
+      '1.5 نقطة لكل 1 TND',
       '750 نقطة مكافأة',
       '750 نقطة عيد ميلاد',
       '500 نقطة ولاء',
@@ -115,7 +132,7 @@ const tiers: Tier[] = [
       '15 TND de récompense parrainage',
     ],
     benefitsAr: [
-      'نقطتان por كل 1 TND',
+      'نقطتان لكل 1 TND',
       '1000 نقطة مكافأة',
       '1000 نقطة عيد ميلاد',
       'توصيل سريع مجاني',
@@ -133,6 +150,7 @@ export default function Rewards() {
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState('');
+  const { mode, openLogin, claim, claimed, claiming } = useAccount();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -187,6 +205,26 @@ export default function Rewards() {
   }),
     emailPlaceholder: tl(lang, { fr: 'Votre adresse e-mail', ar: 'عنوان بريدك الإلكتروني' }),
     signUp: tl(lang, { fr: 'M\'inscrire', ar: 'سجلي' }),
+    claimBtn: tl(lang, { fr: 'Récupérer', ar: 'احصلي عليها', tr: 'Al', ru: 'Получить', de: 'Einlösen', en: 'Claim', es: 'Reclamar', it: 'Riscuoti' }),
+    claimedLbl: tl(lang, { fr: 'Obtenu', ar: 'تم الحصول عليها', tr: 'Alındı', ru: 'Получено', de: 'Erhalten', en: 'Claimed', es: 'Obtenido', it: 'Ottenuto' }),
+    myAccount: tl(lang, { fr: 'Mon compte', ar: 'حسابي', tr: 'Hesabım', ru: 'Мой аккаунт', de: 'Mein Konto', en: 'My account', es: 'Mi cuenta', it: 'Il mio account' }),
+  };
+
+  /* Opening the link and crediting the points are one gesture: there is no
+     way to check from here that she really followed the account, so the
+     reward is for going there. The link opens in a new tab so the page -
+     and the points that just landed - stay where they are. */
+  const goToAccount = () => {
+    const el = document.getElementById('compte');
+    if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 24, behavior: 'smooth' });
+  };
+
+  const handleClaim = (key: ClaimKey, url?: string) => {
+    if (url) {
+      if (url.startsWith('#')) navigate(url.slice(1));
+      else window.open(url, '_blank', 'noopener,noreferrer');
+    }
+    void claim(key);
   };
 
   return (
@@ -222,21 +260,42 @@ export default function Rewards() {
             {t.heroSubtitle}
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
-            <button
-              className="px-10 py-3.5 text-white transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5"
-              style={{ backgroundColor: '#c8adad', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em' }}
-            >
-              {t.join}
-            </button>
-            <button
-              className="px-10 py-3.5 transition-all duration-300 hover:-translate-y-0.5"
-              style={{ backgroundColor: 'rgba(255,255,255,0.15)', border: '2px solid rgba(255,255,255,0.5)', color: '#ffffff', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', backdropFilter: 'blur(4px)' }}
-            >
-              {t.signIn}
-            </button>
+            {mode === 'none' ? (
+              <>
+                <button
+                  onClick={openLogin}
+                  className="px-10 py-3.5 text-white transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5"
+                  style={{ backgroundColor: '#c8adad', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', border: 'none', cursor: 'pointer' }}
+                >
+                  {t.join}
+                </button>
+                <button
+                  onClick={openLogin}
+                  className="px-10 py-3.5 transition-all duration-300 hover:-translate-y-0.5"
+                  style={{ backgroundColor: 'rgba(255,255,255,0.15)', border: '2px solid rgba(255,255,255,0.5)', color: '#ffffff', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', backdropFilter: 'blur(4px)', cursor: 'pointer' }}
+                >
+                  {t.signIn}
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={goToAccount}
+                className="px-10 py-3.5 text-white transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5"
+                style={{ backgroundColor: '#c8adad', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', border: 'none', cursor: 'pointer' }}
+              >
+                {t.myAccount}
+              </button>
+            )}
           </div>
         </div>
       </section>
+
+      {/* ========== HER OWN BALANCE ========== */}
+      {mode !== 'none' && (
+        <section id="compte" style={{ padding: '48px 24px 8px' }}>
+          <LoyaltyCard />
+        </section>
+      )}
 
       {/* ========== HOW IT WORKS ========== */}
       <section style={{ backgroundColor: '#c8adad', padding: '36px 24px' }}>
@@ -315,8 +374,9 @@ export default function Rewards() {
 
           <div className="rewards-reveal text-center">
             <button
+              onClick={mode === 'none' ? openLogin : goToAccount}
               className="px-12 py-4 text-white transition-all duration-300 hover:opacity-90"
-              style={{ backgroundColor: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em' }}
+              style={{ backgroundColor: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, letterSpacing: '0.05em', border: 'none', cursor: 'pointer' }}
             >
               {t.redeemBtn}
             </button>
@@ -335,13 +395,17 @@ export default function Rewards() {
         <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
           {waysToEarn.map((way, idx) => {
             const Icon = way.icon;
+            const isClaimed = way.claim ? claimed(way.claim) : false;
+            const busy = way.claim ? claiming === way.claim : false;
             return (
               <div key={idx} className="rewards-reveal text-center">
                 <div
                   className="w-14 h-14 mx-auto mb-4 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.2)' }}
+                  style={{ backgroundColor: isClaimed ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.2)' }}
                 >
-                  <Icon size={24} color="var(--tb-bg-secondary)" />
+                  {isClaimed
+                    ? <Check size={24} color="var(--tb-bg-secondary)" />
+                    : <Icon size={24} color="var(--tb-bg-secondary)" />}
                 </div>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', color: 'var(--tb-bg-secondary)', fontWeight: 600, marginBottom: '4px' }}>
                   {way.points} {tl(lang, { fr: (way.points === '1' ? 'Point' : 'Points'), ar: 'نقطة' })}
@@ -349,6 +413,28 @@ export default function Rewards() {
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'rgba(255,255,255,0.9)', lineHeight: 1.5 }}>
                   {tl(lang, { fr: way.labelFr, ar: way.labelAr })}
                 </p>
+
+                {/* A reward she can take right now. Signed out, the button
+                    opens the login card first - there is nowhere to put the
+                    points until she has said who she is, even as a guest. */}
+                {way.claim && (
+                  <button
+                    onClick={() => (mode === 'none' ? openLogin() : handleClaim(way.claim!, way.url))}
+                    disabled={isClaimed || busy}
+                    className="transition-opacity duration-200 hover:opacity-85 disabled:cursor-default"
+                    style={{
+                      marginTop: '10px', padding: '7px 18px', borderRadius: '100px',
+                      backgroundColor: isClaimed ? 'transparent' : 'var(--tb-bg-secondary)',
+                      color: isClaimed ? 'var(--tb-bg-secondary)' : '#8a6a6a',
+                      border: isClaimed ? '1px solid rgba(255,255,255,0.6)' : 'none',
+                      fontFamily: "'Inter', sans-serif", fontSize: '12.5px', fontWeight: 600,
+                      cursor: isClaimed ? 'default' : 'pointer',
+                      opacity: busy ? 0.6 : 1,
+                    }}
+                  >
+                    {isClaimed ? `✓ ${t.claimedLbl}` : t.claimBtn}
+                  </button>
+                )}
               </div>
             );
           })}
@@ -444,17 +530,21 @@ export default function Rewards() {
               </p>
               <div className="flex items-center gap-4 flex-wrap">
                 <button
+                  onClick={mode === 'none' ? openLogin : goToAccount}
                   className="px-8 py-3 text-white transition-all duration-300 hover:opacity-90"
-                  style={{ backgroundColor: '#c8adad', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500 }}
+                  style={{ backgroundColor: '#c8adad', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, border: 'none', cursor: 'pointer' }}
                 >
-                  {t.join}
+                  {mode === 'none' ? t.join : t.myAccount}
                 </button>
-                <button
-                  className="px-8 py-3 transition-all duration-300"
-                  style={{ backgroundColor: 'transparent', border: '2px solid var(--tb-text)', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500 }}
-                >
-                  {t.signIn}
-                </button>
+                {mode === 'none' && (
+                  <button
+                    onClick={openLogin}
+                    className="px-8 py-3 transition-all duration-300"
+                    style={{ backgroundColor: 'transparent', border: '2px solid var(--tb-text)', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
+                  >
+                    {t.signIn}
+                  </button>
+                )}
               </div>
             </div>
 
@@ -554,7 +644,7 @@ export default function Rewards() {
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
                 {tl(lang, {
     fr: 'Plus vous dépensez, plus vous montez en grade ! Du niveau Membre au Cercle Privé, chaque palier débloque des avantages exclusifs : plus de points par TND dépensé, des récompenses anniversaire plus importantes et la livraison express gratuite pour nos clientes les plus fidèles.',
-    ar: 'كلما أنفقت أكثر، ارتفع مستواكِ! من مستوى العضو إلى الدائرة الخاصة، يفتح كل مستوى مزايا حصرية: نقاط أكثر por كل TND، مكافآت عيد ميلاد أكبر، وتوصيل سريع مجاني لعملائنا الأكثر ولاءً.',
+    ar: 'كلما أنفقت أكثر، ارتفع مستواكِ! من مستوى العضو إلى الدائرة الخاصة، يفتح كل مستوى مزايا حصرية: نقاط أكثر لكل TND، مكافآت عيد ميلاد أكبر، وتوصيل سريع مجاني لعملائنا الأكثر ولاءً.',
   })}
               </p>
             </div>

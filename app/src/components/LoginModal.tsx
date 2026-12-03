@@ -2,8 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useLocalAuth } from "@/hooks/useLocalAuth";
 import { isGoogleEnabled } from "@/lib/supabase";
-import { useLanguage } from "@/context/LanguageContext";
-import { X, Mail, ArrowRight, User, KeyRound } from "lucide-react";
+import { useLanguage, tl } from "@/context/LanguageContext";
+import { useAccount } from "@/context/AccountContext";
+import { X, Mail, ArrowRight, User, KeyRound, Sparkles } from "lucide-react";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -27,6 +28,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const { lang, isRTL } = useLanguage();
   const navigate = useNavigate();
   const { sendOtp, verifyOtp, isLoading, lastOtp, signInWithGoogle, isConfigured } = useLocalAuth();
+  const { continueAsGuest } = useAccount();
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [name, setName] = useState("");
@@ -63,7 +65,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     e.preventDefault();
     setError("");
     if (!email.includes("@")) {
-      setError(lang === "fr" ? "Veuillez entrer un email valide" : "يرجى إدخال بريد إلكتروني صالح");
+      setError(t.invalidEmail);
       return;
     }
     const res = await sendOtp(email);
@@ -75,43 +77,72 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     e.preventDefault();
     setError("");
     if (otp.length !== 6) {
-      setError(lang === "fr" ? "Veuillez entrer le code à 6 chiffres" : "يرجى إدخال الرمز المكون من 6 أرقام");
+      setError(t.needSixDigits);
       return;
     }
     const result = await verifyOtp(email, otp, name || undefined, emailNewsOffers);
     if (result.success) { onClose(); return; }
-    setError(result.message || (lang === "fr" ? "Code invalide ou expiré" : "رمز غير صالح أو منتهي الصلاحية"));
+    setError(result.message || t.badCode);
   };
 
   const goPrivacy = () => { onClose(); navigate("/privacy"); };
 
   const t = {
-    welcome: lang === "fr" ? "Bienvenue" : "أهلاً بكِ",
-    signIn: lang === "fr" ? "Se connecter" : "تسجيل الدخول",
-    signInOrCreate: lang === "fr" ? "Connectez-vous pour suivre vos commandes" : "سجّلي الدخول لمتابعة طلباتكِ",
-    continueWith: lang === "fr" ? "Continuer avec" : "المتابعة باستخدام",
-    notConfigured: lang === "fr"
-      ? "La connexion n'est pas encore activée sur ce site. Écrivez-nous sur WhatsApp en attendant."
-      : "تسجيل الدخول غير مفعّل بعد على الموقع. راسلينا على واتساب لين ما يجهز.",
-    or: lang === "fr" ? "OU" : "أو",
-    emailPlaceholder: lang === "fr" ? "Adresse email" : "البريد الإلكتروني",
-    emailNewsOffers: lang === "fr" ? "M'envoyer des nouvelles et des offres" : "أرسلي لي الأخبار والعروض",
-    agreeTerms: lang === "fr" ? "En continuant, vous acceptez nos" : "بالمتابعة، فإنكِ توافقين على",
-    termsOfService: lang === "fr" ? "conditions de service" : "شروط الخدمة",
-    privacyPolicy: lang === "fr" ? "Politique de confidentialité" : "سياسة الخصوصية",
-    submit: lang === "fr" ? "Continuer" : "متابعة",
-    noPassword: lang === "fr"
-      ? "Pas de mot de passe : nous vous envoyons un code à 6 chiffres."
-      : "بدون كلمة مرور: نرسل لكِ رمزاً من 6 أرقام.",
-    enterOtp: lang === "fr" ? "Entrez le code" : "أدخلي الرمز",
-    otpSent: lang === "fr" ? "Code envoyé à" : "تم إرسال الرمز إلى",
-    firstTime: lang === "fr" ? "Première visite ?" : "زيارة أولى؟",
-    namePlaceholder: lang === "fr" ? "Prénom" : "الاسم الأول",
-    createAccount: lang === "fr" ? "Créez votre compte" : "أنشئي حسابكِ",
-    enterName: lang === "fr" ? "Entrez votre prénom pour créer votre compte" : "أدخلي اسمكِ لإنشاء حسابكِ",
-    verify: lang === "fr" ? "Vérifier" : "تحقق",
-    back: lang === "fr" ? "Retour" : "رجوع",
-    close: lang === "fr" ? "Fermer" : "إغلاق",
+    welcome: tl(lang, { fr: "Bienvenue", ar: "أهلاً بكِ", tr: "Hoş geldiniz", ru: "Добро пожаловать", de: "Willkommen", en: "Welcome", es: "Bienvenida", it: "Benvenuta" }),
+    signIn: tl(lang, { fr: "Se connecter", ar: "تسجيل الدخول", tr: "Giriş yap", ru: "Войти", de: "Anmelden", en: "Sign in", es: "Iniciar sesión", it: "Accedi" }),
+    signInOrCreate: tl(lang, { fr: "Connectez-vous pour suivre vos commandes et vos points", ar: "سجّلي الدخول لمتابعة طلباتكِ ونقاطكِ", tr: "Siparişlerinizi ve puanlarınızı takip etmek için giriş yapın", ru: "Войдите, чтобы следить за заказами и баллами", de: "Melden Sie sich an, um Bestellungen und Punkte zu verfolgen", en: "Sign in to follow your orders and your points", es: "Inicia sesión para seguir tus pedidos y tus puntos", it: "Accedi per seguire i tuoi ordini e i tuoi punti" }),
+    continueWith: tl(lang, { fr: "Continuer avec", ar: "المتابعة باستخدام", tr: "Şununla devam et", ru: "Продолжить через", de: "Weiter mit", en: "Continue with", es: "Continuar con", it: "Continua con" }),
+    notConfigured: tl(lang, {
+      fr: "La connexion par email n'est pas encore activée. Entrez en tant qu'invitée, ou écrivez-nous sur WhatsApp.",
+      ar: "تسجيل الدخول بالبريد غير مفعّل بعد. ادخلي كزائرة، أو راسلينا على واتساب.",
+      tr: "E-posta ile giriş henüz etkin değil. Misafir olarak girin veya bize WhatsApp'tan yazın.",
+      ru: "Вход по email пока не включён. Зайдите как гостья или напишите нам в WhatsApp.",
+      de: "Die Anmeldung per E-Mail ist noch nicht aktiv. Treten Sie als Gast ein oder schreiben Sie uns auf WhatsApp.",
+      en: "Email sign-in is not switched on yet. Come in as a guest, or write to us on WhatsApp.",
+      es: "El inicio de sesión por email aún no está activo. Entra como invitada o escríbenos por WhatsApp.",
+      it: "L'accesso via email non è ancora attivo. Entra come ospite o scrivici su WhatsApp.",
+    }),
+    or: tl(lang, { fr: "OU", ar: "أو", tr: "VEYA", ru: "ИЛИ", de: "ODER", en: "OR", es: "O", it: "O" }),
+    emailPlaceholder: tl(lang, { fr: "Adresse email", ar: "البريد الإلكتروني", tr: "E-posta adresi", ru: "Адрес эл. почты", de: "E-Mail-Adresse", en: "Email address", es: "Correo electrónico", it: "Indirizzo email" }),
+    emailNewsOffers: tl(lang, { fr: "M'envoyer des nouvelles et des offres", ar: "أرسلي لي الأخبار والعروض", tr: "Bana haberleri ve teklifleri gönderin", ru: "Присылать новости и предложения", de: "Neuigkeiten und Angebote senden", en: "Send me news and offers", es: "Enviarme novedades y ofertas", it: "Inviami novità e offerte" }),
+    agreeTerms: tl(lang, { fr: "En continuant, vous acceptez nos", ar: "بالمتابعة، فإنكِ توافقين على", tr: "Devam ederek şunları kabul edersiniz:", ru: "Продолжая, вы принимаете наши", de: "Mit dem Fortfahren akzeptieren Sie unsere", en: "By continuing, you accept our", es: "Al continuar, aceptas nuestras", it: "Continuando, accetti le nostre" }),
+    termsOfService: tl(lang, { fr: "conditions de service", ar: "شروط الخدمة", tr: "hizmet koşulları", ru: "условия обслуживания", de: "Nutzungsbedingungen", en: "terms of service", es: "condiciones del servicio", it: "condizioni di servizio" }),
+    privacyPolicy: tl(lang, { fr: "Politique de confidentialité", ar: "سياسة الخصوصية", tr: "Gizlilik politikası", ru: "Политика конфиденциальности", de: "Datenschutzerklärung", en: "Privacy policy", es: "Política de privacidad", it: "Informativa sulla privacy" }),
+    submit: tl(lang, { fr: "Continuer", ar: "متابعة", tr: "Devam", ru: "Продолжить", de: "Weiter", en: "Continue", es: "Continuar", it: "Continua" }),
+    noPassword: tl(lang, {
+      fr: "Pas de mot de passe : nous vous envoyons un code à 6 chiffres.",
+      ar: "بدون كلمة مرور: نرسل لكِ رمزاً من 6 أرقام.",
+      tr: "Şifre yok: size 6 haneli bir kod gönderiyoruz.",
+      ru: "Без пароля: мы пришлём вам код из 6 цифр.",
+      de: "Kein Passwort: Wir senden Ihnen einen 6-stelligen Code.",
+      en: "No password: we send you a 6-digit code.",
+      es: "Sin contraseña: te enviamos un código de 6 dígitos.",
+      it: "Nessuna password: ti inviamo un codice di 6 cifre.",
+    }),
+    enterOtp: tl(lang, { fr: "Entrez le code", ar: "أدخلي الرمز", tr: "Kodu girin", ru: "Введите код", de: "Code eingeben", en: "Enter the code", es: "Introduce el código", it: "Inserisci il codice" }),
+    otpSent: tl(lang, { fr: "Code envoyé à", ar: "تم إرسال الرمز إلى", tr: "Kod gönderildi:", ru: "Код отправлен на", de: "Code gesendet an", en: "Code sent to", es: "Código enviado a", it: "Codice inviato a" }),
+    firstTime: tl(lang, { fr: "Première visite ?", ar: "زيارة أولى؟", tr: "İlk ziyaret mi?", ru: "Первый визит?", de: "Zum ersten Mal hier?", en: "First visit?", es: "¿Primera visita?", it: "Prima visita?" }),
+    namePlaceholder: tl(lang, { fr: "Prénom", ar: "الاسم الأول", tr: "Ad", ru: "Имя", de: "Vorname", en: "First name", es: "Nombre", it: "Nome" }),
+    createAccount: tl(lang, { fr: "Créez votre compte", ar: "أنشئي حسابكِ", tr: "Hesabınızı oluşturun", ru: "Создайте аккаунт", de: "Konto erstellen", en: "Create your account", es: "Crea tu cuenta", it: "Crea il tuo account" }),
+    enterName: tl(lang, { fr: "Entrez votre prénom pour créer votre compte", ar: "أدخلي اسمكِ لإنشاء حسابكِ", tr: "Hesabınızı oluşturmak için adınızı girin", ru: "Введите имя, чтобы создать аккаунт", de: "Geben Sie Ihren Vornamen ein, um Ihr Konto zu erstellen", en: "Enter your first name to create your account", es: "Introduce tu nombre para crear tu cuenta", it: "Inserisci il tuo nome per creare l'account" }),
+    verify: tl(lang, { fr: "Vérifier", ar: "تحقق", tr: "Doğrula", ru: "Подтвердить", de: "Bestätigen", en: "Verify", es: "Verificar", it: "Verifica" }),
+    back: tl(lang, { fr: "Retour", ar: "رجوع", tr: "Geri", ru: "Назад", de: "Zurück", en: "Back", es: "Volver", it: "Indietro" }),
+    close: tl(lang, { fr: "Fermer", ar: "إغلاق", tr: "Kapat", ru: "Закрыть", de: "Schließen", en: "Close", es: "Cerrar", it: "Chiudi" }),
+    guest: tl(lang, { fr: "Entrer en tant qu'invitée", ar: "الدخول كزائرة", tr: "Misafir olarak gir", ru: "Войти как гостья", de: "Als Gast eintreten", en: "Come in as a guest", es: "Entrar como invitada", it: "Entra come ospite" }),
+    guestNote: tl(lang, {
+      fr: "Sans email. Vos points restent sur cet appareil jusqu'à la création d'un compte.",
+      ar: "بدون بريد إلكتروني. تبقى نقاطكِ على هذا الجهاز حتى تنشئي حساباً.",
+      tr: "E-posta gerekmez. Puanlarınız bir hesap oluşturana kadar bu cihazda kalır.",
+      ru: "Без email. Баллы останутся на этом устройстве, пока вы не создадите аккаунт.",
+      de: "Ohne E-Mail. Ihre Punkte bleiben auf diesem Gerät, bis Sie ein Konto anlegen.",
+      en: "No email needed. Your points stay on this device until you create an account.",
+      es: "Sin email. Tus puntos se quedan en este dispositivo hasta que crees una cuenta.",
+      it: "Senza email. I tuoi punti restano su questo dispositivo finché non crei un account.",
+    }),
+    invalidEmail: tl(lang, { fr: "Veuillez entrer un email valide", ar: "يرجى إدخال بريد إلكتروني صالح", tr: "Lütfen geçerli bir e-posta girin", ru: "Введите действительный email", de: "Bitte geben Sie eine gültige E-Mail ein", en: "Please enter a valid email", es: "Introduce un email válido", it: "Inserisci un'email valida" }),
+    needSixDigits: tl(lang, { fr: "Veuillez entrer le code à 6 chiffres", ar: "يرجى إدخال الرمز المكون من 6 أرقام", tr: "Lütfen 6 haneli kodu girin", ru: "Введите код из 6 цифр", de: "Bitte geben Sie den 6-stelligen Code ein", en: "Please enter the 6-digit code", es: "Introduce el código de 6 dígitos", it: "Inserisci il codice di 6 cifre" }),
+    badCode: tl(lang, { fr: "Code invalide ou expiré", ar: "رمز غير صالح أو منتهي الصلاحية", tr: "Geçersiz veya süresi dolmuş kod", ru: "Неверный или просроченный код", de: "Ungültiger oder abgelaufener Code", en: "Invalid or expired code", es: "Código no válido o caducado", it: "Codice non valido o scaduto" }),
+    demoCode: tl(lang, { fr: "Votre code (démo)", ar: "رمزكِ (تجريبي)", tr: "Kodunuz (demo)", ru: "Ваш код (демо)", de: "Ihr Code (Demo)", en: "Your code (demo)", es: "Tu código (demo)", it: "Il tuo codice (demo)" }),
   };
 
   const fieldStyle: React.CSSProperties = {
@@ -125,6 +156,44 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     color: "var(--tb-text)",
     outline: "none",
   };
+
+  /* Until email sign-in is switched on, this is the only door that
+     works, so it goes first. */
+  const divider = (
+    <div className="flex items-center gap-4 pt-1">
+      <div className="flex-1 h-px" style={{ backgroundColor: "var(--glass-border)" }} />
+      <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", letterSpacing: "0.1em", color: "var(--tb-text-muted)" }}>{t.or}</span>
+      <div className="flex-1 h-px" style={{ backgroundColor: "var(--glass-border)" }} />
+    </div>
+  );
+
+  /* No email, no code, no account. Someone who arrived from Instagram to look
+     at the rewards can start collecting right away; the balance is kept in
+     this browser and the note under the button says so rather than letting
+     her find out later. While email sign-in is switched off this is the only
+     door that works, so it is shown first. */
+  const guestBlock = (
+    <>
+      <button
+        type="button"
+        onClick={() => continueAsGuest(name || undefined)}
+        className="w-full flex items-center justify-center gap-2.5 transition-opacity duration-200 hover:opacity-85"
+        style={{
+          padding: "14px 24px", borderRadius: "100px",
+          backgroundColor: "var(--tb-field-bg)", color: "var(--tb-text)",
+          fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 500,
+          border: "1px solid var(--glass-border)", cursor: "pointer",
+        }}
+      >
+        <Sparkles size={16} color="var(--tb-accent-text)" />
+        {t.guest}
+      </button>
+
+      <p className="text-center" style={{ fontFamily: "'Inter', sans-serif", fontSize: "11.5px", color: "var(--tb-text-muted)", lineHeight: 1.6, marginTop: "8px" }}>
+        {t.guestNote}
+      </p>
+    </>
+  );
 
   return (
     <div
@@ -178,6 +247,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
           {step === "email" ? (
             <form onSubmit={handleSendOtp} className="mt-7 space-y-4">
+              {!isConfigured && <>{guestBlock}{divider}</>}
               <div className="relative">
                 <Mail
                   size={17}
@@ -248,6 +318,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 </>
               )}
 
+              {isConfigured && <>{divider}{guestBlock}</>}
               {!isConfigured && (
                 <p
                   className="text-center"
@@ -311,7 +382,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
               {lastOtp && (
                 <div className="rounded-2xl p-4 text-center" style={{ backgroundColor: "var(--tb-surface)", border: "1px solid var(--glass-border)" }}>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "var(--tb-text-secondary)", marginBottom: "4px" }}>
-                    {lang === "fr" ? "Votre code (démo)" : "رمزكِ (تجريبي)"}
+                    {t.demoCode}
                   </p>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "28px", fontWeight: 700, color: "var(--tb-accent-text)", letterSpacing: "0.3em" }}>
                     {lastOtp}

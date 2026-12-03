@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { Routes, Route } from 'react-router';
+import { Routes, Route, useNavigate } from 'react-router';
 import './App.css';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { AccountProvider, useAccount } from './context/AccountContext';
 
 import AnnouncementBar from './components/AnnouncementBar';
 import TrustBar from './components/TrustBar';
@@ -68,7 +69,11 @@ interface CartItem {
 function HomePage() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
-  const [loginOpen, setLoginOpen] = useState(false);
+  const { openLogin, mode } = useAccount();
+  const navigate = useNavigate();
+  /* Signed in - even as a guest - the person icon is no longer a way in; it
+     is the way to her points. */
+  const handleAccount = () => (mode === 'none' ? openLogin() : navigate('/rewards'));
   const [productType, setProductType] = useState<string | undefined>(undefined);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -114,7 +119,7 @@ function HomePage() {
       <AnnouncementBar />
       <TrustBar />
       <div style={{ height: '76px' }} />
-      <Navigation cartCount={cartCount} onCartClick={() => setCartOpen(true)} onLoginClick={() => setLoginOpen(true)} />
+      <Navigation cartCount={cartCount} onCartClick={() => setCartOpen(true)} onLoginClick={handleAccount} />
 
       <main>
         <Hero />
@@ -131,11 +136,18 @@ function HomePage() {
         <Footer />
       </main>
 
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} items={cartItems} onRemove={handleRemoveFromCart} onLoginClick={() => setLoginOpen(true)} />
-      <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
+      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} items={cartItems} onRemove={handleRemoveFromCart} onLoginClick={openLogin} />
       <BackToTop />
     </>
   );
+}
+
+/* One login card for the whole site. It used to live inside the home page,
+   which meant the Rewards page could show a "Rejoindre" button that did
+   nothing: there was no card on that route to open. */
+function GlobalLoginModal() {
+  const { loginOpen, closeLogin } = useAccount();
+  return <LoginModal isOpen={loginOpen} onClose={closeLogin} />;
 }
 
 export default function App() {
@@ -143,6 +155,7 @@ export default function App() {
     <ThemeProvider>
     <LanguageProvider>
     <CurrencyProvider>
+    <AccountProvider>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/faq" element={<FAQ />} />
@@ -173,6 +186,8 @@ export default function App() {
       <OnlineOnlyNotice />
       <PageControls />
       <WhatsAppButton />
+      <GlobalLoginModal />
+    </AccountProvider>
     </CurrencyProvider>
     </LanguageProvider>
     </ThemeProvider>
