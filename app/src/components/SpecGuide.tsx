@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage, tl } from '../context/LanguageContext';
-import { Ruler, Layers, X } from 'lucide-react';
+import { Ruler, Layers, Scan, X } from 'lucide-react';
 
 /* "Which length do I actually want?" and "how thick is 180%?" are the two
    questions that stop a wig sale, and both are answered by a picture. They
@@ -46,6 +46,17 @@ const VOLUME_SHOTS: Shot[] = [
   },
 ];
 
+const CAP_SHOTS: Shot[] = [
+  {
+    src: '/images/guides/cap.jpeg',
+    alt: {
+      fr: 'Les six mesures de la tête : tour de tête, front à nuque, oreille à oreille devant et par-dessus, tempe à tempe par l’arrière, et la nuque',
+      ar: 'قياسات الرأس الستة: المحيط، من الجبهة إلى الرقبة، من أذن لأذن أماماً ومن فوق، من صدغ لصدغ خلفاً، ومؤخرة العنق',
+      en: 'The six head measurements: circumference, front to nape, ear to ear across the forehead and over the top, temple to temple round the back, and the nape',
+    },
+  },
+];
+
 const COPY = {
   length: {
     label: {
@@ -83,9 +94,29 @@ const COPY = {
       it: 'La densità è la quantità di capelli della parrucca. 180% è la più scelta.',
     },
   },
+  cap: {
+    label: {
+      fr: 'Guide des mesures', ar: 'دليل القياسات',
+      tr: 'Ölçü rehberi', ru: 'Гид по замерам',
+      de: 'Mess-Guide', en: 'Measurement guide',
+      es: 'Guía de medidas', it: 'Guida alle misure',
+    },
+    note: {
+      fr: 'Nos bonnets sont taille unique et conviennent à la plupart des têtes. Ces mesures servent au sur-mesure : écrivez-nous les vôtres sur WhatsApp.',
+      ar: 'القبعات عندنا مقاس واحد يناسب معظم الرؤوس. هذه القياسات للتفصيل على الطلب: أرسليها لنا على واتساب.',
+      tr: 'Bonelerimiz tek bedendir ve çoğu başa uyar. Bu ölçüler ısmarlama içindir: WhatsApp’tan gönderin.',
+      ru: 'Наши шапочки универсального размера и подходят большинству. Эти замеры нужны для индивидуального пошива: пришлите их в WhatsApp.',
+      de: 'Unsere Montur ist Einheitsgröße und passt den meisten. Diese Maße sind für Maßanfertigung: schicken Sie sie uns per WhatsApp.',
+      en: 'Our caps are one size and fit most heads. These measurements are for made-to-measure orders: send us yours on WhatsApp.',
+      es: 'Nuestras monturas son talla única y sirven para casi todas. Estas medidas son para encargos a medida: envíenoslas por WhatsApp.',
+      it: 'Le nostre cuffie sono taglia unica e vanno bene a quasi tutte. Queste misure servono per il su misura: inviatecele su WhatsApp.',
+    },
+  },
 } as const;
 
-function Guide({ kind }: { kind: 'length' | 'volume' }) {
+type Kind = 'length' | 'volume' | 'cap';
+
+function Guide({ kind }: { kind: Kind }) {
   const { lang, isRTL } = useLanguage();
   const [open, setOpen] = useState(false);
 
@@ -104,9 +135,9 @@ function Guide({ kind }: { kind: 'length' | 'volume' }) {
   }, [open]);
 
   const copy = COPY[kind];
-  const shots = kind === 'length' ? LENGTH_SHOTS : VOLUME_SHOTS;
+  const shots = kind === 'length' ? LENGTH_SHOTS : kind === 'volume' ? VOLUME_SHOTS : CAP_SHOTS;
   const label = tl(lang, copy.label);
-  const Icon = kind === 'length' ? Ruler : Layers;
+  const Icon = kind === 'length' ? Ruler : kind === 'volume' ? Layers : Scan;
 
   return (
     <>
@@ -214,4 +245,8 @@ export function LengthGuide() {
 
 export function VolumeGuide() {
   return <Guide kind="volume" />;
+}
+
+export function CapGuide() {
+  return <Guide kind="cap" />;
 }
