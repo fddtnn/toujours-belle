@@ -1,10 +1,11 @@
 import { useLocation, useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
-import { Sun, Moon, User, UserCheck } from 'lucide-react';
+import { Sun, Moon, User, UserCheck, ShoppingBag } from 'lucide-react';
 import CurrencySwitcher from './CurrencySwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useAccount } from '../context/AccountContext';
+import { useCart } from '../context/CartContext';
 
 /* Language, currency and theme controls for pages that don't render
    <Navigation>. The nav bar only exists on the home page, so on every other
@@ -15,6 +16,7 @@ export default function PageControls() {
   const location = useLocation();
   const navigate = useNavigate();
   const { mode, openLogin } = useAccount();
+  const { count, open: openCart } = useCart();
 
   if (location.pathname === '/') return null;
 
@@ -48,6 +50,34 @@ export default function PageControls() {
         flexDirection: isRTL ? 'row-reverse' : 'row',
       }}
     >
+      <button
+        onClick={openCart}
+        style={{ ...btn, position: 'relative' }}
+        onMouseEnter={(e) => { e.currentTarget.style.color = '#d4a5a5'; }}
+        onMouseLeave={(e) => { e.currentTarget.style.color = count > 0 ? '#d4a5a5' : 'var(--tb-text)'; }}
+        aria-label={tl(lang, {
+          fr: `Panier (${count})`, ar: `السلة (${count})`,
+          tr: `Sepet (${count})`, ru: `Корзина (${count})`,
+          de: `Warenkorb (${count})`, en: `Cart (${count})`,
+          es: `Cesta (${count})`, it: `Carrello (${count})`,
+        })}
+      >
+        <ShoppingBag size={16} color={count > 0 ? '#d4a5a5' : undefined} />
+        {count > 0 && (
+          <span
+            style={{
+              position: 'absolute', top: '-1px', [isRTL ? 'left' : 'right']: '-1px',
+              minWidth: '15px', height: '15px', borderRadius: '999px',
+              backgroundColor: '#d4a5a5', color: '#fff',
+              fontSize: '9px', fontWeight: 600, lineHeight: '15px', textAlign: 'center',
+              padding: '0 3px',
+            }}
+          >
+            {count}
+          </span>
+        )}
+      </button>
+      <span style={{ width: '1px', height: '16px', backgroundColor: isDark ? '#2a2020' : '#f0e0e0' }} />
       {/* The nav bar - and with it the way into an account - only exists on
           the home page, so these pages need their own door. */}
       <button

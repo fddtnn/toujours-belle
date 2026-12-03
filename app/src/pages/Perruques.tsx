@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { useCart } from '../context/CartContext';
 import {
   Star, Heart, ShoppingCart, Minus, Plus, Truck, Shield,
   ChevronRight, Sparkles, Check, Zap, Package, AlertTriangle, ArrowLeft
@@ -187,6 +188,7 @@ const originalMap: Record<string, number> = {
 export default function Perruques() {
   const { lang } = useLanguage();
   const { price: money } = useCurrency();
+  const { add: addToCart, open: openCart } = useCart();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get('product');
@@ -218,9 +220,31 @@ export default function Perruques() {
     setZoomPos({ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height });
   };
 
+  /* The basket line carries everything the shop needs to fill the order:
+     which wig, which options, how many, and what one costs. */
+  const cartLine = () => ({
+    id: selectedProduct!.id,
+    nameFr: selectedProduct!.nameFr,
+    nameAr: selectedProduct!.nameAr,
+    image: selectedProduct!.image,
+    unitPrice: price,
+    qty,
+    options: [selLength, selDensity, selHairType, selCap, selSize],
+  });
+
   const handleAdd = () => {
+    if (!selectedProduct) return;
+    addToCart(cartLine());
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
+  };
+
+  /* "Buy now" is the same add, minus the wait: it opens the basket so she can
+     send the order straight away. */
+  const handleBuyNow = () => {
+    if (!selectedProduct) return;
+    addToCart(cartLine());
+    openCart();
   };
 
   const openProduct = (id: string) => {
@@ -531,7 +555,7 @@ export default function Perruques() {
                 <ShoppingCart size={18} />
                 {added ? (tl(lang, { fr: 'Ajout\u00e9 !', ar: '\u062a\u0645\u062a \u0627\u0644\u0625\u0636\u0627\u0641\u0629!' })) : t.addCart}
               </button>
-              <button className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium border transition-all hover:" style={{ borderColor: '#c44', color: '#c44' }}>{t.buyNow}</button>
+              <button onClick={handleBuyNow} className="cursor-pointer flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium border transition-all hover:" style={{ borderColor: '#c44', color: '#c44' }}>{t.buyNow}</button>
               <button className="p-3 border transition-all hover:" style={{ borderColor: 'var(--tb-border)', color: '#888' }}><Heart size={20} /></button>
             </div>
 
@@ -609,7 +633,7 @@ export default function Perruques() {
 
       {/* Sticky Mobile Add to Cart */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 p-3 flex gap-2" style={{ backgroundColor: 'var(--tb-card)', borderTop: '1px solid #eee', zIndex: 50 }}>
-        <button className="flex-1 py-3 border text-sm font-medium" style={{ borderColor: '#c44', color: '#c44' }}>{t.buyNow}</button>
+        <button onClick={handleBuyNow} className="cursor-pointer flex-1 py-3 border text-sm font-medium" style={{ borderColor: '#c44', color: '#c44' }}>{t.buyNow}</button>
         <button onClick={handleAdd} className="flex-1 py-3 text-sm font-medium transition-all" style={{ backgroundColor: added ? '#4a7c59' : '#c44', color: 'var(--tb-card)' }}>
           {added ? '\u2713' : t.addCart}
         </button>

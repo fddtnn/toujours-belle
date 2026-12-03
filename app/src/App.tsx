@@ -14,6 +14,7 @@ import AnnouncementBar from './components/AnnouncementBar';
 import TrustBar from './components/TrustBar';
 import Navigation from './components/Navigation';
 import CartDrawer from './components/CartDrawer';
+import { CartProvider, useCart } from './context/CartContext';
 import WhatsAppButton from './components/WhatsAppButton';
 import OnlineOnlyNotice from './components/OnlineOnlyNotice';
 import PageControls from './components/PageControls';
@@ -59,17 +60,19 @@ import Resultats from './pages/Resultats';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface CartItem {
-  type: string;
-  color: string;
-  length: string;
-  quantity: number;
-  price: number;
-}
+/* The four hair types the home page sells by, in both languages. They are in
+   the shared dictionary, so tl fills in the other six from the French. */
+const HAIR_TYPE_NAMES: Record<string, { fr: string; ar: string }> = {
+  straight: { fr: 'Lisses', ar: 'الناعم' },
+  wavy: { fr: 'Ondulés', ar: 'المموج' },
+  curly: { fr: 'Bouclés', ar: 'المجعد' },
+  kinky: { fr: 'Crépus', ar: 'الأفرو' },
+};
 
 function HomePage() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [cartOpen, setCartOpen] = useState(false);
+  /* The cart is shared with every other route now, so the home page only
+     reads it. */
+  const { add, count: cartCount, open: openCart } = useCart();
   const { openLogin, mode } = useAccount();
   const navigate = useNavigate();
   /* Signed in - even as a guest - the person icon is no longer a way in; it
@@ -89,8 +92,22 @@ function HomePage() {
     return () => { lenis.destroy(); lenisRef.current = null; };
   }, []);
 
-  const handleAddToCart = useCallback((item: CartItem) => { setCartItems((prev) => [...prev, item]); }, []);
-  const handleRemoveFromCart = useCallback((index: number) => { setCartItems((prev) => prev.filter((_, i) => i !== index)); }, []);
+  /* ProductSection describes a wig by hair type, colour and length; the cart
+     wants a name, a picture and a unit price. This translates between them. */
+  const handleAddToCart = useCallback((item: {
+    type: string; color: string; length: string; quantity: number; price: number;
+  }) => {
+    const n = HAIR_TYPE_NAMES[item.type] || { fr: item.type, ar: item.type };
+    add({
+      id: `home-${item.type}`,
+      nameFr: `Cheveux ${n.fr}`,
+      nameAr: `شعر ${n.ar}`,
+      unitPrice: item.quantity > 0 ? item.price / item.quantity : item.price,
+      qty: item.quantity,
+      options: [item.color, item.length],
+    });
+    openCart();
+  }, [add, openCart]);
   /* Scrolling to #product lands about a screen short on the first try: the
      sections in between grow as their reveal animations run and their images
      load, so the position measured when the scroll starts is already stale by
@@ -113,14 +130,13 @@ function HomePage() {
     setProductType(type);
     setTimeout(scrollToProduct, 100);
   }, [scrollToProduct]);
-  const cartCount = cartItems.length;
 
   return (
     <>
       <AnnouncementBar />
       <TrustBar />
       <div style={{ height: '76px' }} />
-      <Navigation cartCount={cartCount} onCartClick={() => setCartOpen(true)} onLoginClick={handleAccount} />
+      <Navigation cartCount={cartCount} onCartClick={openCart} onLoginClick={handleAccount} />
 
       <main>
         <Hero />
@@ -137,7 +153,6 @@ function HomePage() {
         <Footer />
       </main>
 
-      <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} items={cartItems} onRemove={handleRemoveFromCart} onLoginClick={openLogin} />
       <BackToTop />
     </>
   );
@@ -151,12 +166,19 @@ function GlobalLoginModal() {
   return <LoginModal isOpen={loginOpen} onClose={closeLogin} />;
 }
 
+/* One cart drawer for the whole site, for the same reason. */
+function GlobalCartDrawer() {
+  const { openLogin } = useAccount();
+  return <CartDrawer onLoginClick={openLogin} />;
+}
+
 export default function App() {
   return (
     <ThemeProvider>
     <LanguageProvider>
     <CurrencyProvider>
     <AccountProvider>
+    <CartProvider>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/faq" element={<FAQ />} />
@@ -189,6 +211,8 @@ export default function App() {
       <PageControls />
       <WhatsAppButton />
       <GlobalLoginModal />
+      <GlobalCartDrawer />
+    </CartProvider>
     </AccountProvider>
     </CurrencyProvider>
     </LanguageProvider>

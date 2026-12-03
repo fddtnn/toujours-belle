@@ -1,37 +1,46 @@
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
-import { X, Trash2 } from 'lucide-react';
-
-interface CartItem {
-  type: string;
-  color: string;
-  length: string;
-  quantity: number;
-  price: number;
-}
+import { useCart } from '../context/CartContext';
+import { WHATSAPP } from './SocialLinks';
+import { X, Trash2, Minus, Plus } from 'lucide-react';
 
 interface CartDrawerProps {
-  isOpen: boolean;
-  onClose: () => void;
-  items: CartItem[];
-  onRemove: (index: number) => void;
   onLoginClick?: () => void;
 }
 
-const hairTypeNames: Record<string, { fr: string; ar: string }> = {
-  /* These four words are in the shared dictionary, so tl fills in the other
-     languages from the French. */
-  straight: { fr: 'Lisses', ar: 'الناعم' },
-  wavy: { fr: 'Ondul\u00e9s', ar: 'المموج' },
-  curly: { fr: 'Boucl\u00e9s', ar: 'المجعد' },
-  kinky: { fr: 'Cr\u00e9pus', ar: 'الأفرو' },
-};
-
-export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginClick }: CartDrawerProps) {
+export default function CartDrawer({ onLoginClick }: CartDrawerProps) {
   const { lang, isRTL } = useLanguage();
   const { price: money } = useCurrency();
+  const { items, total, remove, setQty, isOpen, close } = useCart();
 
-  const total = items.reduce((sum, item) => sum + item.price, 0);
+  /* There is no card payment yet, so "order" means handing the shop a
+     complete, readable basket on WhatsApp - the channel it already sells
+     on - instead of a button that does nothing. Prices go out in dinars:
+     that is what the shop charges in, whatever the visitor is viewing. */
+  const orderLink = () => {
+    const lines = items.map((i, n) => {
+      const name = tl(lang, { fr: i.nameFr, ar: i.nameAr });
+      const opts = i.options.filter(Boolean).join(' · ');
+      return `${n + 1}. ${name}\n   ${opts}\n   x${i.qty} — ${i.unitPrice * i.qty} TND`;
+    });
+    const msg = [
+      tl(lang, {
+        fr: 'Bonjour Toujours Belle ! Je souhaite commander :',
+        ar: 'مرحباً Toujours Belle! أرغب في طلب:',
+        tr: 'Merhaba Toujours Belle! Sipariş vermek istiyorum:',
+        ru: 'Здравствуйте, Toujours Belle! Хочу заказать:',
+        de: 'Hallo Toujours Belle! Ich möchte bestellen:',
+        en: 'Hello Toujours Belle! I would like to order:',
+        es: '¡Hola Toujours Belle! Quisiera pedir:',
+        it: 'Ciao Toujours Belle! Vorrei ordinare:',
+      }),
+      '',
+      ...lines,
+      '',
+      `${tl(lang, { fr: 'Total', ar: 'المجموع' })} : ${total} TND`,
+    ].join('\n');
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  };
 
   return (
     <>
@@ -40,7 +49,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
         className={`fixed inset-0 z-[200] bg-black/20 transition-opacity duration-300 ${
           isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
-        onClick={onClose}
+        onClick={close}
       />
 
       {/* Drawer */}
@@ -70,9 +79,10 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
               {tl(lang, { fr: 'Votre Panier', ar: 'سلتكِ' })}
             </h2>
             <button
-              onClick={onClose}
+              onClick={close}
               className="p-2 hover:bg-[var(--tb-border)] rounded-full transition-colors"
-              aria-label="Close"
+              style={{ cursor: 'pointer' }}
+              aria-label={tl(lang, { fr: 'Fermer', ar: 'إغلاق' })}
             >
               <X size={20} />
             </button>
@@ -93,7 +103,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                   {tl(lang, { fr: 'Votre panier est vide', ar: 'سلتكِ فارغة' })}
                 </p>
                 <button
-                  onClick={onClose}
+                  onClick={close}
                   className="w-full transition-all duration-200 hover:opacity-90"
                   style={{
                     padding: '16px 24px',
@@ -114,7 +124,7 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                     {tl(lang, { fr: 'Vous avez un compte ?', ar: 'لديكِ حساب؟' })}
                   </p>
                   <button
-                    onClick={() => { onClose(); onLoginClick?.(); }}
+                    onClick={() => { close(); onLoginClick?.(); }}
                     className="hover:text-[#d4a5a5] transition-colors duration-200"
                     style={{
                       fontFamily: "'Inter', sans-serif",
@@ -136,20 +146,27 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
               </div>
             ) : (
               <div className="space-y-4">
-                {items.map((item, idx) => {
-                  const typeName = hairTypeNames[item.type] || { fr: item.type, ar: item.type };
+                {items.map((item) => {
+                  const name = tl(lang, { fr: item.nameFr, ar: item.nameAr });
                   return (
                     <div
-                      key={idx}
+                      key={item.key}
                       className="flex items-center gap-4 p-4 rounded-lg"
                       style={{ backgroundColor: 'var(--tb-bg)' }}
                     >
-                      <div
-                        className="w-16 h-16 rounded-lg flex-shrink-0"
-                        style={{
-                          background: 'linear-gradient(135deg, #d4a5a5 0%, var(--tb-border) 100%)',
-                        }}
-                      />
+                      {item.image ? (
+                        <img
+                          src={item.image}
+                          alt={name}
+                          className="w-16 h-16 rounded-lg flex-shrink-0 object-cover object-top"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div
+                          className="w-16 h-16 rounded-lg flex-shrink-0"
+                          style={{ background: 'linear-gradient(135deg, #d4a5a5 0%, var(--tb-border) 100%)' }}
+                        />
+                      )}
                       <div className="flex-1 min-w-0">
                         <p
                           style={{
@@ -159,33 +176,59 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                             color: 'var(--tb-text)',
                           }}
                         >
-                          {tl(lang, { fr: 'Cheveux', ar: 'شعر' })} {tl(lang, typeName)}
+                          {name}
                         </p>
-                        <p
-                          style={{
-                            fontFamily: "'Inter', sans-serif",
-                            fontSize: '12px',
-                            color: 'var(--tb-text-muted)',
-                          }}
+                        {item.options.filter(Boolean).length > 0 && (
+                          <p
+                            style={{
+                              fontFamily: "'Inter', sans-serif",
+                              fontSize: '12px',
+                              color: 'var(--tb-text-muted)',
+                            }}
+                          >
+                            {item.options.filter(Boolean).join(' · ')}
+                          </p>
+                        )}
+                        <div
+                          className="flex items-center gap-3 mt-2"
+                          style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}
                         >
-                          {item.color} — {item.length} — x{item.quantity}
-                        </p>
-                        <p
-                          style={{
-                            fontFamily: "'Inter', sans-serif",
-                            fontWeight: 500,
-                            fontSize: '14px',
-                            color: 'var(--tb-accent-text)',
-                          }}
-                        >
-                          {money(item.price)}
-                        </p>
+                          <div className="flex items-center gap-1">
+                            <button
+                              onClick={() => setQty(item.key, item.qty - 1)}
+                              className="w-7 h-7 flex items-center justify-center border rounded"
+                              style={{ borderColor: 'var(--tb-border)', color: 'var(--tb-text)', cursor: 'pointer' }}
+                              aria-label={tl(lang, { fr: 'Moins', ar: 'أقل' })}
+                            >
+                              <Minus size={12} />
+                            </button>
+                            <span className="w-7 text-center text-sm" style={{ color: 'var(--tb-text)' }}>{item.qty}</span>
+                            <button
+                              onClick={() => setQty(item.key, item.qty + 1)}
+                              className="w-7 h-7 flex items-center justify-center border rounded"
+                              style={{ borderColor: 'var(--tb-border)', color: 'var(--tb-text)', cursor: 'pointer' }}
+                              aria-label={tl(lang, { fr: 'Plus', ar: 'أكثر' })}
+                            >
+                              <Plus size={12} />
+                            </button>
+                          </div>
+                          <span
+                            style={{
+                              fontFamily: "'Inter', sans-serif",
+                              fontWeight: 500,
+                              fontSize: '14px',
+                              color: 'var(--tb-accent-text)',
+                            }}
+                          >
+                            {money(item.unitPrice * item.qty)}
+                          </span>
+                        </div>
                       </div>
                       <button
-                        onClick={() => onRemove(idx)}
+                        onClick={() => remove(item.key)}
                         className="p-2 hover:text-red-500 transition-colors"
-                        style={{ color: 'var(--tb-text-muted)' }}
-                        aria-label="Remove"
+                        style={{ color: 'var(--tb-text-muted)', cursor: 'pointer' }}
+                        aria-label={tl(lang, { fr: 'Retirer', ar: 'إزالة' })}
                       >
                         <Trash2 size={16} />
                       </button>
@@ -227,7 +270,11 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                   {money(total)}
                 </span>
               </div>
-              <button
+              <a
+                href={orderLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-center transition-all duration-300"
                 style={{
                   width: '100%',
                   padding: '16px',
@@ -239,19 +286,38 @@ export default function CartDrawer({ isOpen, onClose, items, onRemove, onLoginCl
                   fontSize: '14px',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  border: 'none',
+                  textDecoration: 'none',
                   cursor: 'pointer',
-                  transition: 'all 0.3s ease',
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#d4a5a5';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--tb-text)';
-                }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d4a5a5'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--tb-text)'; }}
               >
-                {tl(lang, { fr: 'Commander', ar: 'اطلبي الآن' })}
-              </button>
+                {tl(lang, {
+                  fr: 'Commander sur WhatsApp',
+                  ar: 'اطلبي عبر واتساب',
+                  tr: "WhatsApp'tan sipariş ver",
+                  ru: 'Заказать в WhatsApp',
+                  de: 'Per WhatsApp bestellen',
+                  en: 'Order on WhatsApp',
+                  es: 'Pedir por WhatsApp',
+                  it: 'Ordina su WhatsApp',
+                })}
+              </a>
+              <p
+                className="text-center mt-3"
+                style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}
+              >
+                {tl(lang, {
+                  fr: 'Votre panier est repris dans le message : il ne reste qu’à l’envoyer.',
+                  ar: 'سلتكِ مكتوبة في الرسالة — ما عليكِ إلا إرسالها.',
+                  tr: 'Sepetiniz mesaja yazıldı — sadece göndermeniz yeterli.',
+                  ru: 'Ваша корзина уже в сообщении — осталось только отправить.',
+                  de: 'Ihr Warenkorb steht in der Nachricht — nur noch senden.',
+                  en: 'Your basket is written into the message — just press send.',
+                  es: 'Su cesta ya está en el mensaje: solo tiene que enviarlo.',
+                  it: 'Il carrello è già nel messaggio: basta inviarlo.',
+                })}
+              </p>
             </div>
           )}
         </div>

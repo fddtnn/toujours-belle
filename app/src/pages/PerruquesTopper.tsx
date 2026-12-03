@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { useCart } from '../context/CartContext';
 import {
   Star, Heart, Minus, Plus, Truck, Shield,
   ChevronRight, Sparkles, Check, Zap, Package, AlertTriangle, ArrowLeft
@@ -65,6 +66,7 @@ const originalMap: Record<string, number> = {
 export default function PerruquesTopper() {
   const { lang } = useLanguage();
   const { price: money } = useCurrency();
+  const { add: addToCart, open: openCart } = useCart();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get('product');
@@ -96,9 +98,31 @@ export default function PerruquesTopper() {
     setZoomPos({ x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height });
   };
 
+  /* The basket line carries everything the shop needs to fill the order:
+     which wig, which options, how many, and what one costs. */
+  const cartLine = () => ({
+    id: selectedProduct!.id,
+    nameFr: selectedProduct!.nameFr,
+    nameAr: selectedProduct!.nameAr,
+    image: selectedProduct!.image,
+    unitPrice: price,
+    qty,
+    options: [selLength, selDensity, selHairType, selCap, selSize],
+  });
+
   const handleAdd = () => {
+    if (!selectedProduct) return;
+    addToCart(cartLine());
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
+  };
+
+  /* "Buy now" is the same add, minus the wait: it opens the basket so she can
+     send the order straight away. */
+  const handleBuyNow = () => {
+    if (!selectedProduct) return;
+    addToCart(cartLine());
+    openCart();
   };
 
   const openProduct = (id: string) => {
@@ -403,7 +427,7 @@ export default function PerruquesTopper() {
               <button onClick={handleAdd} className="flex-1 py-3 rounded-lg text-sm font-medium transition-all" style={{ backgroundColor: added ? '#4a9b5e' : '#d4a5a5', color: 'var(--tb-card)', border: 'none', cursor: 'pointer' }}>
                 {added ? <span className="flex items-center justify-center gap-2"><Check size={16} /> {tl(lang, { fr: 'Ajout\u00e9 !', ar: '\u062a\u0645 \u0627\u0644\u0625\u0636\u0627\u0641\u0629!' })}</span> : t.addCart}
               </button>
-              <button className="px-4 py-3 rounded-lg border text-sm font-medium transition-all hover:bg-[var(--tb-tint)]" style={{ borderColor: '#d4a5a5', color: 'var(--tb-tint-text)' }}>{t.buyNow}</button>
+              <button onClick={handleBuyNow} className="cursor-pointer px-4 py-3 rounded-lg border text-sm font-medium transition-all hover:bg-[var(--tb-tint)]" style={{ borderColor: '#d4a5a5', color: 'var(--tb-tint-text)' }}>{t.buyNow}</button>
               <button className="w-10 h-10 flex items-center justify-center rounded-lg border transition-all hover:bg-[var(--tb-tint)]" style={{ borderColor: 'var(--tb-border)' }}><Heart size={18} color="#d4a5a5" /></button>
             </div>
 
