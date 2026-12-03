@@ -30,6 +30,8 @@ gsap.registerPlugin(ScrollTrigger);
    page yet, and sending her to another route would take her off this one. */
 const waysToEarn: Array<{
   icon: typeof Star; points: string; labelFr: string; labelAr: string;
+  /** Rewards paid in dinars rather than points - the referral. */
+  unit?: 'TND';
   claim?: ClaimKey; url?: string;
 }> = [
   { icon: FileText, points: '100', labelFr: 'Lire notre blog', labelAr: 'اقرأ مدونتنا', claim: 'blog' },
@@ -40,7 +42,7 @@ const waysToEarn: Array<{
   { icon: Calendar, points: '500', labelFr: 'Célébrez votre anniversaire', labelAr: 'احتفل بعيد ميلادك' },
   { icon: MessageSquare, points: '300', labelFr: 'Écrivez un avis produit', labelAr: 'اكتب تقييم منتج' },
   { icon: Star, points: '1', labelFr: 'Par 1 TND dépensé', labelAr: 'عن كل 1 د.ت' },
-  { icon: UserPlus, points: '45', labelFr: 'Parrainez une amie', labelAr: 'أحيلي صديقة' },
+  { icon: UserPlus, points: '45', unit: 'TND', labelFr: 'Parrainez une amie', labelAr: 'أحيلي صديقة' },
   { icon: Heart, points: '500', labelFr: 'Récompense anniversaire', labelAr: 'مكافأة الذكرى' },
 ];
 
@@ -66,14 +68,14 @@ const tiers: Tier[] = [
       '200 points après premier achat',
       '500 points anniversaire',
       '500 points de fidélité',
-      '15 TND de récompense parrainage',
+      '45 TND de récompense parrainage',
     ],
     benefitsAr: [
       '1 نقطة لكل 1 TND',
       '200 نقطة بعد أول عملية شراء',
       '500 نقطة عيد ميلاد',
       '500 نقطة ولاء',
-      '15 TND مكافأة إحالة',
+      '45 TND مكافأة إحالة',
     ],
   },
   {
@@ -87,14 +89,14 @@ const tiers: Tier[] = [
       '500 points de récompense',
       '625 points anniversaire',
       '500 points de fidélité',
-      '15 TND de récompense parrainage',
+      '45 TND de récompense parrainage',
     ],
     benefitsAr: [
       '1.25 نقطة لكل 1 TND',
       '500 نقطة مكافأة',
       '625 نقطة عيد ميلاد',
       '500 نقطة ولاء',
-      '15 TND مكافأة إحالة',
+      '45 TND مكافأة إحالة',
     ],
   },
   {
@@ -108,14 +110,14 @@ const tiers: Tier[] = [
       '750 points de récompense',
       '750 points anniversaire',
       '500 points de fidélité',
-      '15 TND de récompense parrainage',
+      '45 TND de récompense parrainage',
     ],
     benefitsAr: [
       '1.5 نقطة لكل 1 TND',
       '750 نقطة مكافأة',
       '750 نقطة عيد ميلاد',
       '500 نقطة ولاء',
-      '15 TND مكافأة إحالة',
+      '45 TND مكافأة إحالة',
     ],
   },
   {
@@ -129,14 +131,14 @@ const tiers: Tier[] = [
       '1000 points de récompense',
       '1000 points anniversaire',
       'Livraison express gratuite',
-      '15 TND de récompense parrainage',
+      '45 TND de récompense parrainage',
     ],
     benefitsAr: [
       'نقطتان لكل 1 TND',
       '1000 نقطة مكافأة',
       '1000 نقطة عيد ميلاد',
       'توصيل سريع مجاني',
-      '15 TND مكافأة إحالة',
+      '45 TND مكافأة إحالة',
     ],
   },
 ];
@@ -408,7 +410,7 @@ export default function Rewards() {
                     : <Icon size={24} color="var(--tb-bg-secondary)" />}
                 </div>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', color: 'var(--tb-bg-secondary)', fontWeight: 600, marginBottom: '4px' }}>
-                  {way.points} {tl(lang, { fr: (way.points === '1' ? 'Point' : 'Points'), ar: 'نقطة' })}
+                  {way.points} {way.unit ?? tl(lang, { fr: (way.points === '1' ? 'Point' : 'Points'), ar: 'نقطة' })}
                 </p>
                 <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'rgba(255,255,255,0.9)', lineHeight: 1.5 }}>
                   {tl(lang, { fr: way.labelFr, ar: way.labelAr })}
