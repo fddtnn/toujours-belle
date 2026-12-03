@@ -42,6 +42,13 @@ create unique index if not exists loyalty_ledger_one_claim
 
 alter table public.loyalty_ledger enable row level security;
 
+-- PostgREST reaches the table as the `authenticated` role, so the grant has to
+-- be explicit: RLS decides which rows, the grant decides whether the role may
+-- look at all. Spelled out here rather than relying on the project's "grant
+-- API access to new tables automatically" setting, which is off by default and
+-- should stay off - every other table stays closed unless it says otherwise.
+grant select on public.loyalty_ledger to authenticated;
+
 drop policy if exists "read own ledger" on public.loyalty_ledger;
 create policy "read own ledger"
   on public.loyalty_ledger
