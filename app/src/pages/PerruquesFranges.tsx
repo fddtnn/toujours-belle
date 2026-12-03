@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
+import { LengthGuide, VolumeGuide } from '../components/SpecGuide';
 import { useCart } from '../context/CartContext';
 import {
   Star, Heart, Minus, Plus, Truck, Shield,
@@ -65,7 +66,7 @@ const originalMap: Record<string, number> = {
    ═══════════════════════════════════════════ */
 
 export default function PerruquesFranges() {
-  const { lang } = useLanguage();
+  const { lang, isRTL } = useLanguage();
   const { price: money } = useCurrency();
   const { add: addToCart, open: openCart } = useCart();
   const navigate = useNavigate();
@@ -385,13 +386,19 @@ export default function PerruquesFranges() {
 
             {/* Variant Selectors */}
             <div className="mb-4">
-              <p className="text-sm font-medium mb-2" style={{ color: 'var(--tb-text)' }}>{t.length}: <span style={{ color: '#888' }}>{selLength}</span></p>
+              <div className="flex items-center justify-between gap-3 mb-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
+                <p className="text-sm font-medium" style={{ color: 'var(--tb-text)', margin: 0 }}>{t.length}: <span style={{ color: '#888' }}>{selLength}</span></p>
+                <LengthGuide />
+              </div>
               <div className="flex gap-2 flex-wrap">
                 {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}</button>)}
               </div>
             </div>
             <div className="mb-4">
-              <p className="text-sm font-medium mb-2" style={{ color: 'var(--tb-text)' }}>{t.density}: <span style={{ color: '#888' }}>{selDensity}</span></p>
+              <div className="flex items-center justify-between gap-3 mb-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
+                <p className="text-sm font-medium" style={{ color: 'var(--tb-text)', margin: 0 }}>{t.density}: <span style={{ color: '#888' }}>{selDensity}</span></p>
+                <VolumeGuide />
+              </div>
               <div className="flex gap-2 flex-wrap">
                 {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}</button>)}
               </div>
