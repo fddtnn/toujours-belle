@@ -17,6 +17,7 @@ import CartDrawer from './components/CartDrawer';
 import WhatsAppButton from './components/WhatsAppButton';
 import OnlineOnlyNotice from './components/OnlineOnlyNotice';
 import PageControls from './components/PageControls';
+import BackButton from './components/BackButton';
 import BackToTop from './components/BackToTop';
 import Hero from './sections/Hero';
 import FeaturedProducts from './components/FeaturedProducts';
@@ -184,6 +185,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <OnlineOnlyNotice />
+      <BackButton />
       <PageControls />
       <WhatsAppButton />
       <GlobalLoginModal />

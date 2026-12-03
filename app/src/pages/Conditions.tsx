@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
+import { useGoBack } from '../components/BackButton';
 import { Sparkles, ArrowLeft, AlertTriangle } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -133,6 +134,7 @@ const conditionsData: ConditionSection[] = [
 export default function Conditions() {
   const { lang, isRTL } = useLanguage();
   const navigate = useNavigate();
+  const goBack = useGoBack();
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -159,9 +161,9 @@ export default function Conditions() {
         }}
       >
         <button
-          onClick={() => navigate('/')}
+          onClick={goBack}
           className="flex items-center gap-2 hover:text-[#d4a5a5] transition-colors"
-          style={{ color: 'var(--tb-text)' }}
+          style={{ color: 'var(--tb-text)', background: 'none', border: 'none', cursor: 'pointer' }}
         >
           <ArrowLeft size={20} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 500 }}>

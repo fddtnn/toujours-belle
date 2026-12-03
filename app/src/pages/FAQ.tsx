@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl, type Lang } from '../context/LanguageContext';
-import { Sparkles, ChevronDown, ArrowLeft, Home } from 'lucide-react';
+import { useGoBack } from '../components/BackButton';
+import { Sparkles, ChevronDown, ArrowLeft } from 'lucide-react';
 import gsap from 'gsap';
 
 interface FAQItem {
@@ -137,6 +138,7 @@ function FAQItemComponent({ item, isOpen, onToggle, lang }: {
 export default function FAQ() {
   const { lang } = useLanguage();
   const navigate = useNavigate();
+  const goBack = useGoBack();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -164,9 +166,9 @@ export default function FAQ() {
         }}
       >
         <button
-          onClick={() => navigate('/')}
+          onClick={goBack}
           className="flex items-center gap-2 hover:text-[#d4a5a5] transition-colors"
-          style={{ color: 'var(--tb-text)' }}
+          style={{ color: 'var(--tb-text)', background: 'none', border: 'none', cursor: 'pointer' }}
         >
           <ArrowLeft size={20} />
           <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', fontWeight: 500 }}>
