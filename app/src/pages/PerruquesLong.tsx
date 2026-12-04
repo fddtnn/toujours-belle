@@ -285,7 +285,10 @@ const products: WigProduct[] = [
    VARIANT OPTIONS (shared)
    ═══════════════════════════════════════════ */
 
-const lengths = ['10 pouces', '12 pouces', '14 pouces', '16 pouces', '18 pouces'];
+const lengths = [
+  '10 pouces', '12 pouces', '14 pouces', '16 pouces', '18 pouces',
+  '20 pouces', '22 pouces', '24 pouces', '26 pouces', '28 pouces', '30 pouces',
+];
 const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 const wigCaps = [
@@ -295,11 +298,17 @@ const wigCaps = [
 ];
 const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
 
+/* 16 pouces is the reference length; the step grows with the length, because
+   longer hair costs more per inch, as on the extra-long page. */
 const priceMap: Record<string, number> = {
   '10 pouces': -150, '12 pouces': -100, '14 pouces': -50, '16 pouces': 0, '18 pouces': 80,
+  '20 pouces': 170, '22 pouces': 260, '24 pouces': 360, '26 pouces': 470,
+  '28 pouces': 590, '30 pouces': 720,
 };
 const originalMap: Record<string, number> = {
   '10 pouces': -350, '12 pouces': -250, '14 pouces': -120, '16 pouces': 0, '18 pouces': 180,
+  '20 pouces': 380, '22 pouces': 590, '24 pouces': 820, '26 pouces': 1070,
+  '28 pouces': 1350, '30 pouces': 1650,
 };
 
 /* ═══════════════════════════════════════════
