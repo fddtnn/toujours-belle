@@ -1,7 +1,7 @@
+import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
-import { WHATSAPP } from './SocialLinks';
 import { X, Trash2, Minus, Plus } from 'lucide-react';
 
 interface CartDrawerProps {
@@ -12,35 +12,7 @@ export default function CartDrawer({ onLoginClick }: CartDrawerProps) {
   const { lang, isRTL } = useLanguage();
   const { price: money } = useCurrency();
   const { items, total, remove, setQty, isOpen, close } = useCart();
-
-  /* There is no card payment yet, so "order" means handing the shop a
-     complete, readable basket on WhatsApp - the channel it already sells
-     on - instead of a button that does nothing. Prices go out in dinars:
-     that is what the shop charges in, whatever the visitor is viewing. */
-  const orderLink = () => {
-    const lines = items.map((i, n) => {
-      const name = tl(lang, { fr: i.nameFr, ar: i.nameAr });
-      const opts = i.options.filter(Boolean).join(' · ');
-      return `${n + 1}. ${name}\n   ${opts}\n   x${i.qty} — ${i.unitPrice * i.qty} TND`;
-    });
-    const msg = [
-      tl(lang, {
-        fr: 'Bonjour Toujours Belle ! Je souhaite commander :',
-        ar: 'مرحباً Toujours Belle! أرغب في طلب:',
-        tr: 'Merhaba Toujours Belle! Sipariş vermek istiyorum:',
-        ru: 'Здравствуйте, Toujours Belle! Хочу заказать:',
-        de: 'Hallo Toujours Belle! Ich möchte bestellen:',
-        en: 'Hello Toujours Belle! I would like to order:',
-        es: '¡Hola Toujours Belle! Quisiera pedir:',
-        it: 'Ciao Toujours Belle! Vorrei ordinare:',
-      }),
-      '',
-      ...lines,
-      '',
-      `${tl(lang, { fr: 'Total', ar: 'المجموع' })} : ${total} TND`,
-    ].join('\n');
-    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-  };
+  const navigate = useNavigate();
 
   return (
     <>
@@ -270,10 +242,8 @@ export default function CartDrawer({ onLoginClick }: CartDrawerProps) {
                   {money(total)}
                 </span>
               </div>
-              <a
-                href={orderLink()}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => { close(); navigate('/checkout'); }}
                 className="block text-center transition-all duration-300"
                 style={{
                   width: '100%',
@@ -286,36 +256,36 @@ export default function CartDrawer({ onLoginClick }: CartDrawerProps) {
                   fontSize: '14px',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
-                  textDecoration: 'none',
+                  border: 'none',
                   cursor: 'pointer',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d4a5a5'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--tb-text)'; }}
               >
                 {tl(lang, {
-                  fr: 'Commander sur WhatsApp',
-                  ar: 'اطلبي عبر واتساب',
-                  tr: "WhatsApp'tan sipariş ver",
-                  ru: 'Заказать в WhatsApp',
-                  de: 'Per WhatsApp bestellen',
-                  en: 'Order on WhatsApp',
-                  es: 'Pedir por WhatsApp',
-                  it: 'Ordina su WhatsApp',
+                  fr: 'Suivant',
+                  ar: 'التالي',
+                  tr: 'İleri',
+                  ru: 'Далее',
+                  de: 'Weiter',
+                  en: 'Next',
+                  es: 'Siguiente',
+                  it: 'Avanti',
                 })}
-              </a>
+              </button>
               <p
                 className="text-center mt-3"
                 style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}
               >
                 {tl(lang, {
-                  fr: 'Votre panier est repris dans le message : il ne reste qu’à l’envoyer.',
-                  ar: 'سلتكِ مكتوبة في الرسالة — ما عليكِ إلا إرسالها.',
-                  tr: 'Sepetiniz mesaja yazıldı — sadece göndermeniz yeterli.',
-                  ru: 'Ваша корзина уже в сообщении — осталось только отправить.',
-                  de: 'Ihr Warenkorb steht in der Nachricht — nur noch senden.',
-                  en: 'Your basket is written into the message — just press send.',
-                  es: 'Su cesta ya está en el mensaje: solo tiene que enviarlo.',
-                  it: 'Il carrello è già nel messaggio: basta inviarlo.',
+                  fr: 'Livraison et contact à l’étape suivante. Aucun paiement en ligne.',
+                  ar: 'التوصيل والتواصل في الخطوة التالية. لا يوجد دفع إلكتروني.',
+                  tr: 'İletisim ve teslimat bir sonraki adimda. Online odeme yok.',
+                  ru: 'Доставка и контакты на следующем шаге. Онлайн-оплаты нет.',
+                  de: 'Lieferung und Kontakt im nächsten Schritt. Keine Online-Zahlung.',
+                  en: 'Delivery and contact on the next step. No online payment.',
+                  es: 'Entrega y contacto en el siguiente paso. Sin pago en línea.',
+                  it: 'Consegna e contatto al passo successivo. Nessun pagamento online.',
                 })}
               </p>
             </div>

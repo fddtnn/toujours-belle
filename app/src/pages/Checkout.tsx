@@ -1,0 +1,497 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { useLanguage, tl } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
+import { useCart } from '../context/CartContext';
+import { WHATSAPP } from '../components/SocialLinks';
+import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
+import { MapPin, Phone, User, Home, StickyNote, Check } from 'lucide-react';
+import gsap from 'gsap';
+
+/* Checkout, in two steps on one route.
+ *
+ * Step one takes where the order is going. Step two confirms it, with a
+ * parcel closing itself, and says that someone will call to settle payment -
+ * nothing is charged here, so the page must not look like it was.
+ *
+ * One route rather than two because the order has to survive the step
+ * change: a second route would either lose it on a refresh or need it
+ * copied into storage first, and the basket is cleared the moment the
+ * order goes out.
+ */
+
+type Field = 'name' | 'phone' | 'city' | 'address' | 'note';
+
+const LABELS: Record<Field, { fr: string; ar: string }> = {
+  name: { fr: 'Nom complet', ar: 'الاسم الكامل' },
+  phone: { fr: 'Téléphone', ar: 'رقم الهاتف' },
+  city: { fr: 'Ville', ar: 'المدينة' },
+  address: { fr: 'Adresse', ar: 'العنوان' },
+  note: { fr: 'Note (facultatif)', ar: 'ملاحظة (اختياري)' },
+};
+
+const PLACEHOLDER: Record<Field, { fr: string; ar: string }> = {
+  name: { fr: 'Prénom et nom', ar: 'الاسم واللقب' },
+  phone: { fr: '00 000 000', ar: '00 000 000' },
+  city: { fr: 'Tunis, Ben Arous, Sfax…', ar: 'تونس، بن عروس، صفاقس…' },
+  address: { fr: 'Rue, quartier, point de repère', ar: 'الشارع، الحي، علامة مميزة' },
+  note: {
+    fr: 'Un horaire qui vous arrange, une précision pour la livraison…',
+    ar: 'وقت يناسبكِ، أو تفصيل يخص التوصيل…',
+  },
+};
+
+const ICON: Record<Field, typeof User> = {
+  name: User,
+  phone: Phone,
+  city: MapPin,
+  address: Home,
+  note: StickyNote,
+};
+
+/* A parcel that closes itself: two flaps fold in, a ribbon draws across, the
+   whole thing settles. Transform and opacity only, so it costs a compositor
+   frame rather than a layout, and it is skipped outright for anyone who
+   asked for less motion. */
+function Parcel() {
+  const root = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const q = (s: string) => el.querySelector(s);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set([q('#flapL'), q('#flapR'), q('#ribbon'), q('#spark')], {
+        opacity: 1, scaleY: 1, scaleX: 1, drawSVG: undefined,
+      });
+      return;
+    }
+    const tl = gsap.timeline({ delay: 0.15 });
+    tl.from(q('#box'), { scaleY: 0.6, opacity: 0, transformOrigin: '50% 100%', duration: 0.5, ease: 'back.out(1.6)' })
+      .from(q('#flapL'), { rotation: -78, transformOrigin: '100% 100%', duration: 0.45, ease: 'power2.out' }, '-=0.1')
+      .from(q('#flapR'), { rotation: 78, transformOrigin: '0% 100%', duration: 0.45, ease: 'power2.out' }, '<')
+      .from(q('#ribbon'), { scaleX: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'power2.inOut' }, '-=0.1')
+      .from(q('#knot'), { scale: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(2.4)' }, '-=0.05')
+      .from(q('#spark'), { opacity: 0, scale: 0.4, transformOrigin: '50% 50%', duration: 0.45, stagger: 0.07, ease: 'power2.out' }, '-=0.2')
+      .to(q('#box'), { y: -4, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    return () => { tl.kill(); };
+  }, []);
+
+  return (
+    <svg ref={root} width="140" height="124" viewBox="0 0 140 124" aria-hidden="true">
+      <g id="spark" fill="#d4a5a5">
+        <circle cx="18" cy="26" r="3" />
+        <circle cx="124" cy="34" r="2.4" />
+        <circle cx="30" cy="96" r="2" />
+        <circle cx="116" cy="92" r="2.8" />
+      </g>
+      <g id="box">
+        <rect x="30" y="46" width="80" height="58" rx="6" fill="#f3e1dd" stroke="#d4a5a5" strokeWidth="2" />
+        <rect id="flapL" x="30" y="36" width="40" height="12" rx="3" fill="#e8cfca" stroke="#d4a5a5" strokeWidth="2" />
+        <rect id="flapR" x="70" y="36" width="40" height="12" rx="3" fill="#e8cfca" stroke="#d4a5a5" strokeWidth="2" />
+        <rect id="ribbon" x="30" y="66" width="80" height="9" fill="#d4a5a5" />
+        <circle id="knot" cx="70" cy="70" r="8" fill="#c08f8f" />
+      </g>
+    </svg>
+  );
+}
+
+export default function Checkout() {
+  const { lang, isRTL } = useLanguage();
+  const { price: money } = useCurrency();
+  const { items, total, clear } = useCart();
+  const navigate = useNavigate();
+
+  const [form, setForm] = useState<Record<Field, string>>({
+    name: '', phone: '', city: '', address: '', note: '',
+  });
+  const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [mailed, setMailed] = useState<'sent' | 'unconfigured' | 'failed' | null>(null);
+  /* the basket is cleared when the order goes out, so the confirmation keeps
+     its own copy to show */
+  const [placed, setPlaced] = useState<OrderDetails | null>(null);
+
+  const required: Field[] = ['name', 'phone', 'city', 'address'];
+  const missing = required.filter((f) => !form[f].trim());
+  const ready = missing.length === 0 && items.length > 0;
+
+  const details = useMemo<OrderDetails>(() => ({
+    name: form.name.trim(),
+    phone: form.phone.trim(),
+    city: form.city.trim(),
+    address: form.address.trim(),
+    note: form.note.trim(),
+    lines: items.map((i) => ({
+      name: tl(lang, { fr: i.nameFr, ar: i.nameAr }),
+      options: i.options,
+      qty: i.qty,
+      unitPrice: i.unitPrice,
+    })),
+    total,
+    lang,
+  }), [form, items, total, lang]);
+
+  /* An empty basket on this route means someone arrived by link or came back
+     after ordering - there is nothing to check out, so send them to the
+     catalogue rather than show an empty form. */
+  useEffect(() => {
+    if (!done && items.length === 0) navigate('/perruques-long', { replace: true });
+  }, [done, items.length, navigate]);
+
+  const submit = async () => {
+    setTouched({ name: true, phone: true, city: true, address: true });
+    if (!ready || sending) return;
+    setSending(true);
+    const snapshot = details;
+    const r = await sendOrderEmail(snapshot);
+    setPlaced(snapshot);
+    setMailed(r.ok ? 'sent' : r.configured ? 'failed' : 'unconfigured');
+    setDone(true);
+    clear();
+    setSending(false);
+    window.scrollTo(0, 0);
+  };
+
+  const waLink = (o: OrderDetails) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+      tl(lang, { fr: 'Bonjour Toujours Belle ! Voici ma commande :', ar: 'مرحباً Toujours Belle! هذا طلبي:' }) +
+        '\n\n' + orderText(o),
+    )}`;
+
+  const card: React.CSSProperties = {
+    backgroundColor: 'var(--tb-surface, rgba(255,255,255,0.72))',
+    border: '1px solid var(--tb-border)',
+    borderRadius: '18px',
+    padding: '26px',
+  };
+
+  const input: React.CSSProperties = {
+    width: '100%',
+    padding: '13px 14px',
+    borderRadius: '10px',
+    border: '1px solid var(--tb-border)',
+    backgroundColor: 'var(--tb-bg)',
+    color: 'var(--tb-text)',
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '15px',
+    outline: 'none',
+    textAlign: isRTL ? 'right' : 'left',
+  };
+
+  /* ---------------------------------------------------------- confirmation */
+  if (done && placed) {
+    return (
+      <main
+        className="min-h-screen flex items-center justify-center px-5 py-24"
+        style={{ backgroundColor: 'var(--tb-bg)', direction: isRTL ? 'rtl' : 'ltr' }}
+      >
+        <div className="w-full max-w-xl text-center">
+          <div className="flex justify-center"><Parcel /></div>
+
+          <p
+            className="mt-6"
+            style={{
+              fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500,
+              letterSpacing: '0.18em', textTransform: 'uppercase', color: '#d4a5a5',
+            }}
+          >
+            {tl(lang, { fr: 'Commande enregistrée', ar: 'تم تسجيل الطلب' })}
+          </p>
+
+          <h1
+            className="mt-3"
+            style={{
+              fontFamily: "'Playfair Display', serif", fontWeight: 400,
+              fontSize: 'clamp(2rem, 5vw, 2.9rem)', lineHeight: 1.15, color: 'var(--tb-text)',
+            }}
+          >
+            {tl(lang, { fr: 'Merci, ' + placed.name.split(' ')[0] + ' !', ar: 'شكراً لكِ، ' + placed.name.split(' ')[0] + '!' })}
+          </h1>
+
+          <p
+            className="mt-5 mx-auto"
+            style={{
+              fontFamily: "'Inter', sans-serif", fontSize: '16px', lineHeight: 1.7,
+              color: 'var(--tb-text-secondary)', maxWidth: '440px',
+            }}
+          >
+            {tl(lang, {
+              fr: 'Un membre de notre équipe vous contactera pour confirmer la réservation et finaliser le paiement.',
+              ar: 'سيتواصل معكِ أحد موظفينا لتأكيد الحجز وإتمام الدفع.',
+              en: 'A member of our team will contact you to confirm the reservation and complete the payment.',
+              es: 'Un miembro de nuestro equipo la contactará para confirmar la reserva y completar el pago.',
+              it: 'Un membro del nostro team la contatterà per confermare la prenotazione e completare il pagamento.',
+              de: 'Ein Mitglied unseres Teams meldet sich bei Ihnen, um die Reservierung zu bestätigen und die Zahlung abzuschließen.',
+              tr: 'Ekibimizden biri rezervasyonu onaylamak ve ödemeyi tamamlamak için sizinle iletişime geçecek.',
+              ru: 'С вами свяжется наш сотрудник, чтобы подтвердить бронь и завершить оплату.',
+            })}
+          </p>
+
+          <div className="mt-8 text-start" style={{ ...card, textAlign: isRTL ? 'right' : 'left' }}>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
+                letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tb-text-muted)',
+                marginBottom: '14px',
+              }}
+            >
+              {tl(lang, { fr: 'Récapitulatif', ar: 'ملخص الطلب' })}
+            </p>
+            {placed.lines.map((l, i) => (
+              <div key={i} className="flex justify-between gap-4 py-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)' }}>
+                  {l.name} <span style={{ color: 'var(--tb-text-muted)' }}>×{l.qty}</span>
+                </span>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', whiteSpace: 'nowrap' }}>
+                  {money(l.unitPrice * l.qty)}
+                </span>
+              </div>
+            ))}
+            <div
+              className="flex justify-between pt-3 mt-2"
+              style={{ borderTop: '1px solid var(--tb-border)', flexDirection: isRTL ? 'row-reverse' : 'row' }}
+            >
+              <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '15px', color: 'var(--tb-text)' }}>
+                {tl(lang, { fr: 'Total', ar: 'المجموع' })}
+              </span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '15px', color: 'var(--tb-accent-text)' }}>
+                {money(placed.total)}
+              </span>
+            </div>
+            <p
+              className="mt-4"
+              style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', lineHeight: 1.6, color: 'var(--tb-text-muted)' }}
+            >
+              {placed.name} · {placed.phone}<br />
+              {placed.city} — {placed.address}
+            </p>
+          </div>
+
+          {/* The order could not be mailed, so the buyer is given the same
+              details to send herself rather than left thinking it arrived. */}
+          {mailed !== 'sent' && (
+            <div className="mt-6">
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif", fontSize: '13px', lineHeight: 1.6,
+                  color: 'var(--tb-text-secondary)', marginBottom: '12px',
+                }}
+              >
+                {tl(lang, {
+                  fr: 'Pour aller plus vite, envoyez-nous aussi ces détails sur WhatsApp.',
+                  ar: 'للتسريع، أرسلي لنا هذه التفاصيل على واتساب أيضاً.',
+                })}
+              </p>
+              <a
+                href={waLink(placed)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block"
+                style={{
+                  padding: '13px 26px', borderRadius: '10px', backgroundColor: 'var(--tb-text)',
+                  color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500,
+                  fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase',
+                  textDecoration: 'none',
+                }}
+              >
+                {tl(lang, { fr: 'Envoyer sur WhatsApp', ar: 'أرسلي عبر واتساب' })}
+              </a>
+            </div>
+          )}
+
+          <button
+            onClick={() => navigate('/')}
+            className="mt-8"
+            style={{
+              background: 'none', border: 'none', cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif", fontSize: '13px',
+              color: 'var(--tb-text-muted)', textDecoration: 'underline',
+            }}
+          >
+            {tl(lang, { fr: 'Retour à la boutique', ar: 'العودة إلى المتجر' })}
+          </button>
+        </div>
+      </main>
+    );
+  }
+
+  /* ------------------------------------------------------------------ form */
+  return (
+    <main
+      className="min-h-screen px-5 py-24"
+      style={{ backgroundColor: 'var(--tb-bg)', direction: isRTL ? 'rtl' : 'ltr' }}
+    >
+      <div className="mx-auto" style={{ maxWidth: '980px' }}>
+        <p
+          style={{
+            fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 500,
+            letterSpacing: '0.18em', textTransform: 'uppercase', color: '#d4a5a5',
+          }}
+        >
+          {tl(lang, { fr: 'Étape 1 sur 2', ar: 'الخطوة 1 من 2' })}
+        </p>
+        <h1
+          className="mt-2"
+          style={{
+            fontFamily: "'Playfair Display', serif", fontWeight: 400,
+            fontSize: 'clamp(2rem, 5vw, 3rem)', color: 'var(--tb-text)',
+          }}
+        >
+          {tl(lang, { fr: 'Livraison & contact', ar: 'التوصيل والتواصل' })}
+        </h1>
+        <p
+          className="mt-3"
+          style={{
+            fontFamily: "'Inter', sans-serif", fontSize: '15px', lineHeight: 1.6,
+            color: 'var(--tb-text-secondary)', maxWidth: '520px',
+          }}
+        >
+          {tl(lang, {
+            fr: 'Rien n’est débité ici. Nous vous appelons pour confirmer la réservation et convenir du paiement.',
+            ar: 'لا يُخصم أي مبلغ هنا. نتصل بكِ لتأكيد الحجز والاتفاق على الدفع.',
+          })}
+        </p>
+
+        <div className="grid gap-6 mt-10 grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          {/* the fields */}
+          <div style={card}>
+            {(['name', 'phone', 'city', 'address', 'note'] as Field[]).map((f) => {
+              const Icon = ICON[f];
+              const bad = touched[f] && required.includes(f) && !form[f].trim();
+              return (
+                <div key={f} className="mb-5">
+                  <label
+                    htmlFor={'f-' + f}
+                    className="flex items-center gap-2 mb-2"
+                    style={{
+                      fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
+                      letterSpacing: '0.12em', textTransform: 'uppercase',
+                      color: 'var(--tb-text-muted)', flexDirection: isRTL ? 'row-reverse' : 'row',
+                      justifyContent: isRTL ? 'flex-end' : 'flex-start',
+                    }}
+                  >
+                    <Icon size={13} color="#d4a5a5" />
+                    {tl(lang, LABELS[f])}
+                  </label>
+                  {f === 'note' || f === 'address' ? (
+                    <textarea
+                      id={'f-' + f}
+                      rows={f === 'note' ? 3 : 2}
+                      value={form[f]}
+                      onChange={(e) => setForm({ ...form, [f]: e.target.value })}
+                      onBlur={() => setTouched({ ...touched, [f]: true })}
+                      placeholder={tl(lang, PLACEHOLDER[f])}
+                      style={{ ...input, resize: 'vertical', borderColor: bad ? '#c06a6a' : 'var(--tb-border)' }}
+                    />
+                  ) : (
+                    <input
+                      id={'f-' + f}
+                      type={f === 'phone' ? 'tel' : 'text'}
+                      inputMode={f === 'phone' ? 'tel' : undefined}
+                      autoComplete={f === 'phone' ? 'tel' : f === 'name' ? 'name' : f === 'city' ? 'address-level2' : undefined}
+                      value={form[f]}
+                      onChange={(e) => setForm({ ...form, [f]: e.target.value })}
+                      onBlur={() => setTouched({ ...touched, [f]: true })}
+                      placeholder={tl(lang, PLACEHOLDER[f])}
+                      style={{ ...input, borderColor: bad ? '#c06a6a' : 'var(--tb-border)' }}
+                    />
+                  )}
+                  {bad && (
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c06a6a', marginTop: '6px' }}>
+                      {tl(lang, { fr: 'Ce champ est nécessaire pour la livraison.', ar: 'هذا الحقل ضروري للتوصيل.' })}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* what is being ordered */}
+          <div>
+            <div style={card}>
+              <p
+                style={{
+                  fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
+                  letterSpacing: '0.14em', textTransform: 'uppercase',
+                  color: 'var(--tb-text-muted)', marginBottom: '16px',
+                }}
+              >
+                {tl(lang, { fr: 'Votre commande', ar: 'طلبكِ' })}
+              </p>
+              {items.map((i) => (
+                <div key={i.key} className="flex gap-3 mb-4" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
+                  {i.image && (
+                    <img
+                      src={i.image}
+                      alt=""
+                      style={{ width: '54px', height: '66px', objectFit: 'cover', borderRadius: '8px', flexShrink: 0 }}
+                      loading="lazy"
+                    />
+                  )}
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text)' }}>
+                      {tl(lang, { fr: i.nameFr, ar: i.nameAr })}
+                    </p>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)', lineHeight: 1.5 }}>
+                      {i.options.filter(Boolean).join(' · ')}
+                    </p>
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-accent-text)', marginTop: '3px' }}>
+                      ×{i.qty} — {money(i.unitPrice * i.qty)}
+                    </p>
+                  </div>
+                </div>
+              ))}
+              <div
+                className="flex justify-between pt-3"
+                style={{ borderTop: '1px solid var(--tb-border)', flexDirection: isRTL ? 'row-reverse' : 'row' }}
+              >
+                <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '16px', color: 'var(--tb-text)' }}>
+                  {tl(lang, { fr: 'Total', ar: 'المجموع' })}
+                </span>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '16px', color: 'var(--tb-accent-text)' }}>
+                  {money(total)}
+                </span>
+              </div>
+            </div>
+
+            <button
+              onClick={submit}
+              disabled={sending}
+              className="w-full flex items-center justify-center gap-2 mt-5 transition-colors duration-300"
+              style={{
+                padding: '17px', borderRadius: '10px',
+                backgroundColor: ready ? 'var(--tb-text)' : 'var(--tb-text-muted)',
+                color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500,
+                fontSize: '14px', letterSpacing: '0.1em', textTransform: 'uppercase',
+                border: 'none', cursor: sending ? 'progress' : 'pointer',
+                opacity: sending ? 0.75 : 1,
+              }}
+            >
+              {sending ? (
+                tl(lang, { fr: 'Envoi…', ar: 'جارٍ الإرسال…' })
+              ) : (
+                <>
+                  <Check size={16} />
+                  {tl(lang, { fr: 'Confirmer la commande', ar: 'تأكيد الطلب' })}
+                </>
+              )}
+            </button>
+            <p
+              className="text-center mt-3"
+              style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}
+            >
+              {emailConfigured()
+                ? tl(lang, { fr: 'Aucun paiement en ligne à cette étape.', ar: 'لا يوجد دفع إلكتروني في هذه الخطوة.' })
+                : tl(lang, {
+                    fr: 'Aucun paiement en ligne à cette étape. Vous pourrez envoyer les détails sur WhatsApp juste après.',
+                    ar: 'لا يوجد دفع إلكتروني في هذه الخطوة. ستتمكنين من إرسال التفاصيل عبر واتساب بعدها مباشرة.',
+                  })}
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

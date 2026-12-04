@@ -1,0 +1,92 @@
+/* Sending an order to the shop from a site with no server of its own.
+ *
+ * GitHub Pages serves files and nothing else, so the browser has to hand the
+ * order to someone who can send mail. Web3Forms does that with a single
+ * public access key and no account: the key is bound to one inbox at their
+ * end, so the worst a copied key allows is mail to that same inbox. That is
+ * why it is safe in a public repository, and why it is passed in at build
+ * time like the other keys rather than written here.
+ *
+ * With no key configured the call reports `configured: false` instead of
+ * pretending to have sent anything - the checkout then shows the buyer a way
+ * to send the same details on WhatsApp, so an order is never quietly lost.
+ */
+
+export interface OrderLine {
+  name: string;
+  options: string[];
+  qty: number;
+  unitPrice: number;
+}
+
+export interface OrderDetails {
+  name: string;
+  phone: string;
+  city: string;
+  address: string;
+  note: string;
+  lines: OrderLine[];
+  total: number;
+  /* what the buyer was looking at, so the shop can read the order back in
+     the same language it was placed in */
+  lang: string;
+}
+
+const KEY = (import.meta.env.VITE_WEB3FORMS_KEY || '').trim();
+const ENDPOINT = 'https://api.web3forms.com/submit';
+
+export const emailConfigured = () => KEY.length > 0;
+
+export function orderText(o: OrderDetails): string {
+  const lines = o.lines.map(
+    (l, i) =>
+      `${i + 1}. ${l.name}\n   ${l.options.filter(Boolean).join(' / ')}\n   x${l.qty} — ${
+        l.unitPrice * l.qty
+      } TND`,
+  );
+  return [
+    `Nom      : ${o.name}`,
+    `Téléphone: ${o.phone}`,
+    `Ville    : ${o.city}`,
+    `Adresse  : ${o.address}`,
+    o.note ? `Note     : ${o.note}` : 'Note     : —',
+    '',
+    'Commande :',
+    ...lines,
+    '',
+    `Total : ${o.total} TND`,
+    `Langue du site : ${o.lang}`,
+  ].join('\n');
+}
+
+export type SendResult =
+  | { ok: true }
+  | { ok: false; configured: false }
+  | { ok: false; configured: true; error: string };
+
+export async function sendOrderEmail(o: OrderDetails): Promise<SendResult> {
+  if (!KEY) return { ok: false, configured: false };
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: `Nouvelle commande — ${o.name} — ${o.total} TND`,
+        from_name: 'Toujours Belle',
+        /* the buyer's own line, so a reply in the mail client reaches her */
+        replyto: o.phone,
+        message: orderText(o),
+      }),
+    });
+    const body = await res.json().catch(() => ({}) as { message?: string });
+    if (res.ok && (body as { success?: boolean }).success !== false) return { ok: true };
+    return {
+      ok: false,
+      configured: true,
+      error: (body as { message?: string }).message || `HTTP ${res.status}`,
+    };
+  } catch (e) {
+    return { ok: false, configured: true, error: e instanceof Error ? e.message : String(e) };
+  }
+}

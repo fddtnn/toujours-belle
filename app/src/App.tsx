@@ -57,6 +57,7 @@ import PerruquesQueues from './pages/PerruquesQueues';
 import PerruquesExtensions from './pages/PerruquesExtensions';
 import PerruquesFrontaux from './pages/PerruquesFrontaux';
 import Resultats from './pages/Resultats';
+import Checkout from './pages/Checkout';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -203,6 +204,7 @@ export default function App() {
         <Route path="/frontaux" element={<PerruquesFrontaux />} />
         <Route path="/resultats" element={<Resultats />} />
         <Route path="/accessoires" element={<Accessoires />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
