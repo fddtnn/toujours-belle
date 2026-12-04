@@ -125,6 +125,7 @@ export const DICT_DATA: Record<string, DictEntry> = {
   'Cheveux Boucles': { tr: 'Bukleli saç', ru: 'Кудрявые волосы', de: 'Lockiges Haar' },
   'Frange Hd avc cotês': { tr: 'Yanlı HD kâkül', ru: 'HD-чёлка с прядями у лица', de: 'HD-Pony mit Seitensträhnen' },
   'Cheveux lisses noir naturel': { tr: 'Doğal siyah düz saç', ru: 'Прямые натурально-чёрные волосы', de: 'Glattes naturschwarzes Haar' },
+  'Cheveux ondulés noir naturel': { tr: 'Doğal siyah dalgalı saç', ru: 'Волнистые натурально-чёрные волосы', de: 'Gewelltes naturschwarzes Haar' },
   'Cheveux ondulés ombre et balayage': { tr: 'Ombre ve balyajlı dalgalı saç', ru: 'Волнистые волосы с омбре и балаяжем', de: 'Gewelltes Haar mit Ombré und Balayage' },
   'Cheveux lisse noir nero, noir naturel, marron chocolat': { tr: 'Düz saç: nero siyahı, doğal siyah, çikolata kahvesi', ru: 'Прямые волосы: чёрный неро, натуральный чёрный, шоколадный', de: 'Glattes Haar: Nero-Schwarz, Naturschwarz, Schokobraun' },
 

@@ -435,6 +435,7 @@ export const DICT_EN: Record<string, string> = {
   'Cheveux Boucles': 'Curly hair',
   'Frange Hd avc cotês': 'HD fringe with side pieces',
   'Cheveux lisses noir naturel': 'Straight natural-black hair',
+  'Cheveux ondulés noir naturel': 'Wavy natural-black hair',
   'Cheveux ondulés ombre et balayage': 'Wavy hair with ombré and balayage',
   'Cheveux lisse noir nero, noir naturel, marron chocolat': 'Straight hair: nero black, natural black, chocolate brown',
   'Shampoing Nourrissant': 'Nourishing shampoo',

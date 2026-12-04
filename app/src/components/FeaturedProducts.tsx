@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
    card opens the product on it. */
 const products = [
   { nameFr: 'Cheveux ondulés ombre et balayage', nameAr: 'شعر مموج أومبر وبالياج', image: '/images/featured-1.jpg', type: 'kinky', typeFr: 'Demi-perruque', typeAr: 'نصف باروكة', price: 290 },
-  { nameFr: 'Cheveux lisses noir naturel', nameAr: 'شعر ناعم أسود طبيعي', image: '/images/featured-2.jpg', type: 'straight', typeFr: 'perruque', typeAr: 'باروكة', price: 330 },
+  { nameFr: 'Cheveux ondulés noir naturel', nameAr: 'شعر مموج أسود طبيعي', image: '/images/featured-2.jpg', type: 'wavy', typeFr: 'perruque', typeAr: 'باروكة', price: 330 },
   { nameFr: 'Cheveux lisses noir naturel', nameAr: 'شعر ناعم أسود طبيعي', image: '/images/featured-3.jpg', type: 'straight', typeFr: 'Frange Hd avc cotês', typeAr: 'غرة HD مع جوانب', price: 370 },
   { nameFr: 'Cheveux lisse noir nero, noir naturel, marron chocolat', nameAr: 'شعر ناعم أسود، أسود طبيعي، بني شوكولاتة', image: '/images/featured-4.jpg', type: 'straight', typeFr: 'Demi perruque', typeAr: 'نصف باروكة', price: 410 },
 ];

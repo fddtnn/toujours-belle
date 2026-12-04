@@ -495,6 +495,11 @@ body {
     border: none;
     box-shadow: none;
     padding: 0;
+    /* With no padding left, a 28px corner radius on a clipping box bites into
+       the first line: it ate the "1" of "100% CHEVEUX NATURELS". The plate is
+       invisible here anyway, so neither the rounding nor the clip is wanted. */
+    border-radius: 0;
+    overflow: visible;
     margin-left: 7vw !important;
     margin-right: 7vw !important;
     --tb-accent-text: #f6dede;

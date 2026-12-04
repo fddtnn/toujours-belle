@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -134,7 +134,6 @@ export default function Footer() {
                   { fr: 'Témoignages', ar: 'آراء العملاء', href: '#testimonials' },
                   { fr: 'FAQ', ar: 'الأسئلة', href: '/faq' },
                   { fr: 'Récompenses', ar: 'المكافآت', href: '/rewards' },
-                  { fr: 'Blog', ar: 'المدونة', href: '#' },
                 ].map((link) => (
                   <li key={link.fr}>
                     <a href={link.href} onClick={(e) => { e.preventDefault(); if (link.href.startsWith('/')) navigate(link.href); else document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none', cursor: 'pointer' }}>
@@ -153,8 +152,6 @@ export default function Footer() {
               <ul className="space-y-2">
                 {[
                   { fr: 'Livraison', ar: 'التوصيل' },
-                  { fr: 'Retours', ar: 'الإرجاع' },
-                  { fr: 'Guide des Tailles', ar: 'دليل المقاسات' },
                   { fr: 'Contact', ar: 'تواصل' },
                   { fr: 'Conditions Générales', ar: 'الشروط العامة', href: '/conditions' },
                 ].map((link) => (
@@ -176,10 +173,6 @@ export default function Footer() {
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <Mail size={14} color="#d4a5a5" />
                   <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>contact@toujoursbelle.com</span>
-                </div>
-                <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
-                  <Phone size={14} color="#d4a5a5" />
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>+216 54 983 989</span>
                 </div>
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <WhatsAppIcon />
