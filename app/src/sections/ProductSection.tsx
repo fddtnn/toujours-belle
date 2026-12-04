@@ -3,7 +3,7 @@ import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Star, Truck, RotateCcw, ShieldCheck, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { Star, Truck, ShieldCheck, ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,7 +171,7 @@ export default function ProductSection({ onAddToCart, initialType }: ProductSect
 
             {/* Trust Badges */}
             <div className="flex flex-wrap gap-4 lg:gap-6 pt-4" style={{ borderTop: '1px solid var(--tb-border)', flexDirection: isRTL ? 'row-reverse' : 'row' }}>
-              {[{ icon: Truck, fr: 'Livraison Rapide', ar: 'توصيل سريع' }, { icon: RotateCcw, fr: 'Retours 30 Jours', ar: 'إرجاع خلال 30 يومًا' }, { icon: ShieldCheck, fr: 'Paiement S\u00e9curis\u00e9', ar: 'دفع آمن' }].map((badge) => (
+              {[{ icon: Truck, fr: 'Livraison Rapide', ar: 'توصيل سريع' }, { icon: ShieldCheck, fr: 'Paiement S\u00e9curis\u00e9', ar: 'دفع آمن' }].map((badge) => (
                 <div key={badge.fr} className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <badge.icon size={18} color="var(--tb-text-secondary)" />
                   <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-secondary)' }}>{tl(lang, { fr: badge.fr, ar: badge.ar })}</span>
