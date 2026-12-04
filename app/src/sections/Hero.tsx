@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import gsap from 'gsap';
-import HeroBreeze from '../components/HeroBreeze';
 
 export default function Hero() {
   const { t, isRTL } = useLanguage();
@@ -60,13 +59,10 @@ export default function Hero() {
     >
       {/* Image Background */}
       <div className="absolute inset-0" style={{ zIndex: 0 }}>
-        <HeroBreeze
+        <img
           src="/images/hero-main.jpg"
-          maskSrc="/images/hero-hair-mask.png"
           alt="Toujours Belle"
           className="tb-hero-img w-full h-full object-cover object-center md:object-[center_15%]"
-          focusMobileX={1}
-          focusY={0.15}
         />
         {/* Gradient overlay - stronger on mobile */}
         <div
