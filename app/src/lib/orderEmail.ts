@@ -74,8 +74,6 @@ export async function sendOrderEmail(o: OrderDetails): Promise<SendResult> {
         access_key: KEY,
         subject: `Nouvelle commande — ${o.name} — ${o.total} TND`,
         from_name: 'Toujours Belle',
-        /* the buyer's own line, so a reply in the mail client reaches her */
-        replyto: o.phone,
         message: orderText(o),
       }),
     });
