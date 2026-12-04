@@ -58,6 +58,7 @@ import PerruquesExtensions from './pages/PerruquesExtensions';
 import PerruquesFrontaux from './pages/PerruquesFrontaux';
 import Resultats from './pages/Resultats';
 import Checkout from './pages/Checkout';
+import ImageGuard from './components/ImageGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -210,6 +211,7 @@ export default function App() {
       </Routes>
       <OnlineOnlyNotice />
       <BackButton />
+      <ImageGuard />
       <PageControls />
       <WhatsAppButton />
       <GlobalLoginModal />

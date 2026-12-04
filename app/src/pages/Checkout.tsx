@@ -5,8 +5,9 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
 import { WHATSAPP } from '../components/SocialLinks';
 import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
-import { MapPin, Phone, User, Home, StickyNote, Check } from 'lucide-react';
+import { MapPin, Phone, User, Home, StickyNote } from 'lucide-react';
 import gsap from 'gsap';
+import CompleteOrderButton from '../components/CompleteOrderButton';
 
 /* Checkout, in two steps on one route.
  *
@@ -106,7 +107,6 @@ export default function Checkout() {
     name: '', phone: '', city: '', address: '', note: '',
   });
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
-  const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [mailed, setMailed] = useState<'sent' | 'unconfigured' | 'failed' | null>(null);
   /* the basket is cleared when the order goes out, so the confirmation keeps
@@ -140,17 +140,24 @@ export default function Checkout() {
     if (!done && items.length === 0) navigate('/perruques-long', { replace: true });
   }, [done, items.length, navigate]);
 
-  const submit = async () => {
+  /* Pressing confirm starts an animation on the button, so the order is
+     sent while it plays and the page only changes once both have finished -
+     otherwise the confirmation would cut the button off mid-drive. */
+  const canStart = () => {
     setTouched({ name: true, phone: true, city: true, address: true });
-    if (!ready || sending) return;
-    setSending(true);
+    return ready;
+  };
+
+  const sendOrder = async () => {
     const snapshot = details;
     const r = await sendOrderEmail(snapshot);
     setPlaced(snapshot);
     setMailed(r.ok ? 'sent' : r.configured ? 'failed' : 'unconfigured');
+  };
+
+  const showConfirmation = () => {
     setDone(true);
     clear();
-    setSending(false);
     window.scrollTo(0, 0);
   };
 
@@ -456,28 +463,16 @@ export default function Checkout() {
               </div>
             </div>
 
-            <button
-              onClick={submit}
-              disabled={sending}
-              className="w-full flex items-center justify-center gap-2 mt-5 transition-colors duration-300"
-              style={{
-                padding: '17px', borderRadius: '10px',
-                backgroundColor: ready ? 'var(--tb-text)' : 'var(--tb-text-muted)',
-                color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500,
-                fontSize: '14px', letterSpacing: '0.1em', textTransform: 'uppercase',
-                border: 'none', cursor: sending ? 'progress' : 'pointer',
-                opacity: sending ? 0.75 : 1,
-              }}
-            >
-              {sending ? (
-                tl(lang, { fr: 'Envoi…', ar: 'جارٍ الإرسال…' })
-              ) : (
-                <>
-                  <Check size={16} />
-                  {tl(lang, { fr: 'Confirmer la commande', ar: 'تأكيد الطلب' })}
-                </>
-              )}
-            </button>
+            <div className="mt-5">
+              <CompleteOrderButton
+                label={tl(lang, { fr: 'Confirmer la commande', ar: 'تأكيد الطلب' })}
+                busyLabel={tl(lang, { fr: 'Envoi de la commande', ar: 'جارٍ إرسال الطلب' })}
+                doneLabel={tl(lang, { fr: 'Commande envoyée', ar: 'تم إرسال الطلب' })}
+                canStart={canStart}
+                onWork={sendOrder}
+                onFinished={showConfirmation}
+              />
+            </div>
             <p
               className="text-center mt-3"
               style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)' }}

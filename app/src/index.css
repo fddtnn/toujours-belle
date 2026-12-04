@@ -523,3 +523,40 @@ body {
   }
 }
 
+
+/* ---------------------------------------------------------------- photos
+
+   The catalogue's photographs are the shop's stock in trade, so the easy
+   ways of lifting one are closed: no drag onto the desktop, no long-press
+   "Save Image" sheet on a phone, no selection highlight to copy from.
+
+   A screenshot is not among them - the operating system takes that, and the
+   page is never consulted. Printing is, because "print to PDF" would
+   otherwise hand over every picture on the page at full size. */
+img,
+canvas,
+[data-protected] {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media print {
+  img,
+  video,
+  canvas,
+  [style*="background-image"] {
+    visibility: hidden !important;
+  }
+  body::before {
+    content: 'Toujours Belle — les photographies ne sont pas imprimables.';
+    display: block;
+    padding: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+}
