@@ -398,7 +398,7 @@ export default function PerruquesGarcon() {
             </div>
             <div className="flex items-center gap-2 p-3 rounded-lg mb-5" style={{ backgroundColor: '#fff0f0', border: '1px solid #ffd0d0' }}>
               <Zap size={16} color="#c44" />
-              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livr\u00e9e en 5-10 jrs', ar: '\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645' })}</span>
+              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livr\u00e9e en 5-10 jrs', ar: '\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645', tr: '5-10 g\u00fcnde teslim', ru: '\u0414\u043e\u0441\u0442\u0430\u0432\u043a\u0430 \u0437\u0430 5\u201310 \u0434\u043d\u0435\u0439', de: 'Lieferung in 5-10 Tagen', en: 'Delivered in 5-10 days', es: 'Entrega en 5-10 d\u00edas', it: 'Consegna in 5-10 giorni' })}</span>
             </div>
 
             {/* Variant Selectors */}

@@ -77,6 +77,7 @@ export default function PerruquesFrontaux() {
   const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [note, setNote] = useState('');
   const [zoom, setZoom] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0.5, y: 0.5 });
   const imgRef = useRef<HTMLDivElement>(null);
@@ -105,7 +106,10 @@ export default function PerruquesFrontaux() {
     image: selectedProduct!.image,
     unitPrice: price,
     qty,
-    options: [selLength, selDensity, selHairType, selCap, selSize],
+    /* the note joins the options, so it reaches the cart, the
+       checkout and the order mail, and keeps its own line */
+    options: [selLength, selDensity, selHairType, selCap, selSize,
+      note.trim() ? `Note : ${note.trim()}` : ''].filter(Boolean),
   });
 
   const handleAdd = () => {
@@ -377,7 +381,7 @@ export default function PerruquesFrontaux() {
             </div>
             <div className="flex items-center gap-2 p-3 rounded-lg mb-5" style={{ backgroundColor: '#fff0f0', border: '1px solid #ffd0d0' }}>
               <Zap size={16} color="#c44" />
-              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livraison gratuite + Garantie Qualit\u00e9 30 jours', ar: '\u062a\u0648\u0635\u064a\u0644 \u0645\u062c\u0627\u0646\u064a + \u0636\u0645\u0627\u0646 \u062c\u0648\u062f\u0629 30 \u064a\u0648\u0645' })}</span>
+              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livr\u00e9e en 5-10 jrs', ar: '\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645', tr: '5-10 g\u00fcnde teslim', ru: '\u0414\u043e\u0441\u0442\u0430\u0432\u043a\u0430 \u0437\u0430 5\u201310 \u0434\u043d\u0435\u0439', de: 'Lieferung in 5-10 Tagen', en: 'Delivered in 5-10 days', es: 'Entrega en 5-10 d\u00edas', it: 'Consegna in 5-10 giorni' })}</span>
             </div>
 
             {/* Variant Selectors */}
@@ -419,6 +423,21 @@ export default function PerruquesFrontaux() {
               <div className="flex gap-2 flex-wrap">
                 {wigSizes.map(s => <button key={s} onClick={() => setSelSize(s)} className="px-4 py-2 text-sm border transition-all" style={{ borderColor: selSize === s ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selSize === s ? 'var(--tb-tint)' : 'var(--tb-card)', color: selSize === s ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selSize === s ? 500 : 400 }}>{s}</button>)}
               </div>
+            </div>
+
+            {/* A note the customer writes, carried on the cart line */}
+            <div className="mb-5">
+              <p className="text-sm font-medium mb-2" style={{ color: 'var(--tb-text)' }}>
+                {tl(lang, { fr: 'Ajouter une note \u00e0 votre commande', ar: '\u0623\u0636\u0641 \u0645\u0644\u0627\u062d\u0638\u0629 \u0625\u0644\u0649 \u0637\u0644\u0628\u0643', tr: 'Sipari\u015finize not ekleyin', ru: '\u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0439 \u043a \u0437\u0430\u043a\u0430\u0437\u0443', de: 'F\u00fcgen Sie Ihrer Bestellung eine Notiz hinzu', en: 'Add a note to your order', es: 'A\u00f1ade una nota a tu pedido', it: 'Aggiungi una nota al tuo ordine' })}
+              </p>
+              <textarea
+                value={note}
+                onChange={(e) => setNote(e.target.value.slice(0, 300))}
+                rows={3}
+                maxLength={300}
+                className="w-full p-3 text-sm rounded-lg resize-y"
+                style={{ border: '1px solid var(--tb-border)', backgroundColor: 'var(--tb-card)', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif" }}
+              />
             </div>
 
             {/* Quantity + Actions */}
