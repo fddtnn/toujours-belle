@@ -121,6 +121,7 @@ const products: WigProduct[] = [
   { id: 'ml086', nameFr: 'Blond Beige Ondulé', nameAr: 'أشقر بيج مموج', image: '/images/perruques/mi-long/ml086.jpg', gallery: ['/images/perruques/mi-long/ml086_2.jpg'], typeFr: 'Perruque Mi-Longue — Blond', typeAr: 'باروكة نصف طويلة — أشقر', basePrice: 463, rating: 4.5, reviews: 23, sold: 40, stock: 60, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
   { id: 'ml087', nameFr: 'Blond Champagne Ondulé', nameAr: 'أشقر شامباني مموج', image: '/images/perruques/mi-long/ml087.jpg', typeFr: 'Perruque Mi-Longue — Blond', typeAr: 'باروكة نصف طويلة — أشقر', basePrice: 407, rating: 4.7, reviews: 33, sold: 54, stock: 36, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
   { id: 'ml088', nameFr: 'Blond Cendré Ondulé', nameAr: 'أشقر رمادي مموج', image: '/images/perruques/mi-long/ml088.jpg', typeFr: 'Perruque Mi-Longue — Blond', typeAr: 'باروكة نصف طويلة — أشقر', basePrice: 444, rating: 4.8, reviews: 38, sold: 61, stock: 39, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'ml089', nameFr: 'Brun Espresso Frange Droite', nameAr: 'بني إسبريسو بغرة مستقيمة', image: '/images/perruques/mi-long/ml089.jpg', typeFr: 'Perruque Mi-Longue — Châtain Foncé', typeAr: 'باروكة نصف طويلة — كستنائي داكن', basePrice: 444, rating: 4.9, reviews: 31, sold: 44, stock: 37, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
 ];
 
 
