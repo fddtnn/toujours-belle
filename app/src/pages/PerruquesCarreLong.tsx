@@ -355,6 +355,7 @@ const products: WigProduct[] = [
   { id: 'cl320', nameFr: 'Blond Lisse Premium', nameAr: 'أشقر ناعم بريميوم', image: '/images/perruques/carre-long/cl320.jpg', typeFr: 'Perruque Carré — Blond', typeAr: 'باروكة كاريه طويل — أشقر', basePrice: 2000, rating: 4.2, reviews: 30, sold: 58, stock: 34, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
   { id: 'cl321', nameFr: 'Blond Vague Signature', nameAr: 'أشقر مموج مميز', image: '/images/perruques/carre-long/cl321.jpg', typeFr: 'Perruque Carré — Blond', typeAr: 'باروكة كاريه طويل — أشقر', basePrice: 2000, rating: 4.5, reviews: 41, sold: 25, stock: 51, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
   { id: 'cl322', nameFr: 'Blond Vague Soyeux', nameAr: 'أشقر مموج حريري', image: '/images/perruques/carre-long/cl322.jpg', typeFr: 'Perruque Carré — Blond', typeAr: 'باروكة كاريه طويل — أشقر', basePrice: 2000, rating: 4.8, reviews: 52, sold: 38, stock: 40, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'cl323', nameFr: 'Châtain Chocolat Lisse Porté', nameAr: 'كستنائي شوكولاتة ناعم ملبوس', image: '/images/perruques/carre-long/cl323.jpg', gallery: ['/images/perruques/carre-long/cl323_2.jpg', '/images/perruques/carre-long/cl323_3.jpg', '/images/perruques/carre-long/cl323_4.jpg'], typeFr: 'Perruque Carré — Châtain Foncé', typeAr: 'باروكة كاريه طويل — كستنائي داكن', basePrice: 2000, rating: 4.9, reviews: 41, sold: 46, stock: 38, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
 ];
 
 
