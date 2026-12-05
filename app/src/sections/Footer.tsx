@@ -152,11 +152,13 @@ export default function Footer() {
               <ul className="space-y-2">
                 {[
                   { fr: 'Livraison', ar: 'التوصيل', href: '/livraison' },
-                  { fr: 'Contact', ar: 'تواصل' },
+                  { fr: 'Contact', ar: 'تواصل', href: '#footer' },
                   { fr: 'Conditions Générales', ar: 'الشروط العامة', href: '/conditions' },
                 ].map((link) => (
                   <li key={link.fr}>
-                    <a href={link.href || '#'} onClick={(e) => { e.preventDefault(); if (link.href?.startsWith('/')) navigate(link.href); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none', cursor: link.href ? 'pointer' : 'default' }}>
+                    {/* A route navigates; a hash scrolls, the way the other
+                        columns do, so no entry here is left without a target. */}
+                    <a href={link.href} onClick={(e) => { e.preventDefault(); if (link.href.startsWith('/')) navigate(link.href); else document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none', cursor: 'pointer' }}>
                       {tl(lang, { fr: link.fr, ar: link.ar })}
                     </a>
                   </li>
