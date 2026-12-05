@@ -11,7 +11,7 @@ import {
 import Footer from '../sections/Footer';
 
 /* ═══════════════════════════════════════════
-   PRODUCT DATA — 6 Toppers by Color Category
+   PRODUCT DATA — Demi-perruques, the new collection first
    ═══════════════════════════════════════════ */
 
 interface WigProduct {
@@ -30,13 +30,51 @@ interface WigProduct {
   category: string;
   categoryFr: string;
   categoryAr: string;
+  /* The grid groups by category, which for the new arrivals is the
+     collection rather than a shade; the copy still needs a colour. */
+  colorFr?: string;
+  colorAr?: string;
 }
 
 const products: WigProduct[] = [
-  { id: 'tp001', nameFr: 'Topper Noir Frange Élégance', nameAr: 'توبر أسود غرة أنيقة', image: '/images/perruques/topper/tp001.jpg', gallery: ['/images/perruques/topper/tp005.jpg'], typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.8, reviews: 34, sold: 46, stock: 40, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'tp002', nameFr: 'Topper Noir Frange Pleine', nameAr: 'توبر أسود غرة كاملة', image: '/images/perruques/topper/tp002.jpg', gallery: ['/images/perruques/topper/tp006.jpg'], typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.7, reviews: 29, sold: 41, stock: 44, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'tp003', nameFr: 'Topper Noir Volume Léger', nameAr: 'توبر أسود حجم خفيف', image: '/images/perruques/topper/tp003.jpg', typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.6, reviews: 26, sold: 38, stock: 48, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'tp004', nameFr: 'Topper Châtain Clair Douceur', nameAr: 'توبر كستنائي فاتح ناعم', image: '/images/perruques/topper/tp004.jpg', typeFr: 'Topper — Châtain', typeAr: 'توبر — كستنائي', basePrice: 1000, rating: 4.8, reviews: 37, sold: 49, stock: 42, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'tp001', nameFr: 'Demi-Perruque Nuancier Brun & Blond', nameAr: 'نصف باروكة تدرّج بني وأشقر', image: '/images/perruques/topper/tp001.jpg', typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.8, reviews: 35, sold: 30, stock: 42, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp002', nameFr: 'Demi-Perruque Brun Foncé Base Soie', nameAr: 'نصف باروكة بني غامق بقاعدة حرير', image: '/images/perruques/topper/tp002.jpg', gallery: ['/images/perruques/topper/tp002_2.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.5, reviews: 41, sold: 27, stock: 43, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp003', nameFr: 'Demi-Perruque Dégradé Blond Cendré', nameAr: 'نصف باروكة تدرّج أشقر رمادي', image: '/images/perruques/topper/tp003.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.7, reviews: 47, sold: 24, stock: 44, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp004', nameFr: 'Demi-Perruque Éventail Nuances Naturelles', nameAr: 'نصف باروكة مروحة ألوان طبيعية', image: '/images/perruques/topper/tp004.jpg', typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.9, reviews: 22, sold: 59, stock: 45, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp005', nameFr: 'Demi-Perruque Nuancier Noir à Blond', nameAr: 'نصف باروكة تدرّج من الأسود إلى الأشقر', image: '/images/perruques/topper/tp005.jpg', typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.6, reviews: 28, sold: 56, stock: 46, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp006', nameFr: 'Demi-Perruque Dégradé Châtain Clair', nameAr: 'نصف باروكة تدرّج كستنائي فاتح', image: '/images/perruques/topper/tp006.jpg', typeFr: 'Demi-Perruque — Châtain', typeAr: 'نصف باروكة — كستنائي', basePrice: 1000, rating: 4.8, reviews: 34, sold: 53, stock: 47, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Châtain', colorAr: 'كستنائي' },
+  { id: 'tp007', nameFr: 'Demi-Perruque Blond Lisse Longue', nameAr: 'نصف باروكة شقراء ناعمة طويلة', image: '/images/perruques/topper/tp007.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.5, reviews: 40, sold: 50, stock: 48, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp008', nameFr: 'Demi-Perruque Brun Naturel Éventail', nameAr: 'نصف باروكة بني طبيعي بعدة درجات', image: '/images/perruques/topper/tp008.jpg', gallery: ['/images/perruques/topper/tp008_2.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.7, reviews: 46, sold: 47, stock: 49, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp009', nameFr: 'Demi-Perruque Duo Brun & Blond', nameAr: 'نصف باروكة ثنائية بني وأشقر', image: '/images/perruques/topper/tp009.jpg', typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.9, reviews: 21, sold: 44, stock: 50, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp010', nameFr: 'Demi-Perruque Ombré Racines Foncées', nameAr: 'نصف باروكة أومبري بجذور غامقة', image: '/images/perruques/topper/tp010.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.6, reviews: 27, sold: 41, stock: 51, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp011', nameFr: 'Demi-Perruque Blond Ondulé', nameAr: 'نصف باروكة شقراء مموّجة', image: '/images/perruques/topper/tp011.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.8, reviews: 33, sold: 38, stock: 52, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp012', nameFr: 'Demi-Perruque Balayage Blond Ondulé', nameAr: 'نصف باروكة بالياج أشقر مموّج', image: '/images/perruques/topper/tp012.jpg', gallery: ['/images/perruques/topper/tp012_2.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.5, reviews: 39, sold: 35, stock: 30, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp013', nameFr: 'Demi-Perruque Lisse Cinq Nuances', nameAr: 'نصف باروكة ناعمة بخمس درجات', image: '/images/perruques/topper/tp013.jpg', gallery: ['/images/perruques/topper/tp013_2.jpg', '/images/perruques/topper/tp013_3.jpg', '/images/perruques/topper/tp013_4.jpg', '/images/perruques/topper/tp013_5.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.7, reviews: 45, sold: 32, stock: 31, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp014', nameFr: 'Demi-Perruque Ombré Trois Tons', nameAr: 'نصف باروكة أومبري بثلاث درجات', image: '/images/perruques/topper/tp014.jpg', typeFr: 'Demi-Perruque — Châtain', typeAr: 'نصف باروكة — كستنائي', basePrice: 1000, rating: 4.9, reviews: 20, sold: 29, stock: 32, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Châtain', colorAr: 'كستنائي' },
+  { id: 'tp015', nameFr: 'Demi-Perruque Lisse Racines Contrastées', nameAr: 'نصف باروكة ناعمة بجذور متباينة', image: '/images/perruques/topper/tp015.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.6, reviews: 26, sold: 26, stock: 33, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp016', nameFr: 'Demi-Perruque Blond Polaire & Brun Bouclé', nameAr: 'نصف باروكة أشقر ثلجي وبني مجعّد', image: '/images/perruques/topper/tp016.jpg', gallery: ['/images/perruques/topper/tp016_2.jpg', '/images/perruques/topper/tp016_3.jpg', '/images/perruques/topper/tp016_4.jpg'], typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.8, reviews: 32, sold: 23, stock: 34, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp017', nameFr: 'Demi-Perruque Blond Miel Ondulé', nameAr: 'نصف باروكة أشقر عسلي مموّج', image: '/images/perruques/topper/tp017.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.5, reviews: 38, sold: 58, stock: 35, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp018', nameFr: 'Demi-Perruque Éventail Blond & Brun', nameAr: 'نصف باروكة مروحة أشقر وبني', image: '/images/perruques/topper/tp018.jpg', typeFr: 'Demi-Perruque — Nuancier', typeAr: 'نصف باروكة — تشكيلة ألوان', basePrice: 1000, rating: 4.7, reviews: 44, sold: 55, stock: 36, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Multiple', colorAr: 'متعدد' },
+  { id: 'tp019', nameFr: 'Demi-Perruque Brun Foncé Lisse', nameAr: 'نصف باروكة بني غامق ناعم', image: '/images/perruques/topper/tp019.jpg', gallery: ['/images/perruques/topper/tp019_2.jpg', '/images/perruques/topper/tp019_3.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.9, reviews: 19, sold: 52, stock: 37, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp020', nameFr: 'Demi-Perruque Brun Base Mono', nameAr: 'نصف باروكة بني بقاعدة مونو', image: '/images/perruques/topper/tp020.jpg', gallery: ['/images/perruques/topper/tp020_2.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.6, reviews: 25, sold: 49, stock: 38, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp021', nameFr: 'Demi-Perruque Blond Ondulé Volume', nameAr: 'نصف باروكة شقراء مموّجة بحجم', image: '/images/perruques/topper/tp021.jpg', gallery: ['/images/perruques/topper/tp021_2.jpg', '/images/perruques/topper/tp021_3.jpg', '/images/perruques/topper/tp021_4.jpg', '/images/perruques/topper/tp021_5.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.8, reviews: 31, sold: 46, stock: 39, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp022', nameFr: 'Demi-Perruque Brun Chocolat Ondulé', nameAr: 'نصف باروكة بني شوكولاتة مموّج', image: '/images/perruques/topper/tp022.jpg', gallery: ['/images/perruques/topper/tp022_2.jpg'], typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.5, reviews: 37, sold: 43, stock: 40, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp023', nameFr: 'Demi-Perruque Balayage Blond Longue', nameAr: 'نصف باروكة بالياج أشقر طويلة', image: '/images/perruques/topper/tp023.jpg', gallery: ['/images/perruques/topper/tp023_2.jpg', '/images/perruques/topper/tp023_3.jpg', '/images/perruques/topper/tp023_4.jpg', '/images/perruques/topper/tp023_5.jpg', '/images/perruques/topper/tp023_6.jpg', '/images/perruques/topper/tp023_7.jpg', '/images/perruques/topper/tp023_8.jpg', '/images/perruques/topper/tp023_9.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.7, reviews: 43, sold: 40, stock: 41, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp024', nameFr: 'Demi-Perruque Ombré Blond Beige', nameAr: 'نصف باروكة أومبري أشقر بيج', image: '/images/perruques/topper/tp024.jpg', gallery: ['/images/perruques/topper/tp024_2.jpg', '/images/perruques/topper/tp024_3.jpg', '/images/perruques/topper/tp024_4.jpg', '/images/perruques/topper/tp024_5.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.9, reviews: 18, sold: 37, stock: 42, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp025', nameFr: 'Demi-Perruque Blond Platine Carré', nameAr: 'نصف باروكة أشقر بلاتيني قصير', image: '/images/perruques/topper/tp025.jpg', gallery: ['/images/perruques/topper/tp025_2.jpg', '/images/perruques/topper/tp025_3.jpg', '/images/perruques/topper/tp025_4.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.6, reviews: 24, sold: 34, stock: 43, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp026', nameFr: 'Demi-Perruque Balayage Caramel', nameAr: 'نصف باروكة بالياج كراميل', image: '/images/perruques/topper/tp026.jpg', gallery: ['/images/perruques/topper/tp026_2.jpg', '/images/perruques/topper/tp026_3.jpg', '/images/perruques/topper/tp026_4.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.8, reviews: 30, sold: 31, stock: 44, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp027', nameFr: 'Demi-Perruque Châtain Ondulé Naturel', nameAr: 'نصف باروكة كستنائي مموّج طبيعي', image: '/images/perruques/topper/tp027.jpg', typeFr: 'Demi-Perruque — Châtain', typeAr: 'نصف باروكة — كستنائي', basePrice: 1000, rating: 4.5, reviews: 36, sold: 28, stock: 45, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Châtain', colorAr: 'كستنائي' },
+  { id: 'tp028', nameFr: 'Demi-Perruque Blond Cendré Doux', nameAr: 'نصف باروكة أشقر رمادي ناعم', image: '/images/perruques/topper/tp028.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.7, reviews: 42, sold: 25, stock: 46, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp029', nameFr: 'Demi-Perruque Brun Lisse Duo', nameAr: 'نصف باروكة بني ناعم ثنائية', image: '/images/perruques/topper/tp029.jpg', typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.9, reviews: 48, sold: 22, stock: 47, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp030', nameFr: 'Demi-Perruque Blond Clair Lisse', nameAr: 'نصف باروكة أشقر فاتح ناعم', image: '/images/perruques/topper/tp030.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.6, reviews: 23, sold: 57, stock: 48, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp031', nameFr: 'Demi-Perruque Base Silicone Blond', nameAr: 'نصف باروكة بقاعدة سيليكون شقراء', image: '/images/perruques/topper/tp031.jpg', typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.8, reviews: 29, sold: 54, stock: 49, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp032', nameFr: 'Demi-Perruque Clip Blond Racines', nameAr: 'نصف باروكة بمشابك أشقر بجذور', image: '/images/perruques/topper/tp032.jpg', gallery: ['/images/perruques/topper/tp032_2.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.5, reviews: 35, sold: 51, stock: 50, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp033', nameFr: 'Demi-Perruque Brun Frange Naturelle', nameAr: 'نصف باروكة بني بغرة طبيعية', image: '/images/perruques/topper/tp033.jpg', typeFr: 'Demi-Perruque — Brun', typeAr: 'نصف باروكة — بني', basePrice: 1000, rating: 4.7, reviews: 41, sold: 48, stock: 51, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Brun', colorAr: 'بني' },
+  { id: 'tp034', nameFr: 'Demi-Perruque Ombré Blond Sable', nameAr: 'نصف باروكة أومبري أشقر رملي', image: '/images/perruques/topper/tp034.jpg', gallery: ['/images/perruques/topper/tp034_2.jpg'], typeFr: 'Demi-Perruque — Blond', typeAr: 'نصف باروكة — أشقر', basePrice: 1000, rating: 4.9, reviews: 47, sold: 45, stock: 52, category: 'nouveaute', categoryFr: 'Nouvelle Collection', categoryAr: 'المجموعة الجديدة', colorFr: 'Blond', colorAr: 'أشقر' },
+  { id: 'tp035', nameFr: 'Topper Noir Frange Élégance', nameAr: 'توبر أسود غرة أنيقة', image: '/images/perruques/topper/tp035.jpg', gallery: ['/images/perruques/topper/tp035_2.jpg'], typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.8, reviews: 34, sold: 46, stock: 40, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'tp036', nameFr: 'Topper Noir Frange Pleine', nameAr: 'توبر أسود غرة كاملة', image: '/images/perruques/topper/tp036.jpg', gallery: ['/images/perruques/topper/tp036_2.jpg'], typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.7, reviews: 29, sold: 41, stock: 44, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'tp037', nameFr: 'Topper Noir Volume Léger', nameAr: 'توبر أسود حجم خفيف', image: '/images/perruques/topper/tp037.jpg', typeFr: 'Topper — Noir Naturel', typeAr: 'توبر — أسود طبيعي', basePrice: 1000, rating: 4.6, reviews: 26, sold: 38, stock: 48, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'tp038', nameFr: 'Topper Châtain Clair Douceur', nameAr: 'توبر كستنائي فاتح ناعم', image: '/images/perruques/topper/tp038.jpg', typeFr: 'Topper — Châtain', typeAr: 'توبر — كستنائي', basePrice: 1000, rating: 4.8, reviews: 37, sold: 49, stock: 42, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
 ];
 
 
@@ -54,7 +92,11 @@ const wigCaps = [
   'Silk Top', 'Lace Top', 'Mono Top', 'French Lace',
   'PU Skin', 'Silk + Mono', 'Hand-Tied', 'Wefted Base',
 ];
-const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
+const wigSizes = [
+  '2×3 inches Extra Small', '3×4 inches Small', '4×5 inches Medium',
+  '5×6 inches Large', '6×7 inches Extra Large', '7×8 inches XXL',
+  '8×9 inches Extra Full Coverage', '9×9 inches Maximum Coverage',
+];
 
 const priceMap: Record<string, number> = {
   '10 pouces': -60, '12 pouces': -30, '14 pouces': 0, '16 pouces': 50,
@@ -80,7 +122,7 @@ export default function PerruquesTopper() {
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Mono Top');
-  const [selSize, setSelSize] = useState('Standard');
+  const [selSize, setSelSize] = useState('4×5 inches Medium');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -159,7 +201,8 @@ export default function PerruquesTopper() {
             <span style={{ color: 'var(--tb-text)' }}>{tl(lang, { fr: 'Topper' })}</span>
           </div>
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--tb-accent-text)', marginBottom: '8px' }}>
-            {tl(lang, { fr: 'COLLECTION TOPPERS \u2014 6 MOD\u00c8LES', ar: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u062a\u0648\u0628\u0631 \u2014 6 \u0645\u0648\u062f\u064a\u0644\u0627\u062a' })}
+            {/* counted, not written down: the collection keeps growing */}
+            {tl(lang, { fr: `COLLECTION TOPPERS \u2014 ${products.length} MOD\u00c8LES`, ar: `\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u062a\u0648\u0628\u0631 \u2014 ${products.length} \u0645\u0648\u062f\u064a\u0644\u0627\u062a` })}
           </p>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--tb-accent-text)', lineHeight: 1.15, marginBottom: '8px' }}>
             {tl(lang, { fr: 'Toppers', ar: '\u062a\u0648\u0628\u0631' })}
@@ -257,7 +300,10 @@ export default function PerruquesTopper() {
     })),
   ];
 
-  const catLabel = tl(lang, { fr: selectedProduct.categoryFr, ar: selectedProduct.categoryAr });
+  const catLabel = tl(lang, {
+    fr: selectedProduct.colorFr || selectedProduct.categoryFr,
+    ar: selectedProduct.colorAr || selectedProduct.categoryAr,
+  });
   const name = tl(lang, { fr: selectedProduct.nameFr, ar: selectedProduct.nameAr });
 
   const specs = [
