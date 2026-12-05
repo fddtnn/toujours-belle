@@ -482,7 +482,8 @@ export default function PerruquesCarreLong() {
             <span style={{ color: 'var(--tb-text)' }}>{tl(lang, { fr: 'Carré', ar: 'كاريه' })}</span>
           </div>
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--tb-accent-text)', marginBottom: '8px' }}>
-            {tl(lang, { fr: 'COLLECTION PERRUQUES CARR\u00c9 \u2014 338 MOD\u00c8LES', ar: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0628\u0627\u0631\u0648\u0643\u0627\u062a \u0627\u0644\u0643\u0627\u0631\u064a\u0647 \u0627\u0644\u0637\u0648\u064a\u0644 \u2014 338 \u0645\u0648\u062f\u064a\u0644' })}
+            {/* counted, not written down: it still said 338 after the grid changed */}
+            {tl(lang, { fr: `COLLECTION PERRUQUES CARR\u00c9 \u2014 ${products.length} MOD\u00c8LES`, ar: `\u0645\u062c\u0645\u0648\u0639\u0629 \u0628\u0627\u0631\u0648\u0643\u0627\u062a \u0627\u0644\u0643\u0627\u0631\u064a\u0647 \u0627\u0644\u0637\u0648\u064a\u0644 \u2014 ${products.length} \u0645\u0648\u062f\u064a\u0644` })}
           </p>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--tb-accent-text)', lineHeight: 1.15, marginBottom: '8px' }}>
             {tl(lang, { fr: 'Perruques Carr\u00e9', ar: '\u0628\u0627\u0631\u0648\u0643\u0627\u062a \u0643\u0627\u0631\u064a\u0647' })}
