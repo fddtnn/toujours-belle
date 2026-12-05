@@ -33,14 +33,14 @@ interface WigProduct {
 }
 
 const products: WigProduct[] = [
-  { id: 'ga001', nameFr: 'Garçonne Argentée Ondulée', nameAr: 'قصيرة فضية مموجة', image: '/images/perruques/garcon/ga001.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 290, rating: 4.8, reviews: 24, sold: 33, stock: 21, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
-  { id: 'ga003', nameFr: 'Garçonne Argentée Volume', nameAr: 'قصيرة فضية كثيفة', image: '/images/perruques/garcon/ga003.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 295, rating: 4.6, reviews: 19, sold: 27, stock: 18, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
-  { id: 'ga004', nameFr: 'Garçonne Platine Effilée', nameAr: 'قصيرة بلاتينية متدرجة', image: '/images/perruques/garcon/ga004.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 305, rating: 4.8, reviews: 22, sold: 29, stock: 16, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
-  { id: 'ga002', nameFr: 'Garçonne Noire Lisse', nameAr: 'قصيرة سوداء ناعمة', image: '/images/perruques/garcon/ga002.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 275, rating: 4.7, reviews: 31, sold: 46, stock: 26, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'ga005', nameFr: 'Garçonne Noire Frangée', nameAr: 'قصيرة سوداء بغرة', image: '/images/perruques/garcon/ga005.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 280, rating: 4.7, reviews: 28, sold: 38, stock: 24, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'ga008', nameFr: 'Garçonne Brune Texturée', nameAr: 'قصيرة بنية منسّقة', image: '/images/perruques/garcon/ga008.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 288, rating: 4.6, reviews: 21, sold: 25, stock: 19, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'ga006', nameFr: 'Garçonne Châtain Caramel', nameAr: 'قصيرة كستنائية كراميل', image: '/images/perruques/garcon/ga006.jpg', typeFr: 'Coupe Garçonne — Châtain', typeAr: 'قصة قصيرة — كستنائي', basePrice: 285, rating: 4.9, reviews: 35, sold: 44, stock: 22, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
-  { id: 'ga007', nameFr: 'Garçonne Blond Balayage', nameAr: 'قصيرة شقراء بالياج', image: '/images/perruques/garcon/ga007.jpg', typeFr: 'Coupe Garçonne — Blond Mèches', typeAr: 'قصة قصيرة — أشقر مخصل', basePrice: 310, rating: 4.8, reviews: 26, sold: 31, stock: 15, category: 'blonde', categoryFr: 'Blond Mèches', categoryAr: 'أشقر مخصل' },
+  { id: 'ga001', nameFr: 'Garçonne Argentée Ondulée', nameAr: 'قصيرة فضية مموجة', image: '/images/perruques/garcon/ga001.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 1800, rating: 4.8, reviews: 24, sold: 33, stock: 21, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
+  { id: 'ga003', nameFr: 'Garçonne Argentée Volume', nameAr: 'قصيرة فضية كثيفة', image: '/images/perruques/garcon/ga003.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 1800, rating: 4.6, reviews: 19, sold: 27, stock: 18, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
+  { id: 'ga004', nameFr: 'Garçonne Platine Effilée', nameAr: 'قصيرة بلاتينية متدرجة', image: '/images/perruques/garcon/ga004.jpg', typeFr: 'Coupe Garçonne — Gris Argenté', typeAr: 'قصة قصيرة — رمادي فضي', basePrice: 1800, rating: 4.8, reviews: 22, sold: 29, stock: 16, category: 'grey', categoryFr: 'Gris Argenté', categoryAr: 'رمادي فضي' },
+  { id: 'ga002', nameFr: 'Garçonne Noire Lisse', nameAr: 'قصيرة سوداء ناعمة', image: '/images/perruques/garcon/ga002.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 1800, rating: 4.7, reviews: 31, sold: 46, stock: 26, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'ga005', nameFr: 'Garçonne Noire Frangée', nameAr: 'قصيرة سوداء بغرة', image: '/images/perruques/garcon/ga005.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 1800, rating: 4.7, reviews: 28, sold: 38, stock: 24, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'ga008', nameFr: 'Garçonne Brune Texturée', nameAr: 'قصيرة بنية منسّقة', image: '/images/perruques/garcon/ga008.jpg', typeFr: 'Coupe Garçonne — Noir Naturel', typeAr: 'قصة قصيرة — أسود طبيعي', basePrice: 1800, rating: 4.6, reviews: 21, sold: 25, stock: 19, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'ga006', nameFr: 'Garçonne Châtain Caramel', nameAr: 'قصيرة كستنائية كراميل', image: '/images/perruques/garcon/ga006.jpg', typeFr: 'Coupe Garçonne — Châtain', typeAr: 'قصة قصيرة — كستنائي', basePrice: 1800, rating: 4.9, reviews: 35, sold: 44, stock: 22, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'ga007', nameFr: 'Garçonne Blond Balayage', nameAr: 'قصيرة شقراء بالياج', image: '/images/perruques/garcon/ga007.jpg', typeFr: 'Coupe Garçonne — Blond Mèches', typeAr: 'قصة قصيرة — أشقر مخصل', basePrice: 1800, rating: 4.8, reviews: 26, sold: 31, stock: 15, category: 'blonde', categoryFr: 'Blond Mèches', categoryAr: 'أشقر مخصل' },
 ];
 
 
@@ -59,11 +59,15 @@ const wigCaps = [
 ];
 const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
 
-const priceMap: Record<string, number> = {
-  'Pixie': -30, 'Garçonne': 0, 'Garçonne Longue': 40,
+/* The supplements the supplier charges, in dinars, on top of the 1800.
+   A cut and a cap supplement both apply, so they are added together. */
+const lengthSupp: Record<string, number> = {
+  'Pixie': 0, 'Garçonne': 100, 'Garçonne Longue': 100,
 };
-const originalMap: Record<string, number> = {
-  'Pixie': -70, 'Garçonne': 0, 'Garçonne Longue': 90,
+const capSupp: Record<string, number> = {
+  '13\u00d76 Lace Front Wig': 100,
+  '360\u00b0 Lace': 200, 'Full Lace Wig': 200,
+  'Silicone Médicale': 200, 'Silk Médicale': 200, 'Mono Médicale': 200,
 };
 
 /* ═══════════════════════════════════════════
@@ -85,6 +89,7 @@ export default function PerruquesGarcon() {
   const [selCap, setSelCap] = useState('13\u00d76 Lace Front Wig');
   const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
+  const [note, setNote] = useState('');
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0.5, y: 0.5 });
@@ -92,10 +97,8 @@ export default function PerruquesGarcon() {
 
   const selectedProduct = products.find(p => p.id === selectedId);
 
-  const basePrice = selectedProduct?.basePrice || 290;
-  const price = basePrice + (priceMap[selLength] || 0);
-  const original = (basePrice + 180) + (originalMap[selLength] || 0);
-  const discount = Math.round((1 - price / original) * 100);
+  const basePrice = selectedProduct?.basePrice || 1800;
+  const price = basePrice + (lengthSupp[selLength] || 0) + (capSupp[selCap] || 0);
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
@@ -114,7 +117,10 @@ export default function PerruquesGarcon() {
     image: selectedProduct!.image,
     unitPrice: price,
     qty,
-    options: [selLength, selDensity, selHairType, selCap, selSize],
+    /* the note joins the options, so it reaches the cart, the
+       checkout and the order mail, and keeps its own line */
+    options: [selLength, selDensity, selHairType, selCap, selSize,
+      note.trim() ? `Note : ${note.trim()}` : ''].filter(Boolean),
   });
 
   const handleAdd = () => {
@@ -389,12 +395,10 @@ export default function PerruquesGarcon() {
             </div>
             <div className="flex items-end gap-3 mb-4 flex-wrap">
               <span className="text-3xl font-bold" style={{ color: '#c44' }}>{money(price, { decimals: 2 })}</span>
-              <span className="text-lg line-through" style={{ color: '#aaa' }}>{money(original, { decimals: 2 })}</span>
-              <span className="px-2 py-0.5 rounded text-xs font-bold" style={{ backgroundColor: '#c44', color: 'var(--tb-card)' }}>-{discount}%</span>
             </div>
             <div className="flex items-center gap-2 p-3 rounded-lg mb-5" style={{ backgroundColor: '#fff0f0', border: '1px solid #ffd0d0' }}>
               <Zap size={16} color="#c44" />
-              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livraison gratuite + Garantie Qualit\u00e9 30 jours', ar: '\u062a\u0648\u0635\u064a\u0644 \u0645\u062c\u0627\u0646\u064a + \u0636\u0645\u0627\u0646 \u062c\u0648\u062f\u0629 30 \u064a\u0648\u0645' })}</span>
+              <span className="text-sm" style={{ color: '#c44' }}>{tl(lang, { fr: 'Livr\u00e9e en 5-10 jrs', ar: '\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645' })}</span>
             </div>
 
             {/* Variant Selectors */}
@@ -436,6 +440,21 @@ export default function PerruquesGarcon() {
               <div className="flex gap-2 flex-wrap">
                 {wigSizes.map(s => <button key={s} onClick={() => setSelSize(s)} className="px-4 py-2 text-sm border transition-all" style={{ borderColor: selSize === s ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selSize === s ? 'var(--tb-tint)' : 'var(--tb-card)', color: selSize === s ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selSize === s ? 500 : 400 }}>{s}</button>)}
               </div>
+            </div>
+
+            {/* A note the customer writes, carried on the cart line */}
+            <div className="mb-5">
+              <p className="text-sm font-medium mb-2" style={{ color: 'var(--tb-text)' }}>
+                {tl(lang, { fr: 'Ajouter une note \u00e0 votre commande', ar: '\u0623\u0636\u0641 \u0645\u0644\u0627\u062d\u0638\u0629 \u0625\u0644\u0649 \u0637\u0644\u0628\u0643', tr: 'Sipari\u015finize not ekleyin', ru: '\u0414\u043e\u0431\u0430\u0432\u044c\u0442\u0435 \u043a\u043e\u043c\u043c\u0435\u043d\u0442\u0430\u0440\u0438\u0439 \u043a \u0437\u0430\u043a\u0430\u0437\u0443', de: 'Fügen Sie Ihrer Bestellung eine Notiz hinzu', en: 'Add a note to your order', es: 'A\u00f1ade una nota a tu pedido', it: 'Aggiungi una nota al tuo ordine' })}
+              </p>
+              <textarea
+                value={note}
+                onChange={(e) => setNote(e.target.value.slice(0, 300))}
+                rows={3}
+                maxLength={300}
+                className="w-full p-3 text-sm rounded-lg resize-y"
+                style={{ border: '1px solid var(--tb-border)', backgroundColor: 'var(--tb-card)', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif" }}
+              />
             </div>
 
             {/* Quantity + Actions */}
