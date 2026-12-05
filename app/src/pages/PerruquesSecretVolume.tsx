@@ -5,7 +5,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { LengthGuide, VolumeGuide, CapGuide } from '../components/SpecGuide';
 import { useCart } from '../context/CartContext';
 import {
-  Star, Heart, Minus, Plus, Truck, Shield,
+  Star, Heart, Minus, Plus, Truck,
   ChevronRight, Sparkles, Check, Zap, Package, AlertTriangle, ArrowLeft
 } from 'lucide-react';
 import ShadePicker from '../components/ShadePicker';
@@ -243,8 +243,7 @@ export default function PerruquesSecretVolume() {
     info: tl(lang, { fr: 'Informations Produit', ar: '\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0645\u0646\u062a\u062c' }),
     descTitle: tl(lang, { fr: 'Description', ar: '\u0627\u0644\u0648\u0635\u0641' }),
     aiTitle: tl(lang, { fr: 'Aper\u00e7u du Produit', ar: '\u0646\u0638\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0646\u062a\u062c' }),
-    shipping: tl(lang, { fr: 'Livraison gratuite', ar: '\u062a\u0648\u0635\u064a\u0644 \u0645\u062c\u0627\u0646\u064a' }),
-    guarantee: tl(lang, { fr: 'Garantie 30 jours', ar: '\u0636\u0645\u0627\u0646 30 \u064a\u0648\u0645' }),
+    shipping: tl(lang, { fr: 'Prix final en Tunisie', ar: '\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0646\u0647\u0627\u0626\u064a \u0641\u064a \u062a\u0648\u0646\u0633', tr: 'Tunus\u2019ta nihai fiyat', ru: '\u0418\u0442\u043e\u0433\u043e\u0432\u0430\u044f \u0446\u0435\u043d\u0430 \u0432 \u0422\u0443\u043d\u0438\u0441\u0435', de: 'Endpreis in Tunesien', en: 'Final price in Tunisia', es: 'Precio final en T\u00fanez', it: 'Prezzo finale in Tunisia' }),
     back: tl(lang, { fr: 'Retour aux perruques', ar: '\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0628\u0627\u0631\u0648\u0643\u0627\u062a' }),
   };
 
@@ -465,11 +464,10 @@ export default function PerruquesSecretVolume() {
             </div>
 
             {/* Trust badges */}
-            <div className="grid grid-cols-2 gap-3 mb-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
               {[
                 { icon: <Truck size={18} color="#d4a5a5" />, text: t.shipping },
-                { icon: <Shield size={18} color="#d4a5a5" />, text: t.guarantee },
-                { icon: <Package size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Livr\u00e9e en 5-7 jours', ar: '\u062a\u0648\u0635\u064a\u0644 \u0641\u064a 5-7 \u0623\u064a\u0627\u0645' })},
+                { icon: <Package size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Livr\u00e9e en 5-10 jours', ar: '\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645', tr: '5-10 g\u00fcnde teslim', ru: '\u0414\u043e\u0441\u0442\u0430\u0432\u043a\u0430 \u0437\u0430 5\u201310 \u0434\u043d\u0435\u0439', de: 'Lieferung in 5-10 Tagen', en: 'Delivered in 5-10 days', es: 'Entrega en 5-10 d\u00edas', it: 'Consegna in 5-10 giorni' })},
                 { icon: <Sparkles size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Qualit\u00e9 Premium', ar: '\u062c\u0648\u062f\u0629 \u0628\u0631\u064a\u0645\u064a\u0648\u0645' })},
               ].map((badge, i) => (
                 <div key={i} className="flex items-center gap-2 p-3 rounded-lg" style={{ backgroundColor: 'var(--tb-bg)' }}>
