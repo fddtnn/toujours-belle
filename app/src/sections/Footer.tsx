@@ -151,7 +151,7 @@ export default function Footer() {
               </p>
               <ul className="space-y-2">
                 {[
-                  { fr: 'Livraison', ar: 'التوصيل' },
+                  { fr: 'Livraison', ar: 'التوصيل', href: '/livraison' },
                   { fr: 'Contact', ar: 'تواصل' },
                   { fr: 'Conditions Générales', ar: 'الشروط العامة', href: '/conditions' },
                 ].map((link) => (
