@@ -198,4 +198,19 @@ export const DICT_PAGES: Record<string, DictEntry> = {
   'Chignon élégant de Sophia pour sa cérémonie en cathédrale': { tr: 'Sophia’nın katedral töreni için zarif topuzu', ru: 'Элегантный пучок Софии для церемонии в соборе', de: 'Sophias eleganter Dutt für die Trauung in der Kathedrale' },
   'Style bohème mi-haut d’Isabella au bord de la mer': { tr: 'Isabella’nın deniz kıyısındaki yarım toplu bohem stili', ru: 'Богемный полусобранный образ Изабеллы на берегу моря', de: 'Isabellas Boho-Half-up am Meer' },
   'Glamour hollywoodien d’Olivia pour son mariage en ville': { tr: 'Olivia’nın şehir düğünü için Hollywood ihtişamı', ru: 'Голливудский гламур Оливии для свадьбы в городе', de: 'Olivias Hollywood-Glamour für die Hochzeit in der Stadt' },
+  // ===================== the delivery and charges page ===================
+  'LIVRAISON': { tr: 'TESLİMAT', ru: 'ДОСТАВКА', de: 'LIEFERUNG' },
+  'Tarifs & Frais de Livraison': { tr: 'Fiyatlar ve Teslimat Ücretleri', ru: 'Цены и стоимость доставки', de: 'Preise & Versandkosten' },
+  'Ce que vous payez, et ce qui s’y ajoute selon votre pays.': { tr: 'Ödediğiniz tutar ve ülkenize göre buna eklenenler.', ru: 'Сколько вы платите и что добавляется в зависимости от страны.', de: 'Was Sie zahlen und was je nach Land hinzukommt.' },
+  'Commandes en Tunisie': { tr: 'Tunus içi siparişler', ru: 'Заказы в Тунисе', de: 'Bestellungen in Tunesien' },
+  'Prix indiqué = Prix final': { tr: 'Gösterilen fiyat = Nihai fiyat', ru: 'Указанная цена = окончательная цена', de: 'Angezeigter Preis = Endpreis' },
+  'TVA locale incluse': { tr: 'Yerel KDV dahil', ru: 'Местный НДС включён', de: 'Lokale MwSt. inbegriffen' },
+  'Commandes à l’étranger': { tr: 'Yurt dışı siparişler', ru: 'Заказы за границу', de: 'Bestellungen ins Ausland' },
+  'Prix indiqué + Frais supplémentaires': { tr: 'Gösterilen fiyat + Ek ücretler', ru: 'Указанная цена + дополнительные сборы', de: 'Angezeigter Preis + Zusatzkosten' },
+  'Droits de douane': { tr: 'Gümrük vergileri', ru: 'Таможенные пошлины', de: 'Zollgebühren' },
+  'TVA à l’importation': { tr: 'İthalat KDV’si', ru: 'НДС при импорте', de: 'Einfuhrumsatzsteuer' },
+  'Frais de livraison internationale': { tr: 'Uluslararası kargo ücreti', ru: 'Стоимость международной доставки', de: 'Internationale Versandkosten' },
+  'Une transparence totale pour une expérience sereine': { tr: 'Huzurlu bir deneyim için tam şeffaflık', ru: 'Полная прозрачность ради спокойного опыта', de: 'Volle Transparenz für ein unbeschwertes Erlebnis' },
+  'Livraison en 5 à 10 jours. Les frais à l’étranger sont réglés au transporteur ou à la douane, jamais à nous.': { tr: 'Teslimat 5 ila 10 gün sürer. Yurt dışı ücretleri kargo şirketine veya gümrüğe ödenir, bize değil.', ru: 'Доставка занимает от 5 до 10 дней. Сборы за границей оплачиваются перевозчику или таможне, а не нам.', de: 'Lieferung in 5 bis 10 Tagen. Die Gebühren im Ausland werden an den Versanddienst oder den Zoll gezahlt, nie an uns.' },
+
 };

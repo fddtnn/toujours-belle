@@ -671,4 +671,19 @@ export const DICT_IT: Record<string, string> = {
   'Bonjour, j\'ai bien reçu la commande et je suis très satisfaite. Merci beaucoup pour votre professionnalisme ainsi que pour l\'excellent suivi.': 'Buongiorno, ho ricevuto l’ordine e sono molto soddisfatta. Grazie mille per la professionalità e per l’ottima assistenza.',
   'Franchement, j\'ai adoré la perruque. La qualité est incroyable, elle est douce, naturelle et très facile à coiffer. La couleur est exactement comme sur la photo et elle me va parfaitement. C\'est sûr que je vais commander encore une fois sans hésiter ! Merci pour votre professionnalisme et votre gentillesse.': 'Sinceramente, la parrucca mi è piaciuta moltissimo. La qualità è incredibile: morbida, naturale e facilissima da acconciare. Il colore è esattamente quello della foto e mi sta perfettamente. Ordinerò di sicuro di nuovo, senza esitare! Grazie per la professionalità e la gentilezza.',
   'Honnêtement, j\'ai beaucoup hésité avant de faire cet achat, mais ton écoute, ta patience et tes conseils m\'ont vraiment rassurée. Aujourd\'hui, je viens de recevoir mon topper et je suis sincèrement bluffée par la qualité et la couleur. Le rendu est tellement naturel qu\'on dirait vraiment mes propres cheveux ! Je suis vraiment très contente de mon achat. Merci infiniment.': 'Onestamente ho esitato a lungo prima di comprare, ma il tuo ascolto, la tua pazienza e i tuoi consigli mi hanno davvero rassicurata. Oggi ho ricevuto il mio topper e sono sinceramente colpita dalla qualità e dal colore. Il risultato è così naturale che sembrano i miei capelli! Sono molto contenta dell’acquisto. Grazie infinite.',
+  // ===================== the delivery and charges page ===================
+  'LIVRAISON': 'SPEDIZIONE',
+  'Tarifs & Frais de Livraison': 'Prezzi e spese di spedizione',
+  'Ce que vous payez, et ce qui s’y ajoute selon votre pays.': 'Quello che paghi e ciò che si aggiunge in base al tuo paese.',
+  'Commandes en Tunisie': 'Ordini in Tunisia',
+  'Prix indiqué = Prix final': 'Prezzo indicato = Prezzo finale',
+  'TVA locale incluse': 'IVA locale inclusa',
+  'Commandes à l’étranger': 'Ordini dall’estero',
+  'Prix indiqué + Frais supplémentaires': 'Prezzo indicato + Spese aggiuntive',
+  'Droits de douane': 'Dazi doganali',
+  'TVA à l’importation': 'IVA all’importazione',
+  'Frais de livraison internationale': 'Spese di spedizione internazionale',
+  'Une transparence totale pour une expérience sereine': 'Trasparenza totale per un’esperienza serena',
+  'Livraison en 5 à 10 jours. Les frais à l’étranger sont réglés au transporteur ou à la douane, jamais à nous.': 'Consegna in 5-10 giorni. Le spese all’estero si pagano al corriere o alla dogana, mai a noi.',
+
 };

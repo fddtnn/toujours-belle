@@ -678,4 +678,19 @@ export const DICT_EN: Record<string, string> = {
   '“Cliphair est la seule marque avec laquelle je choisis de travailler, et celle que je recommande en toute confiance à toutes mes mariées pour leur grand jour.”': '“Cliphair is the only brand I choose to work with, and the one I confidently recommend to all my brides for their big day.”',
 
   // ======================= wedding reviews ===============================
+  // ===================== the delivery and charges page ===================
+  'LIVRAISON': 'DELIVERY',
+  'Tarifs & Frais de Livraison': 'Prices & Delivery Charges',
+  'Ce que vous payez, et ce qui s’y ajoute selon votre pays.': 'What you pay, and what is added depending on your country.',
+  'Commandes en Tunisie': 'Orders within Tunisia',
+  'Prix indiqué = Prix final': 'Price shown = Final price',
+  'TVA locale incluse': 'Local VAT included',
+  'Commandes à l’étranger': 'Orders from abroad',
+  'Prix indiqué + Frais supplémentaires': 'Price shown + Additional charges',
+  'Droits de douane': 'Customs duties',
+  'TVA à l’importation': 'Import VAT',
+  'Frais de livraison internationale': 'International shipping charges',
+  'Une transparence totale pour une expérience sereine': 'Complete transparency for a worry-free experience',
+  'Livraison en 5 à 10 jours. Les frais à l’étranger sont réglés au transporteur ou à la douane, jamais à nous.': 'Delivery in 5 to 10 days. Charges abroad are paid to the carrier or to customs, never to us.',
+
 };

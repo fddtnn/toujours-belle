@@ -32,7 +32,7 @@ const searchableItems = [
   { nameFr: 'Perruques', nameAr: 'باروكات', href: '/perruques' },
   { nameFr: 'Tissages', nameAr: 'نسج', href: '#product' },
   { nameFr: 'Clips', nameAr: 'كليبس', href: '#product' },
-  { nameFr: 'Livraison', nameAr: 'التوصيل', href: '#product' },
+  { nameFr: 'Livraison', nameAr: 'التوصيل', href: '/livraison' },
   { nameFr: 'Paiement', nameAr: 'الدفع', href: '#product' },
 ];
 
@@ -299,7 +299,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           <a href="/resultats" onClick={(e) => { e.preventDefault(); scrollToSection('/resultats'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             {tl(lang, { fr: 'Resultats', ar: 'النتائج' })}
           </a>
-          <a href="#product" onClick={(e) => { e.preventDefault(); scrollToSection('#product'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
+          <a href="/livraison" onClick={(e) => { e.preventDefault(); scrollToSection('/livraison'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             {tl(lang, { fr: 'Livraison', ar: 'التوصيل' })}
           </a>
           <a href="/wedding" onClick={(e) => { e.preventDefault(); scrollToSection('/wedding'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
@@ -421,7 +421,7 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
             <a href="/rewards" onClick={(e) => { e.preventDefault(); scrollToSection('/rewards'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>VIP</a>
             <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('#about'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Expert</a>
             <a href="/resultats" onClick={(e) => { e.preventDefault(); scrollToSection('/resultats'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Resultats</a>
-            <a href="#product" onClick={(e) => { e.preventDefault(); scrollToSection('#product'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Livraison</a>
+            <a href="/livraison" onClick={(e) => { e.preventDefault(); scrollToSection('/livraison'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Livraison</a>
             <a href="/wedding" onClick={(e) => { e.preventDefault(); scrollToSection('/wedding'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Mariage</a>
             <a href="/faq" onClick={(e) => { e.preventDefault(); scrollToSection('/faq'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>FAQ</a>
             <a href="#footer" onClick={(e) => { e.preventDefault(); scrollToSection('#footer'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Contact</a>

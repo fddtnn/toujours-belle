@@ -34,6 +34,7 @@ import Haircare from './sections/Haircare';
 import Footer from './sections/Footer';
 import FAQ from './pages/FAQ';
 import Conditions from './pages/Conditions';
+import Livraison from './pages/Livraison';
 import Login from "./pages/Login"
 import LoginModal from './components/LoginModal';
 import NotFound from "./pages/NotFound"
@@ -186,6 +187,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/conditions" element={<Conditions />} />
+        <Route path="/livraison" element={<Livraison />} />
         <Route path="/try-on" element={<VirtualHairTryOn />} />
         <Route path="/rewards" element={<Rewards />} />
         <Route path="/wedding" element={<Wedding />} />

@@ -675,4 +675,19 @@ export const DICT_ES: Record<string, string> = {
   'Bonjour, j\'ai bien reçu la commande et je suis très satisfaite. Merci beaucoup pour votre professionnalisme ainsi que pour l\'excellent suivi.': 'Hola, he recibido el pedido y estoy muy contenta. Muchas gracias por su profesionalidad y por el excelente seguimiento.',
   'Franchement, j\'ai adoré la perruque. La qualité est incroyable, elle est douce, naturelle et très facile à coiffer. La couleur est exactement comme sur la photo et elle me va parfaitement. C\'est sûr que je vais commander encore une fois sans hésiter ! Merci pour votre professionnalisme et votre gentillesse.': 'La verdad es que me encantó la peluca. La calidad es increíble: suave, natural y muy fácil de peinar. El color es exactamente el de la foto y me queda perfecta. ¡Seguro que vuelvo a pedir sin dudarlo! Gracias por su profesionalidad y su amabilidad.',
   'Honnêtement, j\'ai beaucoup hésité avant de faire cet achat, mais ton écoute, ta patience et tes conseils m\'ont vraiment rassurée. Aujourd\'hui, je viens de recevoir mon topper et je suis sincèrement bluffée par la qualité et la couleur. Le rendu est tellement naturel qu\'on dirait vraiment mes propres cheveux ! Je suis vraiment très contente de mon achat. Merci infiniment.': 'Sinceramente, dudé mucho antes de comprar, pero tu atención, tu paciencia y tus consejos me tranquilizaron del todo. Hoy he recibido mi topper y estoy realmente impresionada con la calidad y el color. ¡El resultado es tan natural que parece mi propio pelo! Estoy muy contenta con la compra. Mil gracias.',
+  // ===================== the delivery and charges page ===================
+  'LIVRAISON': 'ENVÍO',
+  'Tarifs & Frais de Livraison': 'Precios y gastos de envío',
+  'Ce que vous payez, et ce qui s’y ajoute selon votre pays.': 'Lo que pagas y lo que se añade según tu país.',
+  'Commandes en Tunisie': 'Pedidos en Túnez',
+  'Prix indiqué = Prix final': 'Precio indicado = Precio final',
+  'TVA locale incluse': 'IVA local incluido',
+  'Commandes à l’étranger': 'Pedidos al extranjero',
+  'Prix indiqué + Frais supplémentaires': 'Precio indicado + Gastos adicionales',
+  'Droits de douane': 'Derechos de aduana',
+  'TVA à l’importation': 'IVA de importación',
+  'Frais de livraison internationale': 'Gastos de envío internacional',
+  'Une transparence totale pour une expérience sereine': 'Transparencia total para una experiencia tranquila',
+  'Livraison en 5 à 10 jours. Les frais à l’étranger sont réglés au transporteur ou à la douane, jamais à nous.': 'Entrega en 5 a 10 días. Los gastos en el extranjero se pagan al transportista o a la aduana, nunca a nosotros.',
+
 };
