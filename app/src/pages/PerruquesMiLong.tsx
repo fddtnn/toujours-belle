@@ -137,16 +137,7 @@ const wigCaps = [
   '2\u00d76 Lace', '6\u00d76 Closure Wig', '7\u00d77 Closure Wig',
   '360\u00b0 Lace', 'Full Lace Wig', 'Silicone M\u00e9dicale', 'Silk M\u00e9dicale', 'Mono M\u00e9dicale',
 ];
-const wigSizes = [
-  '2×3 inches Extra Small',
-  '3×4 inches Small',
-  '4×5 inches Medium',
-  '5×6 inches Large',
-  '6×7 inches Extra Large',
-  '7×8 inches XXL',
-  '8×9 inches Extra Full Coverage',
-  '9×9 inches Maximum Coverage',
-];
+const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
 
 const priceMap: Record<string, number> = {
   '10 pouces': -150, '12 pouces': -100, '14 pouces': -50, '16 pouces': 0, '18 pouces': 80,
@@ -172,7 +163,7 @@ export default function PerruquesMiLong() {
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('13\u00d76 Lace Front Wig');
-  const [selSize, setSelSize] = useState('4×5 inches Medium');
+  const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -228,7 +219,7 @@ export default function PerruquesMiLong() {
     setSelDensity('180%');
     setSelHairType('Ondul\u00e9s');
     setSelCap('13\u00d76 Lace Front Wig');
-    setSelSize('4×5 inches Medium');
+    setSelSize('Standard');
     setQty(1);
   };
 

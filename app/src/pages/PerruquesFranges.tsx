@@ -52,16 +52,7 @@ const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 const wigCaps = [
   'Clip-In', 'Base Mono', 'Base Lace',
 ];
-const wigSizes = [
-  '2×3 inches Extra Small',
-  '3×4 inches Small',
-  '4×5 inches Medium',
-  '5×6 inches Large',
-  '6×7 inches Extra Large',
-  '7×8 inches XXL',
-  '8×9 inches Extra Full Coverage',
-  '9×9 inches Maximum Coverage',
-];
+const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
 
 const priceMap: Record<string, number> = {
   'Courte': -15, 'Classique': 0, 'Longue': 20,
@@ -87,7 +78,7 @@ export default function PerruquesFranges() {
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Clip-In');
-  const [selSize, setSelSize] = useState('4×5 inches Medium');
+  const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [zoom, setZoom] = useState(false);
@@ -143,7 +134,7 @@ export default function PerruquesFranges() {
     setSelDensity('180%');
     setSelHairType('Ondul\u00e9s');
     setSelCap('Clip-In');
-    setSelSize('4×5 inches Medium');
+    setSelSize('Standard');
     setQty(1);
   };
 
