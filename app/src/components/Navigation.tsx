@@ -57,7 +57,7 @@ const cheveuxSubmenu: CheveuxItem[] = [
       { fr: 'Extra Long', ar: 'طويل جداً', href: '/perruques-extra-long' },
     ],
   },
-  { fr: 'Demi-Perruques', ar: 'نصف باروكات', href: '#product' },
+  { fr: 'Demi-Perruques', ar: 'نصف باروكات', href: '/demi-perruques' },
   { fr: 'Topper', ar: 'توبير', href: '/topper' },
   { fr: 'TB Secret Volume', ar: 'TB سيكريت فوليوم', href: '/secret-volume' },
   { fr: 'Rajouts Frontaux', ar: 'إضافات أمامية', href: '/frontaux' },

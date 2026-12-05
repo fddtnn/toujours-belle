@@ -50,6 +50,7 @@ import PerruquesLong from './pages/PerruquesLong';
 import PerruquesExtraLong from './pages/PerruquesExtraLong';
 import PerruquesCarreLong from './pages/PerruquesCarreLong';
 import PerruquesTopper from './pages/PerruquesTopper';
+import PerruquesDemi from './pages/PerruquesDemi';
 import PerruquesFranges from './pages/PerruquesFranges';
 import PerruquesSecretVolume from './pages/PerruquesSecretVolume';
 import PerruquesChignons from './pages/PerruquesChignons';
@@ -197,6 +198,7 @@ export default function App() {
         <Route path="/perruques-extra-long" element={<PerruquesExtraLong />} />
         <Route path="/perruques-carre-long" element={<PerruquesCarreLong />} />
         <Route path="/topper" element={<PerruquesTopper />} />
+        <Route path="/demi-perruques" element={<PerruquesDemi />} />
         <Route path="/franges" element={<PerruquesFranges />} />
         <Route path="/secret-volume" element={<PerruquesSecretVolume />} />
         <Route path="/chignons" element={<PerruquesChignons />} />
