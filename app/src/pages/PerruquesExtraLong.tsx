@@ -8,6 +8,8 @@ import {
   Star, Heart, Minus, Plus, Truck, Shield,
   ChevronRight, Sparkles, Check, Zap, Package, AlertTriangle, ArrowLeft
 } from 'lucide-react';
+import ShadePicker from '../components/ShadePicker';
+import { shadeLabel, type Shade } from '../data/shades';
 import Footer from '../sections/Footer';
 
 /* ═══════════════════════════════════════════
@@ -108,6 +110,7 @@ export default function PerruquesExtraLong() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [note, setNote] = useState('');
+  const [shade, setShade] = useState<Shade | null>(null);
   const [zoom, setZoom] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0.5, y: 0.5 });
   const imgRef = useRef<HTMLDivElement>(null);
@@ -139,6 +142,7 @@ export default function PerruquesExtraLong() {
     /* the note joins the options, so it reaches the cart, the
        checkout and the order mail, and keeps its own line */
     options: [selLength, selDensity, selHairType, selCap, selSize,
+      shade ? `Couleur : ${shadeLabel(shade)}` : '',
       note.trim() ? `Note : ${note.trim()}` : ''].filter(Boolean),
   });
 
@@ -358,21 +362,24 @@ export default function PerruquesExtraLong() {
       {/* Product Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* LEFT \u2014 Image Gallery */}
-          <div className="flex gap-3">
-            <div className="flex flex-col gap-2 flex-shrink-0">
-              {images.map((img, i) => (
-                <button key={i} onClick={() => setMainIdx(i)} className="w-16 h-16 overflow-hidden border-2 transition-all" style={{ borderColor: mainIdx === i ? '#d4a5a5' : '#eee', opacity: mainIdx === i ? 1 : 0.7 }}>
-                  <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
-                </button>
-              ))}
-            </div>
-            <div ref={imgRef} className="relative flex-1 overflow-hidden cursor-crosshair" style={{ minHeight: '400px', maxHeight: '600px' }} onMouseEnter={() => setZoom(true)} onMouseLeave={() => setZoom(false)} onMouseMove={handleMouseMove}>
-              <img src={images[mainIdx].src} alt={images[mainIdx].alt} className="w-full h-full object-contain transition-transform duration-300" style={{ transform: zoom ? `scale(2)` : 'scale(1)', transformOrigin: `${zoomPos.x * 100}% ${zoomPos.y * 100}%` }} loading="lazy" />
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs" style={{ backgroundColor: 'rgba(0,0,0,0.6)', color: 'var(--tb-card)' }}>
-                {mainIdx + 1} / {images.length}
+          <div>
+            {/* LEFT \u2014 Image Gallery */}
+            <div className="flex gap-3">
+              <div className="flex flex-col gap-2 flex-shrink-0">
+                {images.map((img, i) => (
+                  <button key={i} onClick={() => setMainIdx(i)} className="w-16 h-16 overflow-hidden border-2 transition-all" style={{ borderColor: mainIdx === i ? '#d4a5a5' : '#eee', opacity: mainIdx === i ? 1 : 0.7 }}>
+                    <img src={img.src} alt={img.alt} className="w-full h-full object-cover" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+              <div ref={imgRef} className="relative flex-1 overflow-hidden cursor-crosshair" style={{ minHeight: '400px', maxHeight: '600px' }} onMouseEnter={() => setZoom(true)} onMouseLeave={() => setZoom(false)} onMouseMove={handleMouseMove}>
+                <img src={images[mainIdx].src} alt={images[mainIdx].alt} className="w-full h-full object-contain transition-transform duration-300" style={{ transform: zoom ? `scale(2)` : 'scale(1)', transformOrigin: `${zoomPos.x * 100}% ${zoomPos.y * 100}%` }} loading="lazy" />
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-xs" style={{ backgroundColor: 'rgba(0,0,0,0.6)', color: 'var(--tb-card)' }}>
+                  {mainIdx + 1} / {images.length}
+                </div>
               </div>
             </div>
+            <ShadePicker value={shade} onChange={setShade} />
           </div>
 
           {/* RIGHT \u2014 Product Details */}
