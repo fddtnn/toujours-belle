@@ -159,10 +159,12 @@ const wigSizes = [
 const volumePrice: Record<string, number> = {
   'Light Volume': 1500, 'Full Volume': 2000, 'Extra Full Volume': 3000,
 };
+/* The ladder starts at eighteen inches: a hundred there, two hundred
+   at twenty, and a further hundred every two inches after that. */
 const LONG_LENGTHS = ['18 pouces', '20 pouces', '22 pouces', '24 pouces',
   '26 pouces', '28 pouces', '30 pouces'];
 const priceMap: Record<string, number> = Object.fromEntries(
-  LONG_LENGTHS.map((l) => [l, 100]));
+  LONG_LENGTHS.map((l, i) => [l, (i + 1) * 100]));
 const originalMap: Record<string, number> = priceMap;
 const capSupp: Record<string, number> = {
   'French Lace': 100, 'PU Skin': 200, 'Silk + Mono': 200,

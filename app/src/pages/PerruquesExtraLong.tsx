@@ -86,10 +86,12 @@ const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
    adds the same hundred, and the struck-out figure moves with it so the
    saving stays the saving. */
 const priceMap: Record<string, number> = {
-  '24 pouces': 0, '26 pouces': 100, '28 pouces': 100, '30 pouces': 100,
+  '24 pouces': 0, '26 pouces': 100, '28 pouces': 200,
+  '30 pouces': 300,
 };
 const originalMap: Record<string, number> = {
-  '24 pouces': 0, '26 pouces': 100, '28 pouces': 100, '30 pouces': 100,
+  '24 pouces': 0, '26 pouces': 100, '28 pouces': 200,
+  '30 pouces': 300,
 };
 const densitySupp: Record<string, number> = { '220%': 150, '280%': 200 };
 const capSupp: Record<string, number> = {

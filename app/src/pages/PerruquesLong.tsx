@@ -248,12 +248,12 @@ const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
    the same hundred, as the studio set it. Each supplement reaches the
    struck-out figure too, so the saving stays the saving. */
 const priceMap: Record<string, number> = {
-  '20 pouces': 0, '22 pouces': 100, '24 pouces': 100,
-  '26 pouces': 100, '28 pouces': 100, '30 pouces': 100,
+  '20 pouces': 0, '22 pouces': 100, '24 pouces': 200,
+  '26 pouces': 300, '28 pouces': 400, '30 pouces': 500,
 };
 const originalMap: Record<string, number> = {
-  '20 pouces': 0, '22 pouces': 100, '24 pouces': 100,
-  '26 pouces': 100, '28 pouces': 100, '30 pouces': 100,
+  '20 pouces': 0, '22 pouces': 100, '24 pouces': 200,
+  '26 pouces': 300, '28 pouces': 400, '30 pouces': 500,
 };
 const densitySupp: Record<string, number> = { '220%': 150, '280%': 200 };
 const capSupp: Record<string, number> = {
