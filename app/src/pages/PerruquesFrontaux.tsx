@@ -50,7 +50,10 @@ const lengths = ['12 pouces', '14 pouces', '16 pouces', '18 pouces'];
 const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 const wigCaps = ['Lace HD', 'Base Mono', 'Clip-In'];
-const wigSizes = ['Standard', 'Taille S', 'Taille M', 'Taille L', 'Sur Mesure'];
+/* Only two sizes on this page: the one the studio makes by default,
+   and one measured for the customer. The inch grid said nothing a
+   shopper could act on without being measured first. */
+const wigSizes = ['Standard', 'Sur Mesure'];
 
 const priceMap: Record<string, number> = {
   '12 pouces': -60, '14 pouces': -30, '16 pouces': 0, '18 pouces': 60,

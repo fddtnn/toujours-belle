@@ -56,11 +56,10 @@ const wigCaps = [
   'Silk Top', 'Lace Top', 'Mono Top', 'French Lace',
   'PU Skin', 'Silk + Mono', 'Hand-Tied', 'Wefted Base',
 ];
-const wigSizes = [
-  '2×3 inches Extra Small', '3×4 inches Small', '4×5 inches Medium',
-  '5×6 inches Large', '6×7 inches Extra Large', '7×8 inches XXL',
-  '8×9 inches Extra Full Coverage', '9×9 inches Maximum Coverage',
-];
+/* Only two sizes on this page: the one the studio makes by default,
+   and one measured for the customer. The inch grid said nothing a
+   shopper could act on without being measured first. */
+const wigSizes = ['Standard', 'Sur Mesure'];
 
 const priceMap: Record<string, number> = {
   '10 pouces': -60, '12 pouces': -30, '14 pouces': 0, '16 pouces': 50,
@@ -86,7 +85,7 @@ export default function PerruquesTopper() {
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Mono Top');
-  const [selSize, setSelSize] = useState('4×5 inches Medium');
+  const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [note, setNote] = useState('');
