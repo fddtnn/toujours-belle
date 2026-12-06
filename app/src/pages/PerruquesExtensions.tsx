@@ -35,13 +35,13 @@ interface WigProduct {
 }
 
 const products: WigProduct[] = [
-  { id: 'ex001', nameFr: 'Extensions Clip-In Noir & Blond', nameAr: 'إكستنشن كليب أسود وأشقر', image: '/images/perruques/extensions/ex001.jpg', typeFr: 'Extensions — Noir Naturel', typeAr: 'إكستنشن — أسود طبيعي', basePrice: 420, rating: 4.9, reviews: 46, sold: 58, stock: 33, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'ex002', nameFr: 'Extensions Noir Ondulé', nameAr: 'إكستنشن أسود مموج', image: '/images/perruques/extensions/ex002.jpg', typeFr: 'Extensions — Noir Naturel', typeAr: 'إكستنشن — أسود طبيعي', basePrice: 395, rating: 4.8, reviews: 39, sold: 51, stock: 37, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'ex003', nameFr: 'Extensions Brun Clips Renforcés', nameAr: 'إكستنشن بني بمشابك مقواة', image: '/images/perruques/extensions/ex003.jpg', typeFr: 'Extensions — Châtain Foncé', typeAr: 'إكستنشن — كستنائي داكن', basePrice: 405, rating: 4.9, reviews: 43, sold: 54, stock: 35, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
-  { id: 'ex004', nameFr: 'Extensions Dégradé Brun-Blond', nameAr: 'إكستنشن متدرج بني-أشقر', image: '/images/perruques/extensions/ex004.jpg', typeFr: 'Extensions — Highlight', typeAr: 'إكستنشن — هايلايت', basePrice: 430, rating: 4.8, reviews: 37, sold: 47, stock: 30, category: 'highlight', categoryFr: 'Highlight', categoryAr: 'هايلايت' },
-  { id: 'ex005', nameFr: 'Extensions Nuancier Complet', nameAr: 'إكستنشن تشكيلة ألوان كاملة', image: '/images/perruques/extensions/ex005.jpg', typeFr: 'Extensions — Highlight', typeAr: 'إكستنشن — هايلايت', basePrice: 415, rating: 4.7, reviews: 33, sold: 44, stock: 38, category: 'highlight', categoryFr: 'Highlight', categoryAr: 'هايلايت' },
-  { id: 'ex006', nameFr: 'Extensions Blond Ondulé', nameAr: 'إكستنشن أشقر مموج', image: '/images/perruques/extensions/ex006.jpg', typeFr: 'Extensions — Blond', typeAr: 'إكستنشن — أشقر', basePrice: 400, rating: 4.8, reviews: 41, sold: 52, stock: 36, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
-  { id: 'ex007', nameFr: 'Extensions Blond Volume Avant-Après', nameAr: 'إكستنشن أشقر قبل وبعد', image: '/images/perruques/extensions/ex007.jpg', typeFr: 'Extensions — Blond', typeAr: 'إكستنشن — أشقر', basePrice: 440, rating: 4.9, reviews: 48, sold: 61, stock: 28, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'ex001', nameFr: 'Extensions Clip-In Noir & Blond', nameAr: 'إكستنشن كليب أسود وأشقر', image: '/images/perruques/extensions/ex001.jpg', typeFr: 'Extensions — Noir Naturel', typeAr: 'إكستنشن — أسود طبيعي', basePrice: 500, rating: 4.9, reviews: 46, sold: 58, stock: 33, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'ex002', nameFr: 'Extensions Noir Ondulé', nameAr: 'إكستنشن أسود مموج', image: '/images/perruques/extensions/ex002.jpg', typeFr: 'Extensions — Noir Naturel', typeAr: 'إكستنشن — أسود طبيعي', basePrice: 500, rating: 4.8, reviews: 39, sold: 51, stock: 37, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'ex003', nameFr: 'Extensions Brun Clips Renforcés', nameAr: 'إكستنشن بني بمشابك مقواة', image: '/images/perruques/extensions/ex003.jpg', typeFr: 'Extensions — Châtain Foncé', typeAr: 'إكستنشن — كستنائي داكن', basePrice: 500, rating: 4.9, reviews: 43, sold: 54, stock: 35, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
+  { id: 'ex004', nameFr: 'Extensions Dégradé Brun-Blond', nameAr: 'إكستنشن متدرج بني-أشقر', image: '/images/perruques/extensions/ex004.jpg', typeFr: 'Extensions — Highlight', typeAr: 'إكستنشن — هايلايت', basePrice: 500, rating: 4.8, reviews: 37, sold: 47, stock: 30, category: 'highlight', categoryFr: 'Highlight', categoryAr: 'هايلايت' },
+  { id: 'ex005', nameFr: 'Extensions Nuancier Complet', nameAr: 'إكستنشن تشكيلة ألوان كاملة', image: '/images/perruques/extensions/ex005.jpg', typeFr: 'Extensions — Highlight', typeAr: 'إكستنشن — هايلايت', basePrice: 500, rating: 4.7, reviews: 33, sold: 44, stock: 38, category: 'highlight', categoryFr: 'Highlight', categoryAr: 'هايلايت' },
+  { id: 'ex006', nameFr: 'Extensions Blond Ondulé', nameAr: 'إكستنشن أشقر مموج', image: '/images/perruques/extensions/ex006.jpg', typeFr: 'Extensions — Blond', typeAr: 'إكستنشن — أشقر', basePrice: 500, rating: 4.8, reviews: 41, sold: 52, stock: 36, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'ex007', nameFr: 'Extensions Blond Volume Avant-Après', nameAr: 'إكستنشن أشقر قبل وبعد', image: '/images/perruques/extensions/ex007.jpg', typeFr: 'Extensions — Blond', typeAr: 'إكستنشن — أشقر', basePrice: 500, rating: 4.9, reviews: 48, sold: 61, stock: 28, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
 ];
 
 
@@ -50,7 +50,10 @@ const products: WigProduct[] = [
    VARIANT OPTIONS (shared)
    ═══════════════════════════════════════════ */
 
-const lengths = ['16 pouces', '18 pouces', '20 pouces', '22 pouces', '24 pouces'];
+const lengths = [
+  '14 pouces', '16 pouces', '18 pouces', '20 pouces', '22 pouces',
+  '24 pouces', '26 pouces', '28 pouces', '30 pouces',
+];
 const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 /* Every fitting the studio does, not only the three it listed. The
@@ -64,10 +67,21 @@ const wigCaps = ['Clip-In', 'Bande Adh\u00e9sive', 'Keratine', 'Flat Tip',
 const wigSizes = ['Standard'];
 
 const priceMap: Record<string, number> = {
-  '16 pouces': -80, '18 pouces': -40, '20 pouces': 0, '22 pouces': 60, '24 pouces': 140,
+  '14 pouces': 0, '16 pouces': 100, '18 pouces': 200,
+  '20 pouces': 300, '22 pouces': 400, '24 pouces': 500,
+  '26 pouces': 600, '28 pouces': 700, '30 pouces': 800,
 };
 const originalMap: Record<string, number> = {
-  '16 pouces': -180, '18 pouces': -90, '20 pouces': 0, '22 pouces': 140, '24 pouces': 320,
+  '14 pouces': 0, '16 pouces': 100, '18 pouces': 200,
+  '20 pouces': 300, '22 pouces': 400, '24 pouces': 500,
+  '26 pouces': 600, '28 pouces': 700, '30 pouces': 800,
+};
+const densitySupp: Record<string, number> = { '220%': 100, '280%': 100 };
+/* Every fixing beyond the three the studio has always made adds the
+   same hundred. */
+const capSupp: Record<string, number> = {
+  'Flat Tip': 100, 'U-Tip': 100, 'Flip-In': 100, 'Micro Ring': 100,
+  'Nano Ring': 100, 'Hand Tied': 100, 'Halo': 100, 'Quick Clip': 100,
 };
 
 /* ═══════════════════════════════════════════
@@ -83,7 +97,7 @@ export default function PerruquesExtensions() {
   const selectedId = searchParams.get('product');
 
   const [mainIdx, setMainIdx] = useState(0);
-  const [selLength, setSelLength] = useState('Clip-In');
+  const [selLength, setSelLength] = useState('14 pouces');
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Clip-In');
@@ -98,12 +112,13 @@ export default function PerruquesExtensions() {
 
   const selectedProduct = products.find(p => p.id === selectedId);
 
-  const basePrice = selectedProduct?.basePrice || 390;
+  const basePrice = selectedProduct?.basePrice || 500;
   /* a shade that costs more to make carries its supplement into both
      figures, so the discount on the page stays what it says */
-  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0);
-  const original = (basePrice + 240) + (originalMap[selLength] || 0) + (shade?.surcharge || 0);
+  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0) + (densitySupp[selDensity] || 0) + (capSupp[selCap] || 0);
+  const original = (basePrice + 240) + (originalMap[selLength] || 0) + (shade?.surcharge || 0) + (densitySupp[selDensity] || 0) + (capSupp[selCap] || 0);
   const discount = Math.round((1 - price / original) * 100);
+
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
@@ -147,7 +162,7 @@ export default function PerruquesExtensions() {
   const openProduct = (id: string) => {
     setSearchParams({ product: id });
     setMainIdx(0);
-    setSelLength('20 pouces');
+    setSelLength('14 pouces');
     setSelDensity('180%');
     setSelHairType('Ondul\u00e9s');
     setSelCap('Clip-In');
@@ -277,7 +292,7 @@ export default function PerruquesExtensions() {
     { label: tl(lang, { fr: 'Mat\u00e9riau', ar: '\u0627\u0644\u0645\u0627\u062f\u0629' }), value: tl(lang, { fr: '100% Cheveux Humains Remy', ar: '100% \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a' })},
     { label: tl(lang, { fr: 'Type', ar: '\u0627\u0644\u0646\u0648\u0639' }), value: tl(lang, { fr: 'Ondul\u00e9s Glamour', ar: '\u0645\u0645\u0648\u062c \u0623\u0646\u064a\u0642' })},
     { label: tl(lang, { fr: 'Densit\u00e9', ar: '\u0627\u0644\u0643\u062b\u0627\u0641\u0629' }), value: '130% \u2013 280%' },
-    { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '16" \u2013 24"' },
+    { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '14" \u2013 30"' },
     { label: tl(lang, { fr: 'Couleur', ar: '\u0627\u0644\u0644\u0648\u0646' }), value: catLabel },
     { label: tl(lang, { fr: 'Racines', ar: '\u0627\u0644\u062c\u0630\u0648\u0631' }), value: tl(lang, { fr: 'Fondues Naturelles', ar: '\u062c\u0630\u0648\u0631 \u0645\u062a\u062f\u0631\u062c\u0629 \u0637\u0628\u064a\u0639\u064a\u0629' })},
     { label: tl(lang, { fr: 'Fixation', ar: '\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a' }), value: wigCaps.join(' / ') },
@@ -289,12 +304,14 @@ export default function PerruquesExtensions() {
     fr: [
     `Extensions Premium ${name} \u2014 Qualit\u00e9 Haut de Gamme`,
     `Ce jeu d\'extensions de couleur ${catLabel.toLowerCase()} est confectionn\u00e9e avec des cheveux humains Remy de premi\u00e8re qualit\u00e9. Les fibres offrent une douceur soyeuse, une brillance naturelle et un mouvement fluide pour un r\u00e9sultat ultra-r\u00e9aliste.`,
-    `Jeu complet de bandes \u00e0 poser soi-m\u00eame en quelques minutes, sans salon. Longueurs disponibles de 16" \u00e0 24".`,
+    `Jeu complet de bandes \u00e0 poser soi-m\u00eame en quelques minutes, sans salon. Longueurs disponibles de 16" \u00e0 24".`,,
+    `Chez Toujours Belle, d\u00e9couvrez une s\u00e9lection exclusive de cheveux : Raw Hair, Virgin Hair, Remy Hair, Single Donor, European, Brazilian, Russian, Vietnamese, Indian et bien d\u2019autres. Une vari\u00e9t\u00e9 de textures et de qualit\u00e9s pour r\u00e9pondre \u00e0 toutes vos envies.`
   ],
     ar: [
     `\u0625\u0643\u0633\u062a\u0646\u0634\u0646 \u0628\u0631\u064a\u0645\u064a\u0648\u0645 ${name} \u2014 \u062c\u0648\u062f\u0629 \u0639\u0627\u0644\u064a\u0629`,
     `\u0637\u0642\u0645 \u0627\u0644\u0625\u0643\u0633\u062a\u0646\u0634\u0646 \u0627\u0644\u0631\u0627\u0626\u0639 \u0628\u0627\u0644\u0644\u0648\u0646 ${catLabel} \u0645\u0635\u0646\u0648\u0639\u0629 \u0645\u0646 \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a \u0641\u0627\u0626\u0642 \u0627\u0644\u062c\u0648\u062f\u0629. \u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u0644\u064a\u0627\u0641 \u0646\u0639\u0648\u0645\u0629 \u062d\u0631\u064a\u0631\u064a\u0629 \u0648\u0644\u0645\u0639\u0627\u0646 \u0637\u0628\u064a\u0639\u064a \u0648\u062d\u0631\u0643\u0629 \u0633\u0644\u0633\u0629 \u0644\u0646\u062a\u064a\u062c\u0629 \u0641\u0627\u0626\u0642\u0629 \u0627\u0644\u0648\u0627\u0642\u0639\u064a\u0629.`,
-    `\u0637\u0642\u0645 \u0643\u0627\u0645\u0644 \u0645\u0646 \u0627\u0644\u062e\u0635\u0644 \u064a\u064f\u0631\u0643\u064e\u0651\u0628 \u0630\u0627\u062a\u064a\u0627\u064b \u062e\u0644\u0627\u0644 \u062f\u0642\u0627\u0626\u0642 \u0628\u062f\u0648\u0646 \u0635\u0627\u0644\u0648\u0646. \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0645\u0646 16" \u0625\u0644\u0649 24".`,
+    `\u0637\u0642\u0645 \u0643\u0627\u0645\u0644 \u0645\u0646 \u0627\u0644\u062e\u0635\u0644 \u064a\u064f\u0631\u0643\u064e\u0651\u0628 \u0630\u0627\u062a\u064a\u0627\u064b \u062e\u0644\u0627\u0644 \u062f\u0642\u0627\u0626\u0642 \u0628\u062f\u0648\u0646 \u0635\u0627\u0644\u0648\u0646. \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0645\u0646 16" \u0625\u0644\u0649 24".`,,
+    `\u0641\u064a Toujours Belle\u060c \u0627\u0643\u062a\u0634\u0641\u064a \u062a\u0634\u0643\u064a\u0644\u0629 \u062d\u0635\u0631\u064a\u0629 \u0645\u0646 \u0627\u0644\u0634\u0639\u0631: Raw Hair \u0648Virgin Hair \u0648Remy Hair \u0648Single Donor \u0648European \u0648Brazilian \u0648Russian \u0648Vietnamese \u0648Indian \u0648\u063a\u064a\u0631\u0647\u0627 \u0627\u0644\u0643\u062b\u064a\u0631. \u062a\u0646\u0648\u0651\u0639 \u0641\u064a \u0627\u0644\u0645\u0644\u0645\u0633 \u0648\u0627\u0644\u062c\u0648\u062f\u0629 \u064a\u0644\u0628\u0651\u064a \u0643\u0644 \u0631\u063a\u0628\u0627\u062a\u0643.`
   ],
   });
 

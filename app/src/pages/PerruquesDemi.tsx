@@ -165,7 +165,6 @@ const LONG_LENGTHS = ['18 pouces', '20 pouces', '22 pouces', '24 pouces',
   '26 pouces', '28 pouces', '30 pouces'];
 const priceMap: Record<string, number> = Object.fromEntries(
   LONG_LENGTHS.map((l, i) => [l, (i + 1) * 100]));
-const originalMap: Record<string, number> = priceMap;
 const capSupp: Record<string, number> = {
   'French Lace': 100, 'PU Skin': 200, 'Silk + Mono': 200,
   'Hand-Tied': 200, 'Wefted Base': 100,
@@ -209,9 +208,6 @@ export default function PerruquesDemi() {
   const price = volume + extras;
   const original = volume + 180 + extras;
   const discount = Math.round((1 - price / original) * 100);
-  /* what an option costs, written on its own button: the volume shows its
-     own price, the rest show what they add */
-  const supp = (n: number) => (n ? ` +${money(n)}` : '');
 
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
@@ -520,7 +516,7 @@ export default function PerruquesDemi() {
                 <LengthGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}{supp(priceMap[l] || 0)}</button>)}
+                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}</button>)}
               </div>
             </div>
             <div className="mb-4">
@@ -544,7 +540,7 @@ export default function PerruquesDemi() {
                 <CapGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}{supp(capSupp[c] || 0)}</button>)}
+                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}</button>)}
               </div>
             </div>
             <div className="mb-5">

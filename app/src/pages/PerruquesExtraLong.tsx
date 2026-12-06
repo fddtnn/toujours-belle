@@ -134,9 +134,6 @@ export default function PerruquesExtraLong() {
   const price = basePrice + (priceMap[selLength] || 0) + (densitySupp[selDensity] || 0) + (capSupp[selCap] || 0) + (shade?.surcharge || 0);
   const original = (basePrice + 520) + (originalMap[selLength] || 0) + (densitySupp[selDensity] || 0) + (capSupp[selCap] || 0) + (shade?.surcharge || 0);
   const discount = Math.round((1 - price / original) * 100);
-  /* what an option adds, written on its own button; nothing is printed
-     for the options that cost nothing extra */
-  const supp = (n: number) => (n ? ` +${money(n)}` : '');
 
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
@@ -442,7 +439,7 @@ export default function PerruquesExtraLong() {
                 <LengthGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}{supp(priceMap[l] || 0)}</button>)}
+                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}</button>)}
               </div>
             </div>
             <div className="mb-4">
@@ -451,7 +448,7 @@ export default function PerruquesExtraLong() {
                 <VolumeGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}{supp(densitySupp[d] || 0)}</button>)}
+                {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}</button>)}
               </div>
             </div>
             <div className="mb-4">
@@ -466,7 +463,7 @@ export default function PerruquesExtraLong() {
                 <CapGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}{supp(capSupp[c] || 0)}</button>)}
+                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}</button>)}
               </div>
             </div>
             <div className="mb-5">

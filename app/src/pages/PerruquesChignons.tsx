@@ -54,10 +54,10 @@ const wigCaps = ['\u00c9lastique', 'Pince', 'Peigne'];
 const wigSizes = ['Standard'];
 
 const priceMap: Record<string, number> = {
-  'Petit': -20, 'Moyen': 0, 'Large': 25,
+  'Petit': 0, 'Moyen': 20, 'Large': 50,
 };
 const originalMap: Record<string, number> = {
-  'Petit': -50, 'Moyen': 0, 'Large': 60,
+  'Petit': 0, 'Moyen': 20, 'Large': 50,
 };
 
 /* ═══════════════════════════════════════════
@@ -73,7 +73,7 @@ export default function PerruquesChignons() {
   const selectedId = searchParams.get('product');
 
   const [mainIdx, setMainIdx] = useState(0);
-  const [selLength, setSelLength] = useState('Moyen');
+  const [selLength, setSelLength] = useState('Petit');
   const [selDensity, setSelDensity] = useState('Moyen');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9');
   const [selCap, setSelCap] = useState('\u00c9lastique');
@@ -88,12 +88,13 @@ export default function PerruquesChignons() {
 
   const selectedProduct = products.find(p => p.id === selectedId);
 
-  const basePrice = selectedProduct?.basePrice || 110;
+  const basePrice = selectedProduct?.basePrice || 300;
   /* a shade that costs more to make carries its supplement into both
      figures, so the discount on the page stays what it says */
   const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0);
   const original = (basePrice + 70) + (originalMap[selLength] || 0) + (shade?.surcharge || 0);
   const discount = Math.round((1 - price / original) * 100);
+
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
@@ -137,7 +138,7 @@ export default function PerruquesChignons() {
   const openProduct = (id: string) => {
     setSearchParams({ product: id });
     setMainIdx(0);
-    setSelLength('Moyen');
+    setSelLength('Petit');
     setSelDensity('Moyen');
     setSelHairType('Ondul\u00e9');
     setSelCap('\u00c9lastique');
@@ -279,12 +280,14 @@ export default function PerruquesChignons() {
     fr: [
     `Pi\u00e8ce Coiff\u00e9e Premium ${name} \u2014 Qualit\u00e9 Haut de Gamme`,
     `Cette pièce coiffée de couleur ${catLabel.toLowerCase()} est confectionn\u00e9e avec des cheveux humains Remy de premi\u00e8re qualit\u00e9. Les fibres offrent une douceur soyeuse, une brillance naturelle et un mouvement fluide pour un r\u00e9sultat ultra-r\u00e9aliste.`,
-    `Se fixe en quelques secondes sur un chignon ou une queue, sans pince ni colle. Volume l\u00e9ger \u00e0 dense, trois tailles disponibles, toutes teintes.`,
+    `Se fixe en quelques secondes sur un chignon ou une queue, sans pince ni colle. Volume l\u00e9ger \u00e0 dense, trois tailles disponibles, toutes teintes.`,,
+    `Chez Toujours Belle, d\u00e9couvrez une s\u00e9lection exclusive de cheveux : Raw Hair, Virgin Hair, Remy Hair, Single Donor, European, Brazilian, Russian, Vietnamese, Indian et bien d\u2019autres. Une vari\u00e9t\u00e9 de textures et de qualit\u00e9s pour r\u00e9pondre \u00e0 toutes vos envies.`
   ],
     ar: [
     `\u0642\u0637\u0639\u0629 \u0634\u0639\u0631 \u0628\u0631\u064a\u0645\u064a\u0648\u0645 ${name} \u2014 \u062c\u0648\u062f\u0629 \u0639\u0627\u0644\u064a\u0629`,
     `\u0647\u0630\u0647 \u0627\u0644\u0642\u0637\u0639\u0629 \u0627\u0644\u0631\u0627\u0626\u0639\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 ${catLabel} \u0645\u0635\u0646\u0648\u0639\u0629 \u0645\u0646 \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a \u0641\u0627\u0626\u0642 \u0627\u0644\u062c\u0648\u062f\u0629. \u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u0644\u064a\u0627\u0641 \u0646\u0639\u0648\u0645\u0629 \u062d\u0631\u064a\u0631\u064a\u0629 \u0648\u0644\u0645\u0639\u0627\u0646 \u0637\u0628\u064a\u0639\u064a \u0648\u062d\u0631\u0643\u0629 \u0633\u0644\u0633\u0629 \u0644\u0646\u062a\u064a\u062c\u0629 \u0641\u0627\u0626\u0642\u0629 \u0627\u0644\u0648\u0627\u0642\u0639\u064a\u0629.`,
-    `\u062a\u064f\u062b\u0628\u064e\u0651\u062a \u062e\u0644\u0627\u0644 \u062b\u0648\u0627\u0646\u064d \u0639\u0644\u0649 \u0627\u0644\u0643\u0639\u0643\u0629 \u0623\u0648 \u0630\u064a\u0644 \u0627\u0644\u062d\u0635\u0627\u0646 \u0628\u062f\u0648\u0646 \u0645\u0634\u0627\u0628\u0643 \u0623\u0648 \u0644\u0627\u0635\u0642. \u0643\u062b\u0627\u0641\u0629 \u0645\u0646 \u062e\u0641\u064a\u0641\u0629 \u0625\u0644\u0649 \u0643\u062b\u064a\u0641\u0629\u060c \u0648\u062b\u0644\u0627\u062b\u0629 \u0623\u062d\u062c\u0627\u0645 \u0645\u062a\u0648\u0641\u0631\u0629 \u0628\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`,
+    `\u062a\u064f\u062b\u0628\u064e\u0651\u062a \u062e\u0644\u0627\u0644 \u062b\u0648\u0627\u0646\u064d \u0639\u0644\u0649 \u0627\u0644\u0643\u0639\u0643\u0629 \u0623\u0648 \u0630\u064a\u0644 \u0627\u0644\u062d\u0635\u0627\u0646 \u0628\u062f\u0648\u0646 \u0645\u0634\u0627\u0628\u0643 \u0623\u0648 \u0644\u0627\u0635\u0642. \u0643\u062b\u0627\u0641\u0629 \u0645\u0646 \u062e\u0641\u064a\u0641\u0629 \u0625\u0644\u0649 \u0643\u062b\u064a\u0641\u0629\u060c \u0648\u062b\u0644\u0627\u062b\u0629 \u0623\u062d\u062c\u0627\u0645 \u0645\u062a\u0648\u0641\u0631\u0629 \u0628\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`,,
+    `\u0641\u064a Toujours Belle\u060c \u0627\u0643\u062a\u0634\u0641\u064a \u062a\u0634\u0643\u064a\u0644\u0629 \u062d\u0635\u0631\u064a\u0629 \u0645\u0646 \u0627\u0644\u0634\u0639\u0631: Raw Hair \u0648Virgin Hair \u0648Remy Hair \u0648Single Donor \u0648European \u0648Brazilian \u0648Russian \u0648Vietnamese \u0648Indian \u0648\u063a\u064a\u0631\u0647\u0627 \u0627\u0644\u0643\u062b\u064a\u0631. \u062a\u0646\u0648\u0651\u0639 \u0641\u064a \u0627\u0644\u0645\u0644\u0645\u0633 \u0648\u0627\u0644\u062c\u0648\u062f\u0629 \u064a\u0644\u0628\u0651\u064a \u0643\u0644 \u0631\u063a\u0628\u0627\u062a\u0643.`
   ],
   });
 
