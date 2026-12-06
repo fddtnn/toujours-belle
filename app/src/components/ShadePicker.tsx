@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { useLanguage, tl } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import { shadeCategories, shadeLabel, type Shade } from '../data/shades';
 
 /* The whole colour chart, under the product's photos. The customer opens a
@@ -17,7 +18,13 @@ interface Props {
 
 export default function ShadePicker({ value, onChange }: Props) {
   const { lang, isRTL } = useLanguage();
+  const { price: money } = useCurrency();
   const [openCat, setOpenCat] = useState(shadeCategories[1].id);
+
+  /* Some shades cost the salon more to make, so they carry a supplement.
+     It is written on the swatch before she picks, not sprung on her at
+     the till. */
+  const supp = (s: Shade) => (s.surcharge ? `+${money(s.surcharge)}` : '');
 
   const current = shadeCategories.find((c) => c.id === openCat) || shadeCategories[0];
 
@@ -67,7 +74,7 @@ export default function ShadePicker({ value, onChange }: Props) {
       {/* what is currently chosen, in words */}
       <p className="text-sm mb-4" style={{ color: value ? 'var(--tb-tint-text)' : '#888' }}>
         {value
-          ? `${tl(lang, { fr: value.nameFr, ar: value.nameAr })}${value.code && value.code !== '—' ? ` (${value.code})` : ''}`
+          ? `${tl(lang, { fr: value.nameFr, ar: value.nameAr })}${value.code && value.code !== '—' ? ` (${value.code})` : ''}${value.surcharge ? `  ${supp(value)}` : ''}`
           : none}
       </p>
 
@@ -133,6 +140,11 @@ export default function ShadePicker({ value, onChange }: Props) {
                 {s.code && s.code !== '—' ? (
                   <p className="text-[11px] leading-tight" style={{ color: '#888', margin: 0 }}>
                     {s.code}
+                  </p>
+                ) : null}
+                {s.surcharge ? (
+                  <p className="text-[11px] leading-tight" style={{ color: '#d4a5a5', margin: 0, fontWeight: 500 }}>
+                    {supp(s)}
                   </p>
                 ) : null}
               </div>

@@ -8,6 +8,8 @@ export interface Shade {
   code: string;
   hex: string;
   image?: string;
+  /* what this shade adds to a wig's price, in dinars; absent means nothing */
+  surcharge?: number;
 }
 
 export interface Category {
@@ -38,11 +40,11 @@ export const shadeCategories: Category[] = [
       { nameFr: 'Brun Très Foncé', nameAr: 'بني غامق جداً', code: '#2', hex: '#1c1209', image: '/images/brun-2.jpg' },
       { nameFr: 'Brun Foncé', nameAr: 'بني غامق', code: '#3', hex: '#2d1a0e', image: '/images/brun-3.jpg' },
       { nameFr: 'Brun Moyen', nameAr: 'بني متوسط', code: '#4', hex: '#4a2d17', image: '/images/brun-4.jpg' },
-      { nameFr: 'Brun Toffee', nameAr: 'بني توفي', code: '#5', hex: '#5c3a1e', image: '/images/brun-5.jpg' },
+      { nameFr: 'Brun Toffee', nameAr: 'بني توفي', code: '#5', hex: '#5c3a1e', image: '/images/brun-5.jpg', surcharge: 100 },
       { nameFr: 'Brun Clair', nameAr: 'بني فاتح', code: '#6', hex: '#6b4423', image: '/images/brun-6.jpg' },
       { nameFr: 'Brun Souris', nameAr: 'بني رمادي', code: '#6B', hex: '#7a6b5d', image: '/images/brun-6b.jpg' },
-      { nameFr: 'Brun Cendré Moyen', nameAr: 'بني رمادي متوسط', code: '#8', hex: '#8a7b6b', image: '/images/brun-8.jpg' },
-      { nameFr: 'Brun Cendré', nameAr: 'بني رمادي فاتح', code: '#9', hex: '#9a8b7b', image: '/images/brun-9.jpg' },
+      { nameFr: 'Brun Cendré Moyen', nameAr: 'بني رمادي متوسط', code: '#8', hex: '#8a7b6b', image: '/images/brun-8.jpg', surcharge: 100 },
+      { nameFr: 'Brun Cendré', nameAr: 'بني رمادي فاتح', code: '#9', hex: '#9a8b7b', image: '/images/brun-9.jpg', surcharge: 100 },
     ],
   },
   {
@@ -71,8 +73,8 @@ export const shadeCategories: Category[] = [
     labelAr: 'هايلايت',
     image: '/images/cat-meches.jpg',
     shades: [
-      { nameFr: 'Cappuccino Glacé', nameAr: 'كابتشينو مثلج', code: '#14/22', hex: '#c4a882', image: '/images/mc-1.jpg' },
-      { nameFr: 'Bronde Chêne', nameAr: 'بروند بلوطي', code: '#6/18', hex: '#8a6d4b', image: '/images/mc-2.jpg' },
+      { nameFr: 'Cappuccino Glacé', nameAr: 'كابتشينو مثلج', code: '#14/22', hex: '#c4a882', image: '/images/mc-1.jpg', surcharge: 100 },
+      { nameFr: 'Bronde Chêne', nameAr: 'بروند بلوطي', code: '#6/18', hex: '#8a6d4b', image: '/images/mc-2.jpg', surcharge: 100 },
       { nameFr: 'Blondey Biscuit', nameAr: 'بلوندي بسكويت', code: '#18/613', hex: '#c8b898', image: '/images/mc-3.jpg' },
       { nameFr: 'Blonde Moi', nameAr: 'بلوند مي', code: '#60/SS', hex: '#eae0d0', image: '/images/mc-4.jpg' },
       { nameFr: 'Pêches & Crème', nameAr: 'خوخ وكريم', code: '#27/613', hex: '#e0c8a8', image: '/images/mc-5.jpg' },
@@ -82,7 +84,7 @@ export const shadeCategories: Category[] = [
       { nameFr: 'Espresso Fondu', nameAr: 'إسبريسو', code: '#2/4/6', hex: '#4a3525', image: '/images/mc-9.jpg' },
       { nameFr: 'Cookies & Cream', nameAr: 'كوكيز وكريم', code: '#4/613', hex: '#9a8a7a', image: '/images/mc-10.jpg' },
       { nameFr: 'Bronde Châtain', nameAr: 'بروند كستنائي', code: '#6/613', hex: '#9a7d5c', image: '/images/mc-11.jpg' },
-      { nameFr: 'Blond Sale', nameAr: 'أشقر مائل', code: '#9/613', hex: '#b8a898', image: '/images/mc-12.jpg' },
+      { nameFr: 'Blond Sale', nameAr: 'أشقر مائل', code: '#9/613', hex: '#b8a898', image: '/images/mc-12.jpg', surcharge: 100 },
       { nameFr: 'Miel Chocolat', nameAr: 'شوكولا عسلي', code: '#4/27', hex: '#9a7038', image: '/images/mc-13.jpg' },
       { nameFr: 'Bronde Noisette', nameAr: 'بروند بندقي', code: '#6/27', hex: '#9a7038', image: '/images/mc-14.jpg' },
       { nameFr: 'Brownie Cannelle', nameAr: 'براوني قرفة', code: '#4/30', hex: '#7a5030', image: '/images/mc-15.jpg' },
@@ -115,18 +117,18 @@ export const shadeCategories: Category[] = [
     labelAr: 'بالاياج',
     image: '/images/cat-balayages.jpg',
     shades: [
-      { nameFr: 'Balayage Espresso', nameAr: 'بالاياج إسبريسو', code: '#2/4', hex: '#2d1a0e', image: '/images/ba-1.jpg' },
-      { nameFr: 'Balayage Châtain Miel', nameAr: 'بالاياج كستنائي عسلي', code: '#4/16', hex: '#7a5a30', image: '/images/ba-2.jpg' },
-      { nameFr: 'Balayage Bronze', nameAr: 'بالاياج برونزي', code: '#6/14', hex: '#8a7038', image: '/images/ba-3.jpg' },
-      { nameFr: 'Balayage Bronde', nameAr: 'بالاياج بروند', code: '#6/18', hex: '#9a7d5c', image: '/images/ba-4.jpg' },
-      { nameFr: 'Balayage Biscuit', nameAr: 'بالاياج بسكويت', code: '#18/613', hex: '#c8b898', image: '/images/ba-5.jpg' },
-      { nameFr: 'Balayage Cannelle', nameAr: 'بالاياج قرفة', code: '#4/27', hex: '#9a7038', image: '/images/ba-6.jpg' },
-      { nameFr: 'Balayage Cendré Noir', nameAr: 'بالاياج رمادي أسود', code: '#1B/8', hex: '#4a3a2a', image: '/images/ba-7.jpg' },
-      { nameFr: 'Balayage Argent', nameAr: 'بالاياج فضي', code: '#8/Silver', hex: '#9a9a9a', image: '/images/ba-8.jpg' },
-      { nameFr: 'Ash Bronde Balayage', nameAr: 'آش بروند بالاياج', code: '#AB', hex: '#8a7a6a', image: '/images/ba-ash.jpg' },
-      { nameFr: 'Espresso Melt', nameAr: 'إسبريسو ميلت', code: '#EM', hex: '#3a2a1a', image: '/images/ba-esspresso.jpg' },
-      { nameFr: 'Natural Mocha Melt', nameAr: 'موكا طبيعي ميلت', code: '#NM', hex: '#6a5040', image: '/images/ba-mocha.jpg' },
-      { nameFr: 'Toasted Chestnut Melt', nameAr: 'كستناء محمص ميلت', code: '#TC', hex: '#7a5a40', image: '/images/ba-chestnut.jpg' },
+      { nameFr: 'Balayage Espresso', nameAr: 'بالاياج إسبريسو', code: '#2/4', hex: '#2d1a0e', image: '/images/ba-1.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Châtain Miel', nameAr: 'بالاياج كستنائي عسلي', code: '#4/16', hex: '#7a5a30', image: '/images/ba-2.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Bronze', nameAr: 'بالاياج برونزي', code: '#6/14', hex: '#8a7038', image: '/images/ba-3.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Bronde', nameAr: 'بالاياج بروند', code: '#6/18', hex: '#9a7d5c', image: '/images/ba-4.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Biscuit', nameAr: 'بالاياج بسكويت', code: '#18/613', hex: '#c8b898', image: '/images/ba-5.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Cannelle', nameAr: 'بالاياج قرفة', code: '#4/27', hex: '#9a7038', image: '/images/ba-6.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Cendré Noir', nameAr: 'بالاياج رمادي أسود', code: '#1B/8', hex: '#4a3a2a', image: '/images/ba-7.jpg', surcharge: 100 },
+      { nameFr: 'Balayage Argent', nameAr: 'بالاياج فضي', code: '#8/Silver', hex: '#9a9a9a', image: '/images/ba-8.jpg', surcharge: 100 },
+      { nameFr: 'Ash Bronde Balayage', nameAr: 'آش بروند بالاياج', code: '#AB', hex: '#8a7a6a', image: '/images/ba-ash.jpg', surcharge: 100 },
+      { nameFr: 'Espresso Melt', nameAr: 'إسبريسو ميلت', code: '#EM', hex: '#3a2a1a', image: '/images/ba-esspresso.jpg', surcharge: 100 },
+      { nameFr: 'Natural Mocha Melt', nameAr: 'موكا طبيعي ميلت', code: '#NM', hex: '#6a5040', image: '/images/ba-mocha.jpg', surcharge: 100 },
+      { nameFr: 'Toasted Chestnut Melt', nameAr: 'كستناء محمص ميلت', code: '#TC', hex: '#7a5a40', image: '/images/ba-chestnut.jpg', surcharge: 100 },
     ],
   },
   {
@@ -135,10 +137,10 @@ export const shadeCategories: Category[] = [
     labelAr: 'أومبري',
     image: '/images/cat-ombre.jpg',
     shades: [
-      { nameFr: 'Ombré Chocolat Miel', nameAr: 'أومبري شوكولا عسلي', code: '#2/27', hex: '#5a3a20', image: '/images/om-1.jpg' },
-      { nameFr: 'Ombré Toffee Miel', nameAr: 'أومبري توفي عسلي', code: '#4/27', hex: '#7a5a30', image: '/images/om-2.jpg' },
-      { nameFr: 'Ombré Espresso Miel', nameAr: 'أومبري إسبريسو عسلي', code: '#2/14', hex: '#4a3525', image: '/images/om-3.jpg' },
-      { nameFr: 'Ombré Argent Noir', nameAr: 'أومبري فضي أسود', code: '#1B/Silver', hex: '#5a5a5a', image: '/images/om-4.jpg' },
+      { nameFr: 'Ombré Chocolat Miel', nameAr: 'أومبري شوكولا عسلي', code: '#2/27', hex: '#5a3a20', image: '/images/om-1.jpg', surcharge: 100 },
+      { nameFr: 'Ombré Toffee Miel', nameAr: 'أومبري توفي عسلي', code: '#4/27', hex: '#7a5a30', image: '/images/om-2.jpg', surcharge: 100 },
+      { nameFr: 'Ombré Espresso Miel', nameAr: 'أومبري إسبريسو عسلي', code: '#2/14', hex: '#4a3525', image: '/images/om-3.jpg', surcharge: 100 },
+      { nameFr: 'Ombré Argent Noir', nameAr: 'أومبري فضي أسود', code: '#1B/Silver', hex: '#5a5a5a', image: '/images/om-4.jpg', surcharge: 100 },
     ],
   },
   {

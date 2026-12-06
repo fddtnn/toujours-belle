@@ -91,8 +91,10 @@ export default function PerruquesFrontaux() {
   const selectedProduct = products.find(p => p.id === selectedId);
 
   const basePrice = selectedProduct?.basePrice || 360;
-  const price = basePrice + (priceMap[selLength] || 0);
-  const original = (basePrice + 220) + (originalMap[selLength] || 0);
+  /* a shade that costs more to make carries its supplement into both
+     figures, so the discount on the page stays what it says */
+  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0);
+  const original = (basePrice + 220) + (originalMap[selLength] || 0) + (shade?.surcharge || 0);
   const discount = Math.round((1 - price / original) * 100);
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);

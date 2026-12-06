@@ -101,7 +101,9 @@ export default function PerruquesGarcon() {
   const selectedProduct = products.find(p => p.id === selectedId);
 
   const basePrice = selectedProduct?.basePrice || 1800;
-  const price = basePrice + (lengthSupp[selLength] || 0) + (capSupp[selCap] || 0);
+  /* a shade that costs more to make carries its supplement into both
+     figures, so the discount on the page stays what it says */
+  const price = basePrice + (lengthSupp[selLength] || 0) + (capSupp[selCap] || 0) + (shade?.surcharge || 0);
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
