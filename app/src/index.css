@@ -560,3 +560,28 @@ canvas,
     font-size: 14px;
   }
 }
+
+/* The capture veil.
+   The page goes black the moment a capture tool takes the focus or hides
+   it - Windows' Win+Shift+S, the macOS capture overlay, a phone's share or
+   app switcher, a tab change - and comes back the instant it is looked at
+   again. A screenshot taken through any of those shows black. A screenshot
+   taken while the page is plainly in front cannot be stopped by any page. */
+html.tb-capture body {
+  visibility: hidden !important;
+}
+
+html.tb-capture::after {
+  content: 'Toujours Belle';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #000;
+  color: #3a3a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
