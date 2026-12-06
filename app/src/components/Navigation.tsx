@@ -30,10 +30,10 @@ const searchableItems = [
   { nameFr: 'E-Gift Cards', nameAr: 'بطاقات الهدايا', href: '/e-gift-cards' },
   { nameFr: 'Extensions', nameAr: 'إضافات', href: '/extensions' },
   { nameFr: 'Perruques', nameAr: 'باروكات', href: '/perruques' },
-  { nameFr: 'Tissages', nameAr: 'نسج', href: '#product' },
-  { nameFr: 'Clips', nameAr: 'كليبس', href: '#product' },
+  { nameFr: 'Tissages', nameAr: 'نسج', href: '/perruques' },
+  { nameFr: 'Clips', nameAr: 'كليبس', href: '/perruques' },
   { nameFr: 'Livraison', nameAr: 'التوصيل', href: '/livraison' },
-  { nameFr: 'Paiement', nameAr: 'الدفع', href: '#product' },
+  { nameFr: 'Paiement', nameAr: 'الدفع', href: '/perruques' },
 ];
 
 interface CheveuxItem {

@@ -27,7 +27,7 @@ import PromoBanner from './components/PromoBanner';
 import ColorSelection from './sections/ColorSelection';
 import About from './sections/About';
 import SalonVideo from './sections/SalonVideo';
-import ProductSection from './sections/ProductSection';
+import DeliveryTerms from './sections/DeliveryTerms';
 import TrustStrip from './components/TrustStrip';
 import Testimonials from './sections/Testimonials';
 import Haircare from './sections/Haircare';
@@ -64,25 +64,15 @@ import ImageGuard from './components/ImageGuard';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* The four hair types the home page sells by, in both languages. They are in
-   the shared dictionary, so tl fills in the other six from the French. */
-const HAIR_TYPE_NAMES: Record<string, { fr: string; ar: string }> = {
-  straight: { fr: 'Lisses', ar: 'الناعم' },
-  wavy: { fr: 'Ondulés', ar: 'المموج' },
-  curly: { fr: 'Bouclés', ar: 'المجعد' },
-  kinky: { fr: 'Crépus', ar: 'الأفرو' },
-};
-
 function HomePage() {
   /* The cart is shared with every other route now, so the home page only
      reads it. */
-  const { add, count: cartCount, open: openCart } = useCart();
+  const { count: cartCount, open: openCart } = useCart();
   const { openLogin, mode } = useAccount();
   const navigate = useNavigate();
   /* Signed in - even as a guest - the person icon is no longer a way in; it
      is the way to her points. */
   const handleAccount = () => (mode === 'none' ? openLogin() : navigate('/rewards'));
-  const [productType, setProductType] = useState<string | undefined>(undefined);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -96,44 +86,9 @@ function HomePage() {
     return () => { lenis.destroy(); lenisRef.current = null; };
   }, []);
 
-  /* ProductSection describes a wig by hair type, colour and length; the cart
-     wants a name, a picture and a unit price. This translates between them. */
-  const handleAddToCart = useCallback((item: {
-    type: string; color: string; length: string; quantity: number; price: number;
-  }) => {
-    const n = HAIR_TYPE_NAMES[item.type] || { fr: item.type, ar: item.type };
-    add({
-      id: `home-${item.type}`,
-      nameFr: `Cheveux ${n.fr}`,
-      nameAr: `شعر ${n.ar}`,
-      unitPrice: item.quantity > 0 ? item.price / item.quantity : item.price,
-      qty: item.quantity,
-      options: [item.color, item.length],
-    });
-    openCart();
-  }, [add, openCart]);
-  /* Scrolling to #product lands about a screen short on the first try: the
-     sections in between grow as their reveal animations run and their images
-     load, so the position measured when the scroll starts is already stale by
-     the time it arrives. A correcting second pass fixes it up. */
-  const scrollToProduct = useCallback(() => {
-    const go = () => {
-      const target = document.querySelector('#product') as HTMLElement | null;
-      if (!target) return;
-      if (lenisRef.current) lenisRef.current.scrollTo(target, { offset: -20 });
-      else target.scrollIntoView({ behavior: 'smooth' });
-    };
-    go();
-    setTimeout(() => {
-      const target = document.querySelector('#product');
-      if (target && Math.abs(target.getBoundingClientRect().top) > 60) go();
-    }, 1200);
-  }, []);
-
-  const handleSelectType = useCallback((type: string) => {
-    setProductType(type);
-    setTimeout(scrollToProduct, 100);
-  }, [scrollToProduct]);
+  /* The home page's panels used to scroll to a demo product block further
+     down; they now open the catalogue, which is where the real wigs are. */
+  const goToCatalogue = useCallback(() => navigate('/perruques'), [navigate]);
 
   return (
     <>
@@ -144,14 +99,14 @@ function HomePage() {
 
       <main>
         <Hero />
-        <FeaturedProducts onSelectType={handleSelectType} />
-        <HairTypes onSelectType={handleSelectType} />
+        <FeaturedProducts onSelectType={goToCatalogue} />
+        <HairTypes onSelectType={goToCatalogue} />
         <PromoBanner />
         <ColorSelection />
         <TrustStrip />
         <About />
         <SalonVideo />
-        <ProductSection onAddToCart={handleAddToCart} initialType={productType} />
+        <DeliveryTerms />
         <Testimonials />
         <Haircare />
         <Footer />

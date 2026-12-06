@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 
@@ -9,6 +10,7 @@ import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
    touched until the visitor presses play. It also pauses itself when scrolled
    out of view rather than running in a hidden tab. */
 export default function SalonVideo() {
+  const navigate = useNavigate();
   const { t, isRTL } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -110,10 +112,10 @@ export default function SalonVideo() {
           </p>
 
           <a
-            href="#product"
+            href="/perruques"
             onClick={(e) => {
               e.preventDefault();
-              document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' });
+              navigate('/perruques');
             }}
             className="inline-block transition-colors duration-300"
             style={{

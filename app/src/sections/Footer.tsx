@@ -112,7 +112,7 @@ export default function Footer() {
                   { fr: 'Cheveux Boucles - frange', ar: 'شعر مموج', href: '#hair-types' },
                   { fr: 'Cheveux Crepus - Rajout frontale', ar: 'شعر مجعد', href: '#hair-types' },
                   { fr: 'Cheveux Ondulé - perruque', ar: 'شعر أفرو', href: '#hair-types' },
-                  { fr: 'Tous les Produits', ar: 'جميع المنتجات', href: '#product' },
+                  { fr: 'Tous les Produits', ar: 'جميع المنتجات', href: '/perruques' },
                 ].map((link) => (
                   <li key={link.fr}>
                     <a href={link.href} onClick={(e) => { e.preventDefault(); document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' }); }} className="hover:text-[#d4a5a5] transition-colors" style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', textDecoration: 'none' }}>

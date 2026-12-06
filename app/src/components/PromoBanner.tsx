@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function PromoBanner() {
+  const navigate = useNavigate();
   const { t, isRTL } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -35,8 +37,8 @@ export default function PromoBanner() {
             {t({ fr: 'avec le code', ar: 'مع الكود' })} <strong style={{ fontWeight: 600 }}>BIENVENUE15</strong>
           </p>
           <a
-            href="#product"
-            onClick={(e) => { e.preventDefault(); document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' }); }}
+            href="/perruques"
+            onClick={(e) => { e.preventDefault(); navigate('/perruques'); }}
             className="whitespace-nowrap"
             style={{
               padding: 'clamp(8px, 1.5vw, 14px) clamp(16px, 3vw, 36px)',

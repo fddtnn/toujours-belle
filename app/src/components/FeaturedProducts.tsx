@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import gsap from 'gsap';
@@ -23,6 +24,7 @@ interface FeaturedProductsProps {
 }
 
 export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps) {
+  const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { price: money } = useCurrency();
   const sectionRef = useRef<HTMLElement>(null);
@@ -79,7 +81,7 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
         </div>
 
         <div className="text-center mt-8">
-          <a href="#product" onClick={(e) => { e.preventDefault(); document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' }); }} className="inline-flex items-center gap-2 group" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tb-text)', textDecoration: 'none' }}>
+          <a href="/perruques" onClick={(e) => { e.preventDefault(); navigate('/perruques'); }} className="inline-flex items-center gap-2 group" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tb-text)', textDecoration: 'none' }}>
             {t({ fr: 'Voir Tout', ar: 'عرض الكل' })}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>

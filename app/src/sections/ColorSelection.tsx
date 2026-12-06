@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { shadeCategories as categories } from '../data/shades';
 import gsap from 'gsap';
@@ -15,6 +16,7 @@ interface ColorSelectionProps {
 }
 
 export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
+  const navigate = useNavigate();
   const { lang, isRTL } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -131,7 +133,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
 
   const handleShadeClick = (shadeCode: string) => {
     if (onShadeSelect) onShadeSelect(shadeCode);
-    document.querySelector('#product')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/perruques');
   };
 
   return (
