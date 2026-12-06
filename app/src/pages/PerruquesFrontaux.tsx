@@ -35,9 +35,9 @@ interface WigProduct {
 }
 
 const products: WigProduct[] = [
-  { id: 'rf001', nameFr: 'Rajout Frontal Noir Lisse', nameAr: 'إضافة أمامية سوداء ناعمة', image: '/images/perruques/frontaux/rf001.jpg', gallery: ['/images/perruques/frontaux/rf002.jpg'], typeFr: 'Rajout Frontal — Noir Naturel', typeAr: 'إضافة أمامية — أسود طبيعي', basePrice: 1000, rating: 4.9, reviews: 44, sold: 56, stock: 32, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'rf003', nameFr: 'Rajout Frontal Noir Volume', nameAr: 'إضافة أمامية سوداء كثيفة', image: '/images/perruques/frontaux/rf003.jpg', gallery: ['/images/perruques/frontaux/rf004.jpg'], typeFr: 'Rajout Frontal — Noir Naturel', typeAr: 'إضافة أمامية — أسود طبيعي', basePrice: 1000, rating: 4.8, reviews: 35, sold: 45, stock: 37, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'rf005', nameFr: 'Rajout Frontal Blond Racines Fondues', nameAr: 'إضافة أمامية شقراء بجذور متدرجة', image: '/images/perruques/frontaux/rf005.jpg', gallery: ['/images/perruques/frontaux/rf006.jpg'], typeFr: 'Rajout Frontal — Blond', typeAr: 'إضافة أمامية — أشقر', basePrice: 1000, rating: 4.8, reviews: 41, sold: 52, stock: 31, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'rf001', nameFr: 'Rajout Frontal Noir Lisse', nameAr: 'إضافة أمامية سوداء ناعمة', image: '/images/perruques/frontaux/rf001.jpg', gallery: ['/images/perruques/frontaux/rf002.jpg'], typeFr: 'Rajout Frontal — Noir Naturel', typeAr: 'إضافة أمامية — أسود طبيعي', basePrice: 940, rating: 4.9, reviews: 44, sold: 56, stock: 32, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'rf003', nameFr: 'Rajout Frontal Noir Volume', nameAr: 'إضافة أمامية سوداء كثيفة', image: '/images/perruques/frontaux/rf003.jpg', gallery: ['/images/perruques/frontaux/rf004.jpg'], typeFr: 'Rajout Frontal — Noir Naturel', typeAr: 'إضافة أمامية — أسود طبيعي', basePrice: 940, rating: 4.8, reviews: 35, sold: 45, stock: 37, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'rf005', nameFr: 'Rajout Frontal Blond Racines Fondues', nameAr: 'إضافة أمامية شقراء بجذور متدرجة', image: '/images/perruques/frontaux/rf005.jpg', gallery: ['/images/perruques/frontaux/rf006.jpg'], typeFr: 'Rajout Frontal — Blond', typeAr: 'إضافة أمامية — أشقر', basePrice: 940, rating: 4.8, reviews: 41, sold: 52, stock: 31, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
 ];
 
 
@@ -46,7 +46,7 @@ const products: WigProduct[] = [
    VARIANT OPTIONS (shared)
    ═══════════════════════════════════════════ */
 
-const lengths = ['12 pouces', '14 pouces', '16 pouces', '18 pouces'];
+const lengths = ['12 pouces', '14 pouces', '16 pouces', '18 pouces', '20 pouces'];
 const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 const wigCaps = ['Lace HD', 'Base Mono', 'Clip-In'];
@@ -55,12 +55,19 @@ const wigCaps = ['Lace HD', 'Base Mono', 'Clip-In'];
    shopper could act on without being measured first. */
 const wigSizes = ['Standard', 'Sur Mesure'];
 
+/* Twelve inches is the price the page quotes. The studio set eighteen
+   at 1100 and twenty at 1200; the two lengths between them keep a
+   rising scale. Each supplement reaches the struck-out figure too, so
+   the saving stays the saving. */
 const priceMap: Record<string, number> = {
-  '12 pouces': -60, '14 pouces': -30, '16 pouces': 0, '18 pouces': 60,
+  '12 pouces': 0, '14 pouces': 50, '16 pouces': 100,
+  '18 pouces': 160, '20 pouces': 260,
 };
 const originalMap: Record<string, number> = {
-  '12 pouces': -140, '14 pouces': -70, '16 pouces': 0, '18 pouces': 140,
+  '12 pouces': 0, '14 pouces': 50, '16 pouces': 100,
+  '18 pouces': 160, '20 pouces': 260,
 };
+const densitySupp: Record<string, number> = { '220%': 100, '280%': 100 };
 
 /* ═══════════════════════════════════════════
    MAIN COMPONENT
@@ -75,7 +82,7 @@ export default function PerruquesFrontaux() {
   const selectedId = searchParams.get('product');
 
   const [mainIdx, setMainIdx] = useState(0);
-  const [selLength, setSelLength] = useState('16 pouces');
+  const [selLength, setSelLength] = useState('12 pouces');
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Lace HD');
@@ -90,12 +97,16 @@ export default function PerruquesFrontaux() {
 
   const selectedProduct = products.find(p => p.id === selectedId);
 
-  const basePrice = selectedProduct?.basePrice || 360;
+  const basePrice = selectedProduct?.basePrice || 940;
   /* a shade that costs more to make carries its supplement into both
      figures, so the discount on the page stays what it says */
-  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0);
-  const original = (basePrice + 220) + (originalMap[selLength] || 0) + (shade?.surcharge || 0);
+  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0) + (densitySupp[selDensity] || 0);
+  const original = (basePrice + 220) + (originalMap[selLength] || 0) + (shade?.surcharge || 0) + (densitySupp[selDensity] || 0);
   const discount = Math.round((1 - price / original) * 100);
+  /* what an option adds, written on its own button; nothing is printed
+     for the options that cost nothing extra */
+  const supp = (n: number) => (n ? ` +${money(n)}` : '');
+
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
@@ -139,7 +150,7 @@ export default function PerruquesFrontaux() {
   const openProduct = (id: string) => {
     setSearchParams({ product: id });
     setMainIdx(0);
-    setSelLength('16 pouces');
+    setSelLength('12 pouces');
     setSelDensity('180%');
     setSelHairType('Ondul\u00e9s');
     setSelCap('Lace HD');
@@ -269,7 +280,7 @@ export default function PerruquesFrontaux() {
     { label: tl(lang, { fr: 'Mat\u00e9riau', ar: '\u0627\u0644\u0645\u0627\u062f\u0629' }), value: tl(lang, { fr: '100% Cheveux Humains Remy', ar: '100% \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a' })},
     { label: tl(lang, { fr: 'Type', ar: '\u0627\u0644\u0646\u0648\u0639' }), value: tl(lang, { fr: 'Ondul\u00e9s Glamour', ar: '\u0645\u0645\u0648\u062c \u0623\u0646\u064a\u0642' })},
     { label: tl(lang, { fr: 'Densit\u00e9', ar: '\u0627\u0644\u0643\u062b\u0627\u0641\u0629' }), value: '130% \u2013 280%' },
-    { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '12" \u2013 18"' },
+    { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '12" \u2013 20"' },
     { label: tl(lang, { fr: 'Couleur', ar: '\u0627\u0644\u0644\u0648\u0646' }), value: catLabel },
     { label: tl(lang, { fr: 'Racines', ar: '\u0627\u0644\u062c\u0630\u0648\u0631' }), value: tl(lang, { fr: 'Fondues Naturelles', ar: '\u062c\u0630\u0648\u0631 \u0645\u062a\u062f\u0631\u062c\u0629 \u0637\u0628\u064a\u0639\u064a\u0629' })},
     { label: tl(lang, { fr: 'Fixation', ar: '\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a' }), value: 'Lace HD / Base Mono / Clip-In' },
@@ -281,12 +292,14 @@ export default function PerruquesFrontaux() {
     fr: [
     `Rajout Frontal Premium ${name} \u2014 Qualit\u00e9 Haut de Gamme`,
     `Ce rajout frontal de couleur ${catLabel.toLowerCase()} est confectionn\u00e9e avec des cheveux humains Remy de premi\u00e8re qualit\u00e9. Les fibres offrent une douceur soyeuse, une brillance naturelle et un mouvement fluide pour un r\u00e9sultat ultra-r\u00e9aliste.`,
-    `Recr\u00e9e une ligne frontale naturelle et densifie le dessus sans toucher au reste de la chevelure. Longueurs disponibles de 12" \u00e0 18".`,
+    `Recr\u00e9e une ligne frontale naturelle et densifie le dessus sans toucher au reste de la chevelure. Longueurs disponibles de 12" \u00e0 20".`,,
+    `Chez Toujours Belle, d\u00e9couvrez une s\u00e9lection exclusive de cheveux : Raw Hair, Virgin Hair, Remy Hair, Single Donor, European, Brazilian, Russian, Vietnamese, Indian et bien d\u2019autres. Une vari\u00e9t\u00e9 de textures et de qualit\u00e9s pour r\u00e9pondre \u00e0 toutes vos envies.`
   ],
     ar: [
     `\u0625\u0636\u0627\u0641\u0629 \u0623\u0645\u0627\u0645\u064a\u0629 \u0628\u0631\u064a\u0645\u064a\u0648\u0645 ${name} \u2014 \u062c\u0648\u062f\u0629 \u0639\u0627\u0644\u064a\u0629`,
     `\u0647\u0630\u0647 \u0627\u0644\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0623\u0645\u0627\u0645\u064a\u0629 \u0627\u0644\u0631\u0627\u0626\u0639\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 ${catLabel} \u0645\u0635\u0646\u0648\u0639\u0629 \u0645\u0646 \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a \u0641\u0627\u0626\u0642 \u0627\u0644\u062c\u0648\u062f\u0629. \u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u0644\u064a\u0627\u0641 \u0646\u0639\u0648\u0645\u0629 \u062d\u0631\u064a\u0631\u064a\u0629 \u0648\u0644\u0645\u0639\u0627\u0646 \u0637\u0628\u064a\u0639\u064a \u0648\u062d\u0631\u0643\u0629 \u0633\u0644\u0633\u0629 \u0644\u0646\u062a\u064a\u062c\u0629 \u0641\u0627\u0626\u0642\u0629 \u0627\u0644\u0648\u0627\u0642\u0639\u064a\u0629.`,
-    `\u062a\u0639\u064a\u062f \u062a\u0643\u0648\u064a\u0646 \u062e\u0637 \u0634\u0639\u0631 \u0623\u0645\u0627\u0645\u064a \u0637\u0628\u064a\u0639\u064a \u0648\u062a\u0632\u064a\u062f \u0643\u062b\u0627\u0641\u0629 \u0627\u0644\u0645\u0642\u062f\u0645\u0629 \u062f\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0633 \u0628\u0628\u0642\u064a\u0629 \u0627\u0644\u0634\u0639\u0631. \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0645\u0646 12" \u0625\u0644\u0649 18".`,
+    `\u062a\u0639\u064a\u062f \u062a\u0643\u0648\u064a\u0646 \u062e\u0637 \u0634\u0639\u0631 \u0623\u0645\u0627\u0645\u064a \u0637\u0628\u064a\u0639\u064a \u0648\u062a\u0632\u064a\u062f \u0643\u062b\u0627\u0641\u0629 \u0627\u0644\u0645\u0642\u062f\u0645\u0629 \u062f\u0648\u0646 \u0627\u0644\u0645\u0633\u0627\u0633 \u0628\u0628\u0642\u064a\u0629 \u0627\u0644\u0634\u0639\u0631. \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0645\u0646 12" \u0625\u0644\u0649 20".`,,
+    `\u0641\u064a Toujours Belle\u060c \u0627\u0643\u062a\u0634\u0641\u064a \u062a\u0634\u0643\u064a\u0644\u0629 \u062d\u0635\u0631\u064a\u0629 \u0645\u0646 \u0627\u0644\u0634\u0639\u0631: Raw Hair \u0648Virgin Hair \u0648Remy Hair \u0648Single Donor \u0648European \u0648Brazilian \u0648Russian \u0648Vietnamese \u0648Indian \u0648\u063a\u064a\u0631\u0647\u0627 \u0627\u0644\u0643\u062b\u064a\u0631. \u062a\u0646\u0648\u0651\u0639 \u0641\u064a \u0627\u0644\u0645\u0644\u0645\u0633 \u0648\u0627\u0644\u062c\u0648\u062f\u0629 \u064a\u0644\u0628\u0651\u064a \u0643\u0644 \u0631\u063a\u0628\u0627\u062a\u0643.`
   ],
   });
 
@@ -397,7 +410,7 @@ export default function PerruquesFrontaux() {
                 <LengthGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}</button>)}
+                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}{supp(priceMap[l] || 0)}</button>)}
               </div>
             </div>
             <div className="mb-4">
@@ -406,7 +419,7 @@ export default function PerruquesFrontaux() {
                 <VolumeGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}</button>)}
+                {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}{supp(densitySupp[d] || 0)}</button>)}
               </div>
             </div>
             <div className="mb-4">
