@@ -53,7 +53,11 @@ const products: WigProduct[] = [
 const lengths = ['16 pouces', '18 pouces', '20 pouces', '22 pouces', '24 pouces'];
 const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
-const wigCaps = ['Clip-In', 'Bande Adh\u00e9sive', 'Keratine'];
+/* Every fitting the studio does, not only the three it listed. The
+   order carries whichever one she picks. */
+const wigCaps = ['Clip-In', 'Bande Adh\u00e9sive', 'Keratine', 'Flat Tip',
+  'U-Tip', 'Flip-In', 'Micro Ring', 'Nano Ring', 'Hand Tied',
+  'Machine Made', 'Halo', 'Quick Clip'];
 /* One size on this page: the studio makes these the same way every
    time, so a row of choices was asking for a decision that does not
    exist. The line still says what the shopper is getting. */
@@ -274,7 +278,7 @@ export default function PerruquesExtensions() {
     { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '16" \u2013 24"' },
     { label: tl(lang, { fr: 'Couleur', ar: '\u0627\u0644\u0644\u0648\u0646' }), value: catLabel },
     { label: tl(lang, { fr: 'Racines', ar: '\u0627\u0644\u062c\u0630\u0648\u0631' }), value: tl(lang, { fr: 'Fondues Naturelles', ar: '\u062c\u0630\u0648\u0631 \u0645\u062a\u062f\u0631\u062c\u0629 \u0637\u0628\u064a\u0639\u064a\u0629' })},
-    { label: tl(lang, { fr: 'Fixation', ar: '\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a' }), value: 'Clip-In / Bande Adh\u00e9sive / Keratine' },
+    { label: tl(lang, { fr: 'Fixation', ar: '\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a' }), value: wigCaps.join(' / ') },
     { label: tl(lang, { fr: 'Texture', ar: '\u0627\u0644\u0645\u0644\u0645\u0633' }), value: tl(lang, { fr: 'Souples Volumineuses', ar: '\u0646\u0627\u0639\u0645\u0629 \u0643\u062b\u064a\u0641\u0629' })},
     { label: tl(lang, { fr: 'Poids', ar: '\u0627\u0644\u0648\u0632\u0646' }), value: '140g \u2013 220g' },
   ];
