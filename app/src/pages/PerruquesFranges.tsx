@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
-import { LengthGuide, VolumeGuide, CapGuide } from '../components/SpecGuide';
+import { LengthGuide, CapGuide } from '../components/SpecGuide';
 import { useCart } from '../context/CartContext';
 import {
   Star, Heart, Minus, Plus, Ruler,
@@ -35,11 +35,11 @@ interface WigProduct {
 }
 
 const products: WigProduct[] = [
-  { id: 'fr001', nameFr: 'Frange Noire Droite', nameAr: 'غرة سوداء مستقيمة', image: '/images/perruques/franges/fr001.jpg', typeFr: 'Frange — Noir Naturel', typeAr: 'غرة — أسود طبيعي', basePrice: 120, rating: 4.8, reviews: 31, sold: 44, stock: 50, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'fr002', nameFr: 'Frange Noire Rideau', nameAr: 'غرة سوداء ستائرية', image: '/images/perruques/franges/fr002.jpg', typeFr: 'Frange — Noir Naturel', typeAr: 'غرة — أسود طبيعي', basePrice: 135, rating: 4.7, reviews: 27, sold: 39, stock: 46, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
-  { id: 'fr003', nameFr: 'Frange Châtain Droite', nameAr: 'غرة كستنائية مستقيمة', image: '/images/perruques/franges/fr003.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 125, rating: 4.8, reviews: 34, sold: 47, stock: 48, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
-  { id: 'fr004', nameFr: 'Frange Châtain Dégradée', nameAr: 'غرة كستنائية متدرجة', image: '/images/perruques/franges/fr004.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 140, rating: 4.7, reviews: 29, sold: 41, stock: 44, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
-  { id: 'sv001', nameFr: 'Frange Brune Volume', nameAr: 'غرة بنية بحجم', image: '/images/perruques/secret-volume/sv001.jpg', typeFr: 'Frange — Châtain Foncé', typeAr: 'غرة — كستنائي داكن', basePrice: 140, rating: 4.9, reviews: 41, sold: 53, stock: 34, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
+  { id: 'fr001', nameFr: 'Frange Noire Droite', nameAr: 'غرة سوداء مستقيمة', image: '/images/perruques/franges/fr001.jpg', typeFr: 'Frange — Noir Naturel', typeAr: 'غرة — أسود طبيعي', basePrice: 700, rating: 4.8, reviews: 31, sold: 44, stock: 50, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'fr002', nameFr: 'Frange Noire Rideau', nameAr: 'غرة سوداء ستائرية', image: '/images/perruques/franges/fr002.jpg', typeFr: 'Frange — Noir Naturel', typeAr: 'غرة — أسود طبيعي', basePrice: 700, rating: 4.7, reviews: 27, sold: 39, stock: 46, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
+  { id: 'fr003', nameFr: 'Frange Châtain Droite', nameAr: 'غرة كستنائية مستقيمة', image: '/images/perruques/franges/fr003.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.8, reviews: 34, sold: 47, stock: 48, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'fr004', nameFr: 'Frange Châtain Dégradée', nameAr: 'غرة كستنائية متدرجة', image: '/images/perruques/franges/fr004.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.7, reviews: 29, sold: 41, stock: 44, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'sv001', nameFr: 'Frange Brune Volume', nameAr: 'غرة بنية بحجم', image: '/images/perruques/secret-volume/sv001.jpg', typeFr: 'Frange — Châtain Foncé', typeAr: 'غرة — كستنائي داكن', basePrice: 700, rating: 4.9, reviews: 41, sold: 53, stock: 34, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
 ];
 
 
@@ -49,7 +49,6 @@ const products: WigProduct[] = [
    ═══════════════════════════════════════════ */
 
 const lengths = ['Courte', 'Classique', 'Longue'];
-const densities = ['120%', '150%', '180%', '220%', '280%'];
 const hairTypes = ['Lisses', 'Ondul\u00e9s', 'Cr\u00e9pus', 'Fris\u00e9s'];
 const wigCaps = [
   'Clip-In', 'Base Mono', 'Base Lace',
@@ -59,11 +58,17 @@ const wigCaps = [
    exist. The line still says what the shopper is getting. */
 const wigSizes = ['Standard'];
 
+/* Seven hundred covers the short and the classic fringe; the long one
+   adds a hundred, and so does a mono or lace base. Each supplement
+   reaches the struck-out figure too, so the saving stays the saving. */
 const priceMap: Record<string, number> = {
-  'Courte': -15, 'Classique': 0, 'Longue': 20,
+  'Courte': 0, 'Classique': 0, 'Longue': 100,
 };
 const originalMap: Record<string, number> = {
-  'Courte': -40, 'Classique': 0, 'Longue': 50,
+  'Courte': 0, 'Classique': 0, 'Longue': 100,
+};
+const capSupp: Record<string, number> = {
+  'Base Mono': 100, 'Base Lace': 100,
 };
 
 /* ═══════════════════════════════════════════
@@ -80,7 +85,6 @@ export default function PerruquesFranges() {
 
   const [mainIdx, setMainIdx] = useState(0);
   const [selLength, setSelLength] = useState('Classique');
-  const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\u00e9s');
   const [selCap, setSelCap] = useState('Clip-In');
   const [selSize, setSelSize] = useState('Standard');
@@ -94,12 +98,16 @@ export default function PerruquesFranges() {
 
   const selectedProduct = products.find(p => p.id === selectedId);
 
-  const basePrice = selectedProduct?.basePrice || 130;
+  const basePrice = selectedProduct?.basePrice || 700;
   /* a shade that costs more to make carries its supplement into both
      figures, so the discount on the page stays what it says */
-  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0);
-  const original = (basePrice + 80) + (originalMap[selLength] || 0) + (shade?.surcharge || 0);
+  const price = basePrice + (priceMap[selLength] || 0) + (shade?.surcharge || 0) + (capSupp[selCap] || 0);
+  const original = (basePrice + 80) + (originalMap[selLength] || 0) + (shade?.surcharge || 0) + (capSupp[selCap] || 0);
   const discount = Math.round((1 - price / original) * 100);
+  /* what an option adds, written on its own button; nothing is printed
+     for the options that cost nothing extra */
+  const supp = (n: number) => (n ? ` +${money(n)}` : '');
+
 
   useEffect(() => { window.scrollTo(0, 0); }, [selectedId]);
 
@@ -120,7 +128,7 @@ export default function PerruquesFranges() {
     qty,
     /* the note joins the options, so it reaches the cart, the
        checkout and the order mail, and keeps its own line */
-    options: [selLength, selDensity, selHairType, selCap, selSize,
+    options: [selLength, selHairType, selCap, selSize,
       shade ? `Couleur : ${shadeLabel(shade)}` : '',
       note.trim() ? `Note : ${note.trim()}` : ''].filter(Boolean),
   });
@@ -272,7 +280,6 @@ export default function PerruquesFranges() {
   const specs = [
     { label: tl(lang, { fr: 'Mat\u00e9riau', ar: '\u0627\u0644\u0645\u0627\u062f\u0629' }), value: tl(lang, { fr: '100% Cheveux Humains Remy', ar: '100% \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a' })},
     { label: tl(lang, { fr: 'Type', ar: '\u0627\u0644\u0646\u0648\u0639' }), value: tl(lang, { fr: 'Ondul\u00e9s Glamour', ar: '\u0645\u0645\u0648\u062c \u0623\u0646\u064a\u0642' })},
-    { label: tl(lang, { fr: 'Densit\u00e9', ar: '\u0627\u0644\u0643\u062b\u0627\u0641\u0629' }), value: '130% \u2013 280%' },
     { label: tl(lang, { fr: 'Longueur', ar: '\u0627\u0644\u0637\u0648\u0644' }), value: '10" \u2013 18"' },
     { label: tl(lang, { fr: 'Couleur', ar: '\u0627\u0644\u0644\u0648\u0646' }), value: catLabel },
     { label: tl(lang, { fr: 'Racines', ar: '\u0627\u0644\u062c\u0630\u0648\u0631' }), value: tl(lang, { fr: 'Fondues Naturelles', ar: '\u062c\u0630\u0648\u0631 \u0645\u062a\u062f\u0631\u062c\u0629 \u0637\u0628\u064a\u0639\u064a\u0629' })},
@@ -285,12 +292,14 @@ export default function PerruquesFranges() {
     fr: [
     `Perruque Lace Front Premium ${name} \u2014 Qualit\u00e9 Haut de Gamme`,
     `Cette frange de couleur ${catLabel.toLowerCase()} est confectionn\u00e9e avec des cheveux humains Remy de premi\u00e8re qualit\u00e9. Les fibres offrent une douceur soyeuse, une brillance naturelle et un mouvement fluide pour un r\u00e9sultat ultra-r\u00e9aliste.`,
-    `La lace front HD transparente assure une int\u00e9gration parfaite et une ligne frontale discr\u00e8te. Densit\u00e9 personnalisable de 130% \u00e0 280%, trois longueurs de frange disponibles.`,
+    `La lace front HD transparente assure une int\u00e9gration parfaite et une ligne frontale discr\u00e8te. Trois longueurs de frange disponibles.`,,
+    `Chez Toujours Belle, d\u00e9couvrez une s\u00e9lection exclusive de cheveux : Raw Hair, Virgin Hair, Remy Hair, Single Donor, European, Brazilian, Russian, Vietnamese, Indian et bien d\u2019autres. Une vari\u00e9t\u00e9 de textures et de qualit\u00e9s pour r\u00e9pondre \u00e0 toutes vos envies.`
   ],
     ar: [
     `\u0628\u0627\u0631\u0648\u0643\u0629 \u0644\u064a\u0633 \u0641\u0631\u0648\u0646\u062a \u0628\u0631\u064a\u0645\u064a\u0648\u0645 ${name} \u2014 \u062c\u0648\u062f\u0629 \u0639\u0627\u0644\u064a\u0629`,
     `\u0647\u0630\u0647 \u0627\u0644\u063a\u0631\u0629 \u0627\u0644\u0631\u0627\u0626\u0639\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 ${catLabel} \u0645\u0635\u0646\u0648\u0639\u0629 \u0645\u0646 \u0634\u0639\u0631 \u0628\u0634\u0631\u064a \u0631\u064a\u0645\u064a \u0641\u0627\u0626\u0642 \u0627\u0644\u062c\u0648\u062f\u0629. \u062a\u0648\u0641\u0631 \u0627\u0644\u0623\u0644\u064a\u0627\u0641 \u0646\u0639\u0648\u0645\u0629 \u062d\u0631\u064a\u0631\u064a\u0629 \u0648\u0644\u0645\u0639\u0627\u0646 \u0637\u0628\u064a\u0639\u064a \u0648\u062d\u0631\u0643\u0629 \u0633\u0644\u0633\u0629 \u0644\u0646\u062a\u064a\u062c\u0629 \u0641\u0627\u0626\u0642\u0629 \u0627\u0644\u0648\u0627\u0642\u0639\u064a\u0629.`,
-    `\u064a\u0636\u0645\u0646 \u0627\u0644\u0644\u064a\u0633 \u0641\u0631\u0648\u0646\u062a \u0627\u0644\u0634\u0641\u0627\u0641 HD \u0627\u0646\u062f\u0645\u0627\u062c\u0627\u064b \u0645\u062b\u0627\u0644\u064a\u0627\u064b \u0648\u062e\u0637\u0627\u064b \u0623\u0645\u0627\u0645\u064a\u0627\u064b \u062f\u0642\u064a\u0642\u0627\u064b. \u0643\u062b\u0627\u0641\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062a\u062e\u0635\u064a\u0635 \u0645\u0646 130% \u0625\u0644\u0649 280%\u060c \u0648\u062b\u0644\u0627\u062b\u0629 \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0644\u0644\u063a\u0631\u0629.`,
+    `\u064a\u0636\u0645\u0646 \u0627\u0644\u0644\u064a\u0633 \u0641\u0631\u0648\u0646\u062a \u0627\u0644\u0634\u0641\u0627\u0641 HD \u0627\u0646\u062f\u0645\u0627\u062c\u0627\u064b \u0645\u062b\u0627\u0644\u064a\u0627\u064b \u0648\u062e\u0637\u0627\u064b \u0623\u0645\u0627\u0645\u064a\u0627\u064b \u062f\u0642\u064a\u0642\u0627\u064b. \u0643\u062b\u0627\u0641\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062a\u062e\u0635\u064a\u0635 \u0645\u0646 130% \u0625\u0644\u0649 280%\u060c \u0648\u062b\u0644\u0627\u062b\u0629 \u0623\u0637\u0648\u0627\u0644 \u0645\u062a\u0648\u0641\u0631\u0629 \u0644\u0644\u063a\u0631\u0629.`,,
+    `\u0641\u064a Toujours Belle\u060c \u0627\u0643\u062a\u0634\u0641\u064a \u062a\u0634\u0643\u064a\u0644\u0629 \u062d\u0635\u0631\u064a\u0629 \u0645\u0646 \u0627\u0644\u0634\u0639\u0631: Raw Hair \u0648Virgin Hair \u0648Remy Hair \u0648Single Donor \u0648European \u0648Brazilian \u0648Russian \u0648Vietnamese \u0648Indian \u0648\u063a\u064a\u0631\u0647\u0627 \u0627\u0644\u0643\u062b\u064a\u0631. \u062a\u0646\u0648\u0651\u0639 \u0641\u064a \u0627\u0644\u0645\u0644\u0645\u0633 \u0648\u0627\u0644\u062c\u0648\u062f\u0629 \u064a\u0644\u0628\u0651\u064a \u0643\u0644 \u0631\u063a\u0628\u0627\u062a\u0643.`
   ],
   });
 
@@ -401,16 +410,7 @@ export default function PerruquesFranges() {
                 <LengthGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}</button>)}
-              </div>
-            </div>
-            <div className="mb-4">
-              <div className="flex items-center justify-between gap-3 mb-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
-                <p className="text-sm font-medium" style={{ color: 'var(--tb-text)', margin: 0 }}>{t.density}: <span style={{ color: '#888' }}>{selDensity}</span></p>
-                <VolumeGuide />
-              </div>
-              <div className="flex gap-2 flex-wrap">
-                {densities.map(d => <button key={d} onClick={() => setSelDensity(d)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selDensity === d ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selDensity === d ? 'var(--tb-tint)' : 'var(--tb-card)', color: selDensity === d ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selDensity === d ? 500 : 400 }}>{d}</button>)}
+                {lengths.map(l => <button key={l} onClick={() => setSelLength(l)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selLength === l ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selLength === l ? 'var(--tb-tint)' : 'var(--tb-card)', color: selLength === l ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selLength === l ? 500 : 400 }}>{l}{supp(priceMap[l] || 0)}</button>)}
               </div>
             </div>
             <div className="mb-4">
@@ -425,7 +425,7 @@ export default function PerruquesFranges() {
                 <CapGuide />
               </div>
               <div className="flex gap-2 flex-wrap">
-                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}</button>)}
+                {wigCaps.map(c => <button key={c} onClick={() => setSelCap(c)} className="px-3 py-2 text-xs border transition-all" style={{ borderColor: selCap === c ? '#d4a5a5' : 'var(--tb-border)', backgroundColor: selCap === c ? 'var(--tb-tint)' : 'var(--tb-card)', color: selCap === c ? 'var(--tb-tint-text)' : 'var(--tb-text)', fontWeight: selCap === c ? 500 : 400 }}>{c}{supp(capSupp[c] || 0)}</button>)}
               </div>
             </div>
             <div className="mb-5">
