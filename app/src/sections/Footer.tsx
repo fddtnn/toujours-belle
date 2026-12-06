@@ -188,9 +188,24 @@ export default function Footer() {
 
           {/* Bottom Bar */}
           <div className="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors duration-500" style={{ borderTop: '1px solid var(--tb-border)', flexDirection: isRTL ? 'row-reverse' : undefined }}>
-            <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)' }}>
-              © {new Date().getFullYear()} Toujours Belle. {tl(lang, { fr: 'Tous droits réservés.', ar: 'جميع الحقوق محفوظة.' })}
-            </p>
+            <div className="flex flex-col gap-1" style={{ textAlign: isRTL ? 'right' : 'left' }}>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)' }}>
+                © {new Date().getFullYear()} Toujours Belle. {tl(lang, { fr: 'Tous droits réservés.', ar: 'جميع الحقوق محفوظة.' })}
+              </p>
+              {/* the studio's own credit; it stays in English in every
+                  language, the way a maker's mark does */}
+              <a
+                href="https://wa.me/966566355615"
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)', textDecoration: 'none', transition: 'color 0.2s', cursor: 'pointer', alignSelf: isRTL ? 'flex-end' : 'flex-start' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#d4a5a5'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--tb-text-muted)'; }}
+              >
+                Powered by FDD team
+              </a>
+            </div>
             {/* Payment Methods */}
             <img
               src="/images/payment-footer.jpg"
