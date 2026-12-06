@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SocialRow } from '../components/SocialLinks';
+import { SocialRow, WHATSAPP_DISPLAY } from '../components/SocialLinks';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
 import gsap from 'gsap';
@@ -174,11 +174,13 @@ export default function Footer() {
               <div className="space-y-3">
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <Mail size={14} color="#d4a5a5" />
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>contact@toujoursbelle.com</span>
+                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>support@toujourbelle.com</span>
                 </div>
                 <div className="flex items-center gap-2" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
                   <WhatsAppIcon />
-                  <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>WhatsApp</span>
+                  {/* the logo already says which app it is; the row
+                      carries the number instead of repeating the name */}
+                  <span dir="ltr" style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>{WHATSAPP_DISPLAY}</span>
                 </div>
               </div>
             </div>

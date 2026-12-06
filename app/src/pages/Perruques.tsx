@@ -5,7 +5,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { LengthGuide, VolumeGuide, CapGuide } from '../components/SpecGuide';
 import { useCart } from '../context/CartContext';
 import {
-  Star, Heart, ShoppingCart, Minus, Plus, Truck,
+  Star, Heart, ShoppingCart, Minus, Plus, Truck, Ruler,
   ChevronRight, Sparkles, Check, Zap, Package, AlertTriangle, ArrowLeft
 } from 'lucide-react';
 import ShadePicker from '../components/ShadePicker';
@@ -595,9 +595,10 @@ export default function Perruques() {
             </div>
 
             {/* Trust */}
-            <div className="grid grid-cols-2 gap-3 mb-6">
+            <div className="grid grid-cols-3 gap-3 mb-6">
               {[
                 { icon: <Truck size={18} color="#d4a5a5" />, text: t.shipping },
+                { icon: <Ruler size={18} color="#d4a5a5" />, text: tl(lang, { fr: 'Commande personnalis\u00e9e', ar: '\u0637\u0644\u0628 \u0645\u062e\u0635\u0635', tr: 'Ki\u015fiye \u00f6zel sipari\u015f', ru: '\u0418\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043a\u0430\u0437', de: 'Ma\u00dfanfertigung', en: 'Made to order', es: 'Pedido personalizado', it: 'Ordine personalizzato' })},
                 { icon: <Package size={18} color="#d4a5a5" />, text: `${selectedProduct.stock} ${t.stock}` },
               ].map((item, i) => (
                 <div key={i} className="flex flex-col items-center text-center gap-1.5 p-3 rounded-lg" style={{ backgroundColor: 'var(--tb-bg)' }}>

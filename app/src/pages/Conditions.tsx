@@ -369,8 +369,8 @@ export default function Conditions() {
               }}
             >
               {tl(lang, {
-    fr: 'Pour toute question concernant nos conditions g\u00e9n\u00e9rales, veuillez nous contacter \u00e0 contact@toujoursbelle.com',
-    ar: 'لأي استفسار حول شروطنا العامة، يرجى التواصل معنا على contact@toujoursbelle.com',
+    fr: 'Pour toute question concernant nos conditions g\u00e9n\u00e9rales, veuillez nous contacter \u00e0 support@toujourbelle.com',
+    ar: 'لأي استفسار حول شروطنا العامة، يرجى التواصل معنا على support@toujourbelle.com',
   })}
             </p>
           </div>

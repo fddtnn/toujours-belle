@@ -260,7 +260,7 @@ export default function FAQ() {
   })}
             </p>
             <a
-              href="mailto:contact@toujoursbelle.com"
+              href="mailto:support@toujourbelle.com"
               style={{
                 display: 'inline-block',
                 padding: '12px 28px',

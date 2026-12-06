@@ -684,8 +684,8 @@ export default function Rewards() {
               </h3>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-secondary)', lineHeight: 1.7 }}>
                 {tl(lang, {
-    fr: 'Notre équipe est à votre disposition pour toute question concernant le programme de fidélité. Contactez-nous par email à contact@toujoursbelle.com ou via WhatsApp. Nous vous répondrons dans les plus brefs délais.',
-    ar: 'فريقنا جاهز لأي استفسار حول برنامج الولاء. تواصلي معنا عبر البريد الإلكتروني contact@toujoursbelle.com أو واتساب. سنجيبكِ في أقرب وقت.',
+    fr: 'Notre équipe est à votre disposition pour toute question concernant le programme de fidélité. Contactez-nous par email à support@toujourbelle.com ou via WhatsApp. Nous vous répondrons dans les plus brefs délais.',
+    ar: 'فريقنا جاهز لأي استفسار حول برنامج الولاء. تواصلي معنا عبر البريد الإلكتروني support@toujourbelle.com أو واتساب. سنجيبكِ في أقرب وقت.',
   })}
               </p>
             </div>
