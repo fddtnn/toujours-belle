@@ -48,7 +48,10 @@ const lengths = ['Petit', 'Moyen', 'Large'];
 const densities = ['Léger', 'Moyen', 'Dense'];
 const hairTypes = ['Lisse', 'Ondul\u00e9', 'Boucl\u00e9'];
 const wigCaps = ['\u00c9lastique', 'Pince', 'Peigne'];
-const wigSizes = ['Standard', 'Compact', 'XL'];
+/* One size on this page: the studio makes these the same way every
+   time, so a row of choices was asking for a decision that does not
+   exist. The line still says what the shopper is getting. */
+const wigSizes = ['Standard'];
 
 const priceMap: Record<string, number> = {
   'Petit': -20, 'Moyen': 0, 'Large': 25,
@@ -230,11 +233,11 @@ export default function PerruquesChignons() {
 
   /* ───── DETAIL VIEW ───── */
   const t = {
-    length: tl(lang, { fr: 'Taille', ar: '\u0627\u0644\u062d\u062c\u0645' }),
+    length: tl(lang, { fr: 'Format', ar: 'الشكل' }),
     density: tl(lang, { fr: 'Volume', ar: '\u0627\u0644\u0643\u062b\u0627\u0641\u0629' }),
     hairType: tl(lang, { fr: 'Texture', ar: '\u0627\u0644\u0645\u0644\u0645\u0633' }),
     capType: tl(lang, { fr: 'Fixation', ar: '\u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062a\u062b\u0628\u064a\u062a' }),
-    wigSize: tl(lang, { fr: 'Format', ar: '\u0627\u0644\u0634\u0643\u0644' }),
+    wigSize: tl(lang, { fr: 'Taille', ar: 'المقاس' }),
     stock: tl(lang, { fr: 'disponibles', ar: '\u0645\u062a\u0648\u0641\u0631' }),
     addCart: tl(lang, { fr: 'Ajouter au Panier', ar: '\u0623\u0636\u064a\u0641\u064a \u0625\u0644\u0649 \u0627\u0644\u0633\u0644\u0629' }),
     buyNow: tl(lang, { fr: 'Acheter Maintenant', ar: '\u0627\u0634\u062a\u0631\u064a \u0627\u0644\u0622\u0646' }),
