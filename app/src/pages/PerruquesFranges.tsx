@@ -39,6 +39,10 @@ const products: WigProduct[] = [
   { id: 'fr002', nameFr: 'Frange Noire Rideau', nameAr: 'غرة سوداء ستائرية', image: '/images/perruques/franges/fr002.jpg', typeFr: 'Frange — Noir Naturel', typeAr: 'غرة — أسود طبيعي', basePrice: 700, rating: 4.7, reviews: 27, sold: 39, stock: 46, category: 'natural-black', categoryFr: 'Noir Naturel', categoryAr: 'أسود طبيعي' },
   { id: 'fr003', nameFr: 'Frange Châtain Droite', nameAr: 'غرة كستنائية مستقيمة', image: '/images/perruques/franges/fr003.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.8, reviews: 34, sold: 47, stock: 48, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
   { id: 'fr004', nameFr: 'Frange Châtain Dégradée', nameAr: 'غرة كستنائية متدرجة', image: '/images/perruques/franges/fr004.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.7, reviews: 29, sold: 41, stock: 44, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'fr007', nameFr: 'Frange Châtain Clair Effilée', nameAr: 'غرة كستنائية فاتحة متدرجة', image: '/images/perruques/franges/fr007.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.9, reviews: 36, sold: 49, stock: 41, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'fr008', nameFr: 'Frange Châtain Dense', nameAr: 'غرة كستنائية كثيفة', image: '/images/perruques/franges/fr008.jpg', typeFr: 'Frange — Châtain', typeAr: 'غرة — كستنائي', basePrice: 700, rating: 4.8, reviews: 30, sold: 42, stock: 46, category: 'brown', categoryFr: 'Châtain', categoryAr: 'كستنائي' },
+  { id: 'fr005', nameFr: 'Frange Blonde Rideau', nameAr: 'غرة شقراء ستائرية', image: '/images/perruques/franges/fr005.jpg', typeFr: 'Frange — Blond', typeAr: 'غرة — أشقر', basePrice: 700, rating: 4.9, reviews: 38, sold: 52, stock: 44, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
+  { id: 'fr006', nameFr: 'Frange Blonde Effilée', nameAr: 'غرة شقراء متدرجة', image: '/images/perruques/franges/fr006.jpg', typeFr: 'Frange — Blond', typeAr: 'غرة — أشقر', basePrice: 700, rating: 4.8, reviews: 33, sold: 47, stock: 39, category: 'blonde', categoryFr: 'Blond', categoryAr: 'أشقر' },
   { id: 'sv001', nameFr: 'Frange Brune Volume', nameAr: 'غرة بنية بحجم', image: '/images/perruques/secret-volume/sv001.jpg', typeFr: 'Frange — Châtain Foncé', typeAr: 'غرة — كستنائي داكن', basePrice: 700, rating: 4.9, reviews: 41, sold: 53, stock: 34, category: 'dark-brown', categoryFr: 'Châtain Foncé', categoryAr: 'كستنائي داكن' },
 ];
 
@@ -178,7 +182,7 @@ export default function PerruquesFranges() {
             <span style={{ color: 'var(--tb-text)' }}>{tl(lang, { fr: 'Franges' })}</span>
           </div>
           <p style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--tb-accent-text)', marginBottom: '8px' }}>
-            {tl(lang, { fr: 'COLLECTION FRANGES \u2014 4 MOD\u00c8LES', ar: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u063a\u0631\u0629 \u2014 4 \u0645\u0648\u062f\u064a\u0644\u0627\u062a' })}
+            {tl(lang, { fr: 'COLLECTION FRANGES \u2014 9 MOD\u00c8LES', ar: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u063a\u0631\u0629 \u2019 9 \u0645\u0648\u062f\u064a\u0644\u0627\u062a' })}
           </p>
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontWeight: 400, fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--tb-accent-text)', lineHeight: 1.15, marginBottom: '8px' }}>
             {tl(lang, { fr: 'Franges', ar: '\u063a\u0631\u0629' })}
