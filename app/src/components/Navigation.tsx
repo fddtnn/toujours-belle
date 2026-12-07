@@ -319,9 +319,6 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
           <a href="#colors" onClick={(e) => { e.preventDefault(); scrollToSection('#colors'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             {tl(lang, { fr: 'Couleurs', ar: 'الألوان' })}
           </a>
-          <a href="/try-on" onClick={(e) => { e.preventDefault(); scrollToSection('/try-on'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
-            {tl(lang, { fr: 'Essayage IA', ar: 'تجربة ذكية' })}
-          </a>
           <a href="/rewards" onClick={(e) => { e.preventDefault(); scrollToSection('/rewards'); }} className="text-xs uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: textColor, letterSpacing: '0.08em' }}>
             VIP
           </a>
@@ -453,7 +450,6 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
             </div>
 
             <a href="#colors" onClick={(e) => { e.preventDefault(); scrollToSection('#colors'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Couleurs</a>
-            <a href="/try-on" onClick={(e) => { e.preventDefault(); scrollToSection('/try-on'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Essayage IA</a>
             <a href="/rewards" onClick={(e) => { e.preventDefault(); scrollToSection('/rewards'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>VIP</a>
             <a href="#consultation" onClick={(e) => { e.preventDefault(); scrollToSection('#consultation'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Expert</a>
             <a href="/resultats" onClick={(e) => { e.preventDefault(); scrollToSection('/resultats'); }} className="text-sm uppercase tracking-widest hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 500, color: 'var(--tb-text)', letterSpacing: '0.1em' }}>Resultats</a>
