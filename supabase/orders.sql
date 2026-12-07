@@ -146,6 +146,15 @@ create policy "only the shop deletes baskets"
   to authenticated
   using (public.is_admin());
 
+-- ------------------------------------------------------------- privileges
+-- Row-level security filters rows; it does not hand out table privileges,
+-- and this project has none by default. Without these the browser cannot
+-- even insert. Note what is NOT here: anon may never select anything.
+grant insert on public.orders to anon, authenticated;
+grant select, update on public.orders to authenticated;
+grant insert, update on public.baskets to anon, authenticated;
+grant select, delete on public.baskets to authenticated;
+
 -- ------------------------------------------------------------- the shop
 -- Replace this with the address you sign in with. Anyone listed here can
 -- read every order; nobody else can read a single one.
