@@ -143,11 +143,28 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
     if (location.pathname !== '/') { navigate('/' + href); return; }
     const el = document.querySelector(href);
     if (!el) return;
-    /* Lenis runs its own scroll loop; a native scrollIntoView fights it and
-       stops short of the target, so hand the job to Lenis when it is there. */
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
-    if (lenis) { lenis.scrollTo(el, { offset: -96, duration: 1.1 }); return; }
-    el.scrollIntoView({ behavior: 'smooth' });
+    /* Two things fight a plain scrollIntoView here: Lenis runs its own scroll
+       loop, and the pinned panels above change height as they come into play,
+       so wherever the target was when the scroll started is not where it ends
+       up. Hand the move to Lenis, then correct a few times until the element
+       really sits under the header. */
+    const lenis = (window as unknown as {
+      __lenis?: { scrollTo: (t: number, o?: object) => void };
+    }).__lenis;
+    const TOP = 96;
+    const go = (smooth: boolean) => {
+      const y = window.scrollY + el.getBoundingClientRect().top - TOP;
+      if (lenis) lenis.scrollTo(y, { duration: smooth ? 1.1 : 0.35 });
+      else window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' });
+    };
+    go(true);
+    let tries = 0;
+    const settle = () => {
+      if (++tries > 4) return;
+      const off = el.getBoundingClientRect().top - TOP;
+      if (Math.abs(off) > 8) { go(false); setTimeout(settle, 450); }
+    };
+    setTimeout(settle, 1250);
   };
 
   const filteredResults = searchQuery.length > 1
