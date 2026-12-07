@@ -153,6 +153,9 @@ create policy "only the shop deletes baskets"
 grant insert on public.orders to anon, authenticated;
 grant select, update on public.orders to authenticated;
 grant insert, update on public.baskets to anon, authenticated;
+-- A filtered UPDATE needs SELECT on the column it filters by. The grant is
+-- only the privilege: anon has no select policy, so it still reads nothing.
+grant select on public.baskets to anon;
 grant select, delete on public.baskets to authenticated;
 
 -- ------------------------------------------------------------- the shop

@@ -80,9 +80,8 @@ export async function saveOrder(o: OrderDetails, emailed: boolean): Promise<void
       name: o.name, phone: o.phone, city: o.city, address: o.address,
       note: o.note, total: o.total, lang: o.lang, lines: o.lines, emailed,
     });
-    /* same reason as saveBasket: no filtered update without SELECT */
     const v = visitorId();
-    if (v) await supabase.from('baskets').upsert({ visitor: v, ordered: true }, { onConflict: 'visitor' });
+    if (v) await supabase.from('baskets').update({ ordered: true }).eq('visitor', v);
   } catch {
     /* the order is already on its way by mail */
   }
@@ -100,16 +99,20 @@ export async function saveBasket(
   if (!visitor) return;
   const lines = cartLines(items, lang, nameOf);
   try {
-    /* An upsert, not update-then-insert: an UPDATE ... WHERE visitor = x
-       needs SELECT on the column it filters by, and the browser has no
-       SELECT here on purpose. ON CONFLICT has no WHERE clause, so it writes
-       with insert and update rights alone. */
+    /* Update first, then insert, rather than an upsert: ON CONFLICT DO
+       UPDATE needs to read the row it collides with, and row-level security
+       hides every basket from the browser, so Postgres rejects it. A filtered
+       UPDATE is allowed - it needs the SELECT privilege the grant gives, not
+       a policy that returns rows.
+
+       The update cannot report whether it matched (nothing comes back to a
+       visitor), so the insert always follows and simply fails on the second
+       write with a duplicate key, which is the correct outcome. */
     await supabase
       .from('baskets')
-      .upsert(
-        { visitor, lines, total, lang, updated_at: new Date().toISOString() },
-        { onConflict: 'visitor' },
-      );
+      .update({ lines, total, lang, updated_at: new Date().toISOString() })
+      .eq('visitor', visitor);
+    await supabase.from('baskets').insert({ visitor, lines, total, lang });
   } catch {
     /* a basket that failed to record is not worth a word to the buyer */
   }
