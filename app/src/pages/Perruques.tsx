@@ -209,7 +209,7 @@ export default function Perruques() {
   const [selLength, setSelLength] = useState('20 pouces');
   const [selDensity, setSelDensity] = useState('180%');
   const [selHairType, setSelHairType] = useState('Ondul\xe9s');
-  const [selCap, setSelCap] = useState('13\u00d76 Lace Front Wig');
+  const [selCap, setSelCap] = useState('13\u00d74 Lace Front Wig');
   const [selSize, setSelSize] = useState('Standard');
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
