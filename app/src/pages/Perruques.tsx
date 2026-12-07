@@ -273,7 +273,7 @@ export default function Perruques() {
     setSelLength('20 pouces');
     setSelDensity('180%');
     setSelHairType('Ondul\xe9s');
-    setSelCap('13\u00d76 Lace Front Wig');
+    setSelCap('13\u00d74 Lace Front Wig');
     setSelSize('Standard');
     setQty(1);
   };
