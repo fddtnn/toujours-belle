@@ -460,12 +460,12 @@ body {
    untouched.
 
    The cream wash also had to go: it is a horizontal gradient sized for a
-   wide frame, and on a narrow one the whole width sits inside its 95% end.
-   And `object-center` crops a 1358x720 frame to the wall beside her, so the
-   phone anchors to the right edge, where the hair is. */
+   wide frame, and on a narrow one the whole width sits inside its 95% end. */
 @media (max-width: 640px) {
+  /* the phone now loads a portrait cut of the shot (hero-main-mobile.jpg),
+     so it no longer has to anchor to the right edge to find the hair */
   .tb-hero-img {
-    object-position: 100% 50%;
+    object-position: 50% 50%;
   }
 
   .tb-hero-wash {

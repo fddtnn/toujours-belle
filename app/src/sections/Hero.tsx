@@ -59,11 +59,17 @@ export default function Hero() {
     >
       {/* Image Background */}
       <div className="absolute inset-0" style={{ zIndex: 0 }}>
-        <img
-          src="/images/hero-main.jpg"
-          alt="Toujours Belle"
-          className="tb-hero-img w-full h-full object-cover object-center md:object-[center_15%]"
-        />
+        {/* the wide frame cropped to a phone screen was a blow-up of a sliver
+            of a 1358x720 picture - soft, and the scrim made it read dark. The
+            phone gets its own portrait cut of the same shot instead. */}
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/images/hero-main-mobile.jpg" />
+          <img
+            src="/images/hero-main.jpg"
+            alt="Toujours Belle"
+            className="tb-hero-img w-full h-full object-cover object-center md:object-[center_15%]"
+          />
+        </picture>
         {/* Gradient overlay - stronger on mobile */}
         <div
           className="tb-hero-wash absolute inset-0"
