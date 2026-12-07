@@ -81,10 +81,11 @@ function HomePage() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
     lenisRef.current = lenis;
+    (window as unknown as { __lenis?: unknown }).__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
-    return () => { lenis.destroy(); lenisRef.current = null; };
+    return () => { lenis.destroy(); lenisRef.current = null; delete (window as unknown as { __lenis?: unknown }).__lenis; };
   }, []);
 
   /* The home page's panels used to scroll to a demo product block further

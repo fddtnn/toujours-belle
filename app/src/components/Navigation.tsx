@@ -142,7 +142,12 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
     if (href.startsWith('/')) { navigate(href); return; }
     if (location.pathname !== '/') { navigate('/' + href); return; }
     const el = document.querySelector(href);
-    if (el) { el.scrollIntoView({ behavior: 'smooth' }); }
+    if (!el) return;
+    /* Lenis runs its own scroll loop; a native scrollIntoView fights it and
+       stops short of the target, so hand the job to Lenis when it is there. */
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
+    if (lenis) { lenis.scrollTo(el, { offset: -96, duration: 1.1 }); return; }
+    el.scrollIntoView({ behavior: 'smooth' });
   };
 
   const filteredResults = searchQuery.length > 1

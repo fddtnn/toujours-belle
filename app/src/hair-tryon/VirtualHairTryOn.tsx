@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useLanguage, tl } from '../context/LanguageContext';
-import { hairstyles, categories, type Hairstyle } from './hairstyles';
+import { hairstyles, type Hairstyle } from './hairstyles';
 import { hairColors, getColorFilter, type HairColor } from './colorUtils';
 import {
   Camera, Upload, Download, RotateCcw, Sparkles,
@@ -85,7 +85,6 @@ export default function VirtualHairTryOn() {
   const [noFace, setNoFace] = useState(false);
   const [selectedHair, setSelectedHair] = useState<Hairstyle>(hairstyles[2]);
   const [selectedColor, setSelectedColor] = useState<HairColor>(hairColors[0]);
-  const [activeCategory, setActiveCategory] = useState('long');
   const [hasUpload, setHasUpload] = useState(false);
 
   /* The render loop runs from requestAnimationFrame and must not be recreated
@@ -455,7 +454,8 @@ export default function VirtualHairTryOn() {
     return () => { stopCamera(); };
   }, [stopCamera]);
 
-  const filtered = hairstyles.filter(h => h.category === activeCategory);
+  /* Every style at once: the cut tabs were taken out. */
+  const filtered = hairstyles;
 
   const navigate = useNavigate();
   return (
@@ -584,22 +584,6 @@ export default function VirtualHairTryOn() {
 
         {/* RIGHT — Catalog */}
         <div className="w-full lg:w-[45%] flex flex-col gap-4">
-          {/* Category tabs */}
-          <div>
-            <p className="mb-2" style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#8a8a8a' }}>
-              {tl(lang, { fr: 'COUPES', ar: 'القصات' })}
-            </p>
-            <div className="flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
-              {categories.map(cat => (
-                <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
-                  className="px-3 py-1.5 rounded-full whitespace-nowrap"
-                  style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '12px', backgroundColor: activeCategory === cat.id ? '#d4a5a5' : '#1a1a1a', color: activeCategory === cat.id ? '#1a1a1a' : '#8a8a8a', border: 'none', cursor: 'pointer' }}>
-                  {tl(lang, { fr: cat.labelFr, ar: cat.labelAr })}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Hairstyle grid */}
           <div className="grid grid-cols-3 gap-2">
             {filtered.map(hs => (
