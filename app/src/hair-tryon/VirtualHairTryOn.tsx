@@ -83,7 +83,9 @@ export default function VirtualHairTryOn() {
   const [loadStep, setLoadStep] = useState('');
   const [error, setError] = useState('');
   const [noFace, setNoFace] = useState(false);
-  const [selectedHair, setSelectedHair] = useState<Hairstyle>(hairstyles[2]);
+  /* There may be no cut-outs at all: the catalogue is being renewed, and the
+     camera still has to work without one. */
+  const [selectedHair, setSelectedHair] = useState<Hairstyle | null>(hairstyles[2] ?? null);
   const [selectedColor, setSelectedColor] = useState<HairColor>(hairColors[0]);
   const [hasUpload, setHasUpload] = useState(false);
 
@@ -97,6 +99,7 @@ export default function VirtualHairTryOn() {
 
   /* ─── Load hair image ─── */
   useEffect(() => {
+    if (!selectedHair) { hairImgRef.current = null; return; }
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
@@ -195,7 +198,7 @@ export default function VirtualHairTryOn() {
     // mirrored in drawHair rather than by flipping the context — flipping would
     // also invert the head-tilt rotation.
     const lm = landmarksRef.current;
-    if (lm && hairImgRef.current?.complete) {
+    if (lm && selectedHairRef.current && hairImgRef.current?.complete) {
       drawHair(ctx, lm, cw, ch, mode === 'camera');
     }
 
@@ -211,7 +214,7 @@ export default function VirtualHairTryOn() {
     mirrored: boolean,
   ) => {
     const hair = hairImgRef.current!;
-    const style = selectedHairRef.current;
+    const style = selectedHairRef.current!;
     const color = selectedColorRef.current;
 
     // Landmarks come from the un-mirrored frame; the preview is mirrored.
@@ -585,11 +588,25 @@ export default function VirtualHairTryOn() {
         {/* RIGHT — Catalog */}
         <div className="w-full lg:w-[45%] flex flex-col gap-4">
           {/* Hairstyle grid */}
+          {filtered.length === 0 && (
+            <div className="rounded-xl flex flex-col items-center justify-center text-center px-6 py-10 gap-2"
+              style={{ backgroundColor: '#1a1a1a', border: '1px dashed #2f2f2f' }}>
+              <p style={{ fontFamily: "'Playfair Display',serif", fontSize: '20px', color: '#d4a5a5', margin: 0 }}>
+                {tl(lang, { fr: 'Bientôt disponible', ar: 'قريباً' })}
+              </p>
+              <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '12.5px', lineHeight: 1.7, color: '#8a8a8a', margin: 0, maxWidth: '320px' }}>
+                {tl(lang, {
+                  fr: 'Nos modèles à essayer arrivent. La caméra fonctionne déjà : installez-vous, le miroir est prêt.',
+                  ar: 'الموديلات في الطريق. الكاميرا تعمل من الآن: المرآة جاهزة.',
+                })}
+              </p>
+            </div>
+          )}
           <div className="grid grid-cols-3 gap-2">
             {filtered.map(hs => (
               <button key={hs.id} onClick={() => setSelectedHair(hs)}
                 className="relative rounded-xl overflow-hidden"
-                style={{ aspectRatio: '3/4', border: selectedHair.id === hs.id ? '2px solid #d4a5a5' : '2px solid transparent', padding: 0, background: '#1a1a1a', cursor: 'pointer' }}>
+                style={{ aspectRatio: '3/4', border: selectedHair?.id === hs.id ? '2px solid #d4a5a5' : '2px solid transparent', padding: 0, background: '#1a1a1a', cursor: 'pointer' }}>
                 <img src={hs.image} alt="" className="w-full h-full object-cover"
                   style={{ filter: selectedColor.hex !== '#0a0a0a' ? getColorFilter(selectedColor.hex) : 'none' }} loading="lazy" />
                 <div className="absolute bottom-0 left-0 right-0 px-2 py-1.5" style={{ background: 'linear-gradient(to top,rgba(0,0,0,0.7),transparent)' }}>
@@ -620,6 +637,7 @@ export default function VirtualHairTryOn() {
           </div>
 
           {/* Active selection */}
+          {selectedHair && (
           <div className="rounded-xl p-3 flex items-center gap-3" style={{ backgroundColor: '#1a1a1a', border: '1px solid #2a2a2a' }}>
             <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
               <img src={selectedHair.image} alt="" className="w-full h-full object-cover" style={{ filter: selectedColor.hex !== '#0a0a0a' ? getColorFilter(selectedColor.hex) : 'none' }} loading="lazy" />
@@ -629,6 +647,7 @@ export default function VirtualHairTryOn() {
               <p style={{ fontFamily: "'Inter',sans-serif", fontSize: '11px', color: '#8a8a8a' }}>{tl(lang, { fr: selectedColor.nameFr, ar: selectedColor.nameAr })}</p>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>

@@ -39,6 +39,7 @@ import Login from "./pages/Login"
 import LoginModal from './components/LoginModal';
 import NotFound from "./pages/NotFound"
 import Rewards from './pages/Rewards';
+import VirtualHairTryOn from './hair-tryon/VirtualHairTryOn';
 import Wedding from './pages/Wedding';
 import Privacy from './pages/Privacy';
 import EGiftCards from './pages/EGiftCards';
@@ -145,6 +146,7 @@ export default function App() {
         <Route path="/conditions" element={<Conditions />} />
         <Route path="/livraison" element={<Livraison />} />
         <Route path="/rewards" element={<Rewards />} />
+        <Route path="/try-on" element={<VirtualHairTryOn />} />
         <Route path="/wedding" element={<Wedding />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/e-gift-cards" element={<EGiftCards />} />
