@@ -127,8 +127,10 @@ export default function About() {
               that it comes off a later purchase are the two things she needs
               before she commits, so both are stated on the card itself. */}
           <div
+            id="consultation"
             className="animate-in mb-6"
             style={{
+              scrollMarginTop: '96px',
               border: '1px solid var(--tb-border)',
               borderRadius: '16px',
               backgroundColor: 'var(--tb-surface)',
