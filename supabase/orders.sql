@@ -158,5 +158,8 @@ grant select, delete on public.baskets to authenticated;
 -- ------------------------------------------------------------- the shop
 -- Replace this with the address you sign in with. Anyone listed here can
 -- read every order; nobody else can read a single one.
-insert into public.admins (email) values ('CHANGE-ME@example.com')
-  on conflict (email) do nothing;
+-- The addresses themselves are not written here: this repository is public.
+-- Add yours once, by hand, in the SQL editor:
+--
+--   insert into public.admins (email) values ('you@example.com')
+--     on conflict (email) do nothing;
