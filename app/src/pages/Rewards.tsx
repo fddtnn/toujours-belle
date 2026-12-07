@@ -360,10 +360,10 @@ export default function Rewards() {
           <div className="rewards-reveal mb-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { src: '/images/reward-2.png', tnd: 5, points: 500 },
-                { src: '/images/reward-3.png', tnd: 10, points: 1000 },
-                { src: '/images/reward-4.png', tnd: 15, points: 1500 },
-                { src: '/images/reward-5.png', tnd: 20, points: 2000 },
+                { src: '/images/reward-2.jpg', tnd: 5, points: 500 },
+                { src: '/images/reward-3.jpg', tnd: 10, points: 1000 },
+                { src: '/images/reward-4.jpg', tnd: 15, points: 1500 },
+                { src: '/images/reward-5.jpg', tnd: 20, points: 2000 },
               ].map((tier) => (
                 <div
                   key={tier.points}
