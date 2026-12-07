@@ -17,6 +17,10 @@ export interface OrderLine {
   options: string[];
   qty: number;
   unitPrice: number;
+  /** Cart key: the product id and the chosen options, joined by "|". */
+  id?: string;
+  /** Photo of the exact product, so the shop can recognise it at a glance. */
+  image?: string;
 }
 
 export interface OrderDetails {

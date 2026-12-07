@@ -1,6 +1,7 @@
 import {
   createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
 } from 'react';
+import { saveBasket } from '../lib/shopDb';
 
 /* One cart for the whole site.
 
@@ -71,6 +72,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* private mode */ }
+  }, [items]);
+
+  /* A copy of the basket goes to the shop's table too, a moment after it
+     stops changing, so a basket that is filled and then abandoned is still
+     something the shop can see and follow up. Names are recorded in French,
+     the language the shop reads. Failures are silent: the basket on screen
+     is the one that counts. */
+  useEffect(() => {
+    if (items.length === 0) return;
+    const id = window.setTimeout(() => {
+      const total = items.reduce((n, i) => n + i.unitPrice * i.qty, 0);
+      void saveBasket(items, total, 'fr', (i) => i.nameFr);
+    }, 1500);
+    return () => window.clearTimeout(id);
   }, [items]);
 
   const add = useCallback((item: NewItem) => {

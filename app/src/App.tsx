@@ -61,6 +61,7 @@ import PerruquesFrontaux from './pages/PerruquesFrontaux';
 import Resultats from './pages/Resultats';
 import Checkout from './pages/Checkout';
 import RoueDemo from './pages/RoueDemo';
+import Admin from './pages/Admin';
 import WheelPopup from './components/WheelPopup';
 import ImageGuard from './components/ImageGuard';
 
@@ -168,6 +169,7 @@ export default function App() {
         <Route path="/accessoires" element={<Accessoires />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/roue" element={<RoueDemo />} />
+        <Route path="/admin" element={<Admin />} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

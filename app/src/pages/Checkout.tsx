@@ -5,6 +5,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
 import { WHATSAPP } from '../components/SocialLinks';
 import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
+import { saveOrder } from '../lib/shopDb';
 import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck } from 'lucide-react';
 import gsap from 'gsap';
 import CompleteOrderButton from '../components/CompleteOrderButton';
@@ -124,6 +125,10 @@ export default function Checkout() {
     address: form.address.trim(),
     note: form.note.trim(),
     lines: items.map((i) => ({
+      /* the cart key is the product id plus the chosen options, and the
+         photo is kept too, so an order can be matched to the exact piece */
+      id: i.key,
+      image: i.image,
       name: tl(lang, { fr: i.nameFr, ar: i.nameAr }),
       options: i.options,
       qty: i.qty,
@@ -151,6 +156,8 @@ export default function Checkout() {
   const sendOrder = async () => {
     const snapshot = details;
     const r = await sendOrderEmail(snapshot);
+    /* recorded as well as mailed, so the shop has a list it can search */
+    void saveOrder(snapshot, r.ok);
     setPlaced(snapshot);
     setMailed(r.ok ? 'sent' : r.configured ? 'failed' : 'unconfigured');
   };
