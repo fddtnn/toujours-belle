@@ -189,7 +189,7 @@ export default function About() {
             </a>
           </div>
 
-          <a href="/perruques" onClick={(e) => { e.preventDefault(); navigate('/perruques'); }} className="animate-in inline-block transition-all duration-300 hover:-translate-y-0.5" style={{ padding: '14px 36px', borderRadius: '100px', border: '1px solid var(--tb-text)', backgroundColor: 'transparent', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', width: 'fit-content' }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--tb-text)'; e.currentTarget.style.color = 'var(--tb-bg)'; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--tb-text)'; }}>
+          <a href="/perruques-long" onClick={(e) => { e.preventDefault(); navigate('/perruques-long'); }} className="animate-in inline-block transition-all duration-300 hover:-translate-y-0.5" style={{ padding: '14px 36px', borderRadius: '100px', border: '1px solid var(--tb-text)', backgroundColor: 'transparent', color: 'var(--tb-text)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', textDecoration: 'none', width: 'fit-content' }} onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--tb-text)'; e.currentTarget.style.color = 'var(--tb-bg)'; }} onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--tb-text)'; }}>
             {t({ fr: 'Découvrir nos Produits', ar: 'اكتشفي منتجاتنا' })}
           </a>
         </div>

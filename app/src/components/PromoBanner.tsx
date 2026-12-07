@@ -37,8 +37,8 @@ export default function PromoBanner() {
             {t({ fr: 'avec le code', ar: 'مع الكود' })} <strong style={{ fontWeight: 600 }}>BIENVENUE15</strong>
           </p>
           <a
-            href="/perruques"
-            onClick={(e) => { e.preventDefault(); navigate('/perruques'); }}
+            href="/perruques-long"
+            onClick={(e) => { e.preventDefault(); navigate('/perruques-long'); }}
             className="whitespace-nowrap"
             style={{
               padding: 'clamp(8px, 1.5vw, 14px) clamp(16px, 3vw, 36px)',

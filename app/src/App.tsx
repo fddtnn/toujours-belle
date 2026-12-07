@@ -90,7 +90,7 @@ function HomePage() {
 
   /* The home page's panels used to scroll to a demo product block further
      down; they now open the catalogue, which is where the real wigs are. */
-  const goToCatalogue = useCallback(() => navigate('/perruques'), [navigate]);
+  const goToCatalogue = useCallback(() => navigate('/perruques-long'), [navigate]);
 
   return (
     <>

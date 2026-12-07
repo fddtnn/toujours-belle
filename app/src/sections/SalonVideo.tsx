@@ -112,10 +112,10 @@ export default function SalonVideo() {
           </p>
 
           <a
-            href="/perruques"
+            href="/perruques-long"
             onClick={(e) => {
               e.preventDefault();
-              navigate('/perruques');
+              navigate('/perruques-long');
             }}
             className="inline-block transition-colors duration-300"
             style={{

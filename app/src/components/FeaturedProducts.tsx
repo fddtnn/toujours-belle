@@ -82,7 +82,7 @@ export default function FeaturedProducts(_props: FeaturedProductsProps) {
         </div>
 
         <div className="text-center mt-8">
-          <a href="/perruques" onClick={(e) => { e.preventDefault(); navigate('/perruques'); }} className="inline-flex items-center gap-2 group" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tb-text)', textDecoration: 'none' }}>
+          <a href="/perruques-long" onClick={(e) => { e.preventDefault(); navigate('/perruques-long'); }} className="inline-flex items-center gap-2 group" style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--tb-text)', textDecoration: 'none' }}>
             {t({ fr: 'Voir Tout', ar: 'عرض الكل' })}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>

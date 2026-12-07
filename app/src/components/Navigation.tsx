@@ -29,11 +29,11 @@ const searchableItems = [
   { nameFr: 'Hair Care', nameAr: 'العناية بالشعر', href: '/accessoires' },
   { nameFr: 'E-Gift Cards', nameAr: 'بطاقات الهدايا', href: '/e-gift-cards' },
   { nameFr: 'Extensions', nameAr: 'إضافات', href: '/extensions' },
-  { nameFr: 'Perruques', nameAr: 'باروكات', href: '/perruques' },
-  { nameFr: 'Tissages', nameAr: 'نسج', href: '/perruques' },
-  { nameFr: 'Clips', nameAr: 'كليبس', href: '/perruques' },
+  { nameFr: 'Perruques', nameAr: 'باروكات', href: '/perruques-long' },
+  { nameFr: 'Tissages', nameAr: 'نسج', href: '/perruques-long' },
+  { nameFr: 'Clips', nameAr: 'كليبس', href: '/perruques-long' },
   { nameFr: 'Livraison', nameAr: 'التوصيل', href: '/livraison' },
-  { nameFr: 'Paiement', nameAr: 'الدفع', href: '/perruques' },
+  { nameFr: 'Paiement', nameAr: 'الدفع', href: '/livraison' },
 ];
 
 interface CheveuxItem {
@@ -41,6 +41,8 @@ interface CheveuxItem {
   ar: string;
   href: string;
   external?: boolean;
+  /* A label over its own sub-items, not somewhere to go. */
+  heading?: boolean;
   children?: { fr: string; ar: string; href: string }[];
 }
 
@@ -49,6 +51,7 @@ const cheveuxSubmenu: CheveuxItem[] = [
     fr: 'Perruques',
     ar: 'باروكات',
     href: '/perruques',
+    heading: true,
     children: [
       { fr: 'Garçon', ar: 'قصير جداً', href: '/perruques-garcon' },
       { fr: 'Carré', ar: 'كاريه', href: '/perruques-carre-long' },
@@ -265,7 +268,14 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
               >
                 {cheveuxSubmenu.map((item) => (
                   <div key={item.fr}>
-                    {item.external ? (
+                    {item.heading ? (
+                      <p
+                        className="px-5 pt-2.5 pb-1 text-sm"
+                        style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text)', whiteSpace: 'nowrap', fontWeight: 500, margin: 0 }}
+                      >
+                        {tl(lang, { fr: item.fr, ar: item.ar })}
+                      </p>
+                    ) : item.external ? (
                       <a
                         href={item.href}
                         onClick={() => { toggleCheveux(false); document.body.removeAttribute('data-active-menu'); onMenuOpenChange?.(false); }}
@@ -414,7 +424,11 @@ export default function Navigation({ cartCount, onCartClick, onLoginClick, onMen
                 <div className="mt-2 ml-4 flex flex-col gap-3 transition-all duration-300">
                   {cheveuxSubmenu.map((item) => (
                     <div key={item.fr}>
-                      {item.external ? (
+                      {item.heading ? (
+                        <p className="text-sm" style={{ fontWeight: 500, color: 'var(--tb-text)', margin: 0 }}>
+                          {tl(lang, { fr: item.fr, ar: item.ar })}
+                        </p>
+                      ) : item.external ? (
                         <a href={item.href} onClick={() => { setMobileCheveuxOpen(false); }} className="text-sm hover:text-[#d4a5a5] transition-colors duration-300" style={{ fontWeight: 400, color: 'var(--tb-text)' }}>
                           {tl(lang, { fr: item.fr, ar: item.ar })}
                         </a>

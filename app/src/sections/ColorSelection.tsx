@@ -133,7 +133,7 @@ export default function ColorSelection({ onShadeSelect }: ColorSelectionProps) {
 
   const handleShadeClick = (shadeCode: string) => {
     if (onShadeSelect) onShadeSelect(shadeCode);
-    navigate('/perruques');
+    navigate('/perruques-long');
   };
 
   return (
