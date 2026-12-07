@@ -147,3 +147,17 @@ export async function setOrderStatus(id: string, status: string): Promise<boolea
   const { error } = await supabase.from('orders').update({ status }).eq('id', id);
   return !error;
 }
+
+/** Removes an order for good. Only an admin may: the database says so. */
+export async function deleteOrder(id: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.from('orders').delete().eq('id', id);
+  return !error;
+}
+
+/** Same for a basket row. */
+export async function deleteBasket(visitor: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase.from('baskets').delete().eq('visitor', visitor);
+  return !error;
+}

@@ -8,13 +8,14 @@ import { Star, ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* `type` is the hair type in ProductSection each card describes - clicking a
-   card opens the product on it. */
+/* Each card carries the page it belongs to and that page's cheapest
+   configuration, so the figure shown is the one she finds when she gets
+   there. */
 const products = [
-  { nameFr: 'Cheveux ondulés ombre et balayage', nameAr: 'شعر مموج أومبر وبالياج', image: '/images/featured-1.jpg', type: 'kinky', typeFr: 'Demi-perruque', typeAr: 'نصف باروكة', price: 290 },
-  { nameFr: 'Cheveux ondulés noir naturel', nameAr: 'شعر مموج أسود طبيعي', image: '/images/featured-2.jpg', type: 'wavy', typeFr: 'perruque', typeAr: 'باروكة', price: 330 },
-  { nameFr: 'Cheveux lisses noir naturel', nameAr: 'شعر ناعم أسود طبيعي', image: '/images/featured-3.jpg', type: 'straight', typeFr: 'Frange Hd avc cotês', typeAr: 'غرة HD مع جوانب', price: 370 },
-  { nameFr: 'Cheveux lisse noir nero, noir naturel, marron chocolat', nameAr: 'شعر ناعم أسود، أسود طبيعي، بني شوكولاتة', image: '/images/featured-4.jpg', type: 'straight', typeFr: 'Demi perruque', typeAr: 'نصف باروكة', price: 410 },
+  { nameFr: 'Cheveux ondulés ombre et balayage', nameAr: 'شعر مموج أومبر وبالياج', image: '/images/featured-1.jpg', href: '/demi-perruques', typeFr: 'Demi-Perruque', typeAr: 'نصف باروكة', price: 1500 },
+  { nameFr: 'Cheveux ondulés noir naturel', nameAr: 'شعر مموج أسود طبيعي', image: '/images/featured-2.jpg', href: '/perruques-long', typeFr: 'Perruque Longue', typeAr: 'باروكة طويلة', price: 3900 },
+  { nameFr: 'Cheveux lisses noir naturel', nameAr: 'شعر ناعم أسود طبيعي', image: '/images/featured-3.jpg', href: '/franges', typeFr: 'Frange HD avec Côtés', typeAr: 'غرة HD مع جوانب', price: 700 },
+  { nameFr: 'Cheveux lisse noir nero, noir naturel, marron chocolat', nameAr: 'شعر ناعم أسود، أسود طبيعي، بني شوكولاتة', image: '/images/featured-4.jpg', href: '/demi-perruques', typeFr: 'Demi-Perruque', typeAr: 'نصف باروكة', price: 1500 },
 ];
 
 interface FeaturedProductsProps {
@@ -23,7 +24,7 @@ interface FeaturedProductsProps {
   onSelectType: (type: string) => void;
 }
 
-export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps) {
+export default function FeaturedProducts(_props: FeaturedProductsProps) {
   const navigate = useNavigate();
   const { t, lang } = useLanguage();
   const { price: money } = useCurrency();
@@ -57,7 +58,7 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {products.map((p, idx) => (
             <div key={idx} className="fp-card group cursor-pointer rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--tb-bg)', transition: 'all 0.4s ease' }}
-              onClick={() => onSelectType(p.type)}
+              onClick={() => navigate(p.href)}
               onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-6px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(0,0,0,0.08)'; }}
               onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}>
               <div className="overflow-hidden flex items-center justify-center" style={{ aspectRatio: '1/1.2', backgroundColor: '#f5ece8' }}>
@@ -70,7 +71,7 @@ export default function FeaturedProducts({ onSelectType }: FeaturedProductsProps
                 <div className="flex items-center justify-between">
                   <span style={{ fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px', color: 'var(--tb-accent-text)' }}>{t({ fr: `À partir de ${money(p.price)}`, ar: `ابتداءً من ${money(p.price)}`, tr: `${money(p.price)} başlangıç`, ru: `от ${money(p.price)}`, de: `ab ${money(p.price)}`, en: `from ${money(p.price)}`, es: `desde ${money(p.price)}`, it: `da ${money(p.price)}` })}</span>
                 </div>
-                <button onClick={() => onSelectType(p.type)} className="w-full mt-3 py-2.5 rounded-lg transition-colors duration-300" style={{ backgroundColor: 'var(--tb-text)', color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', border: 'none', cursor: 'pointer' }}
+                <button onClick={() => navigate(p.href)} className="w-full mt-3 py-2.5 rounded-lg transition-colors duration-300" style={{ backgroundColor: 'var(--tb-text)', color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500, fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', border: 'none', cursor: 'pointer' }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d4a5a5'; e.currentTarget.style.color = 'var(--tb-text)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--tb-text)'; e.currentTarget.style.color = 'var(--tb-bg)'; }}>
                   {t({ fr: 'Voir le Produit', ar: 'عرض المنتج' })}

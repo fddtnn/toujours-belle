@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import {
-  isAdmin, listOrders, listBaskets, setOrderStatus,
+  isAdmin, listOrders, listBaskets, setOrderStatus, deleteOrder, deleteBasket,
   type OrderRow, type BasketRow,
 } from '../lib/shopDb';
 import type { OrderLine } from '../lib/orderEmail';
 import { useCurrency } from '../context/CurrencyContext';
-import { Search, RefreshCw, Package, ShoppingBag } from 'lucide-react';
+import { Search, RefreshCw, Package, ShoppingBag, Trash2 } from 'lucide-react';
 
 /* The shop's own page: every order, and every basket that was filled and
  * left behind. It is not linked from the site and it is not protected by
@@ -17,6 +17,14 @@ import { Search, RefreshCw, Package, ShoppingBag } from 'lucide-react';
  * Written in French only: one person reads it. */
 
 const STATUSES = ['new', 'appelée', 'payée', 'expédiée', 'annulée'];
+
+/* The delete controls: the same pill as a status, in the warning colour. */
+const delBtn: CSSProperties = {
+  padding: '6px 12px', borderRadius: '999px', cursor: 'pointer',
+  border: '1px solid var(--tb-border)', backgroundColor: 'transparent',
+  color: 'var(--tb-text-muted)',
+  fontFamily: "'Inter', sans-serif", fontSize: '11.5px',
+};
 
 function Lines({ lines }: { lines: OrderLine[] }) {
   const { price } = useCurrency();
@@ -85,6 +93,8 @@ export default function Admin() {
   const [baskets, setBaskets] = useState<BasketRow[]>([]);
   const [tab, setTab] = useState<'orders' | 'baskets'>('orders');
   const [q, setQ] = useState('');
+  /* the row waiting for a second click: deleting is final */
+  const [confirmDel, setConfirmDel] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const ok = await isAdmin();
@@ -312,7 +322,7 @@ export default function Admin() {
                 </p>
               )}
 
-              <div className="flex flex-wrap gap-2 mt-4">
+              <div className="flex flex-wrap items-center gap-2 mt-4">
                 {STATUSES.map((st) => (
                   <button
                     key={st}
@@ -332,6 +342,36 @@ export default function Admin() {
                     {st}
                   </button>
                 ))}
+
+                <span style={{ flex: 1 }} />
+
+                {confirmDel === o.id ? (
+                  <>
+                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: '#c0616f' }}>
+                      Supprimer définitivement ?
+                    </span>
+                    <button
+                      onClick={async () => {
+                        if (await deleteOrder(o.id)) {
+                          setOrders((prev) => prev.filter((x) => x.id !== o.id));
+                        }
+                        setConfirmDel(null);
+                      }}
+                      style={{ ...delBtn, backgroundColor: '#c0616f', color: '#fff', borderColor: '#c0616f' }}
+                    >
+                      Oui
+                    </button>
+                    <button onClick={() => setConfirmDel(null)} style={delBtn}>Non</button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => setConfirmDel(o.id)}
+                    title="Supprimer cette commande"
+                    style={{ ...delBtn, color: '#c0616f', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                  >
+                    <Trash2 size={13} /> Supprimer
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -357,6 +397,37 @@ export default function Admin() {
                 </div>
               </div>
               <Lines lines={b.lines} />
+
+              <div className="flex items-center gap-2 mt-4">
+                <span style={{ flex: 1 }} />
+                {confirmDel === b.visitor ? (
+                  <>
+                    <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: '#c0616f' }}>
+                      Supprimer définitivement ?
+                    </span>
+                    <button
+                      onClick={async () => {
+                        if (await deleteBasket(b.visitor)) {
+                          setBaskets((prev) => prev.filter((x) => x.visitor !== b.visitor));
+                        }
+                        setConfirmDel(null);
+                      }}
+                      style={{ ...delBtn, backgroundColor: '#c0616f', color: '#fff', borderColor: '#c0616f' }}
+                    >
+                      Oui
+                    </button>
+                    <button onClick={() => setConfirmDel(null)} style={delBtn}>Non</button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => setConfirmDel(b.visitor)}
+                    title="Supprimer ce panier"
+                    style={{ ...delBtn, color: '#c0616f', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                  >
+                    <Trash2 size={13} /> Supprimer
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

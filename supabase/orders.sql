@@ -90,6 +90,14 @@ create policy "only the shop updates orders"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- A finished order is the shop's to remove. Nobody else can delete a row:
+-- there is no delete policy for anon at all.
+drop policy if exists "only the shop deletes orders" on public.orders;
+create policy "only the shop deletes orders"
+  on public.orders for delete
+  to authenticated
+  using (public.is_admin());
+
 -- ---------------------------------------------------------------- baskets
 -- One row per visitor, replaced as she adds and removes things. The id is a
 -- random string the browser keeps in localStorage: no account needed, and
@@ -151,7 +159,7 @@ create policy "only the shop deletes baskets"
 -- and this project has none by default. Without these the browser cannot
 -- even insert. Note what is NOT here: anon may never select anything.
 grant insert on public.orders to anon, authenticated;
-grant select, update on public.orders to authenticated;
+grant select, update, delete on public.orders to authenticated;
 grant insert, update on public.baskets to anon, authenticated;
 -- A filtered UPDATE needs SELECT on the column it filters by. The grant is
 -- only the privilege: anon has no select policy, so it still reads nothing.

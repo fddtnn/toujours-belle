@@ -45,7 +45,6 @@ export default function OnlineOnlyNotice() {
     try { sessionStorage.setItem(SEEN + ':' + lang, '1'); } catch { /* nothing to do */ }
     setOpen(false);
     /* the prize wheel waits for this rather than stacking on top of us */
-    window.dispatchEvent(new Event('tb:notice-accepted'));
   };
 
   const points = [
