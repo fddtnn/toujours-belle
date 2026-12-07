@@ -61,6 +61,7 @@ import PerruquesFrontaux from './pages/PerruquesFrontaux';
 import Resultats from './pages/Resultats';
 import Checkout from './pages/Checkout';
 import RoueDemo from './pages/RoueDemo';
+import WheelPopup from './components/WheelPopup';
 import ImageGuard from './components/ImageGuard';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -171,6 +172,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <OnlineOnlyNotice />
+      <WheelPopup />
       <BackButton />
       <ImageGuard />
       <PageControls />
