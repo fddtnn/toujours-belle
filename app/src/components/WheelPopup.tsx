@@ -20,6 +20,10 @@ export default function WheelPopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    /* The shop's own pages are not a place to be offered a prize. */
+    const path = window.location.hash.replace(/^#/, '');
+    if (path.startsWith('/admin') || path.startsWith('/roue')) return;
+
     let played = false;
     let skipped = false;
     try {
