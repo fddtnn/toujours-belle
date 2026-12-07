@@ -5,7 +5,7 @@ import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
 import { WHATSAPP } from '../components/SocialLinks';
 import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
-import { MapPin, Phone, User, Home, StickyNote } from 'lucide-react';
+import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck } from 'lucide-react';
 import gsap from 'gsap';
 import CompleteOrderButton from '../components/CompleteOrderButton';
 
@@ -274,6 +274,136 @@ export default function Checkout() {
               {placed.name} · {placed.phone}<br />
               {placed.city} — {placed.address}
             </p>
+          </div>
+
+          {/* What happens next, so the wait after "we will call you" has a
+              shape to it. Nothing here is a tracking promise: the shop calls
+              and ships by hand. */}
+          <div className="mt-10 text-start" style={{ textAlign: isRTL ? 'right' : 'left' }}>
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', serif", fontWeight: 400,
+                fontSize: 'clamp(1.3rem, 3vw, 1.7rem)', color: 'var(--tb-text)',
+                marginBottom: '16px',
+              }}
+            >
+              {tl(lang, {
+                fr: 'La suite', ar: '\u0627\u0644\u062e\u0637\u0648\u0627\u062a \u0627\u0644\u0642\u0627\u062f\u0645\u0629',
+                en: 'What happens next', es: 'Lo que sigue', it: 'I prossimi passi',
+                de: 'Wie es weitergeht', tr: 'S\u0131radaki ad\u0131mlar', ru: '\u0427\u0442\u043e \u0434\u0430\u043b\u044c\u0448\u0435',
+              })}
+            </h2>
+
+            <div className="flex flex-col gap-3">
+              {[
+                {
+                  done: true,
+                  Icon: Check,
+                  title: tl(lang, {
+                    fr: 'Commande re\u00e7ue', ar: '\u062a\u0645 \u0627\u0633\u062a\u0644\u0627\u0645 \u0627\u0644\u0637\u0644\u0628',
+                    en: 'Order received', es: 'Pedido recibido', it: 'Ordine ricevuto',
+                    de: 'Bestellung eingegangen', tr: 'Sipari\u015f al\u0131nd\u0131', ru: '\u0417\u0430\u043a\u0430\u0437 \u043f\u043e\u043b\u0443\u0447\u0435\u043d',
+                  }),
+                  desc: tl(lang, {
+                    fr: 'Nous avons bien re\u00e7u votre commande.',
+                    ar: '\u0648\u0635\u0644\u0646\u0627 \u0637\u0644\u0628\u0643\u0650 \u0628\u0646\u062c\u0627\u062d.',
+                    en: 'We have received your order.',
+                    es: 'Hemos recibido su pedido.',
+                    it: 'Abbiamo ricevuto il suo ordine.',
+                    de: 'Wir haben Ihre Bestellung erhalten.',
+                    tr: 'Sipari\u015finizi ald\u0131k.',
+                    ru: '\u041c\u044b \u043f\u043e\u043b\u0443\u0447\u0438\u043b\u0438 \u0432\u0430\u0448 \u0437\u0430\u043a\u0430\u0437.',
+                  }),
+                },
+                {
+                  done: false,
+                  Icon: Package,
+                  title: tl(lang, {
+                    fr: 'Pr\u00e9paration du colis', ar: '\u062a\u062c\u0647\u064a\u0632 \u0627\u0644\u0637\u0631\u062f',
+                    en: 'Preparing your parcel', es: 'Preparaci\u00f3n del paquete', it: 'Preparazione del pacco',
+                    de: 'Paket wird vorbereitet', tr: 'Paket haz\u0131rlan\u0131yor', ru: '\u0421\u0431\u043e\u0440\u043a\u0430 \u043f\u043e\u0441\u044b\u043b\u043a\u0438',
+                  }),
+                  desc: tl(lang, {
+                    fr: 'Notre \u00e9quipe pr\u00e9pare l\u2019exp\u00e9dition.',
+                    ar: '\u0641\u0631\u064a\u0642\u0646\u0627 \u064a\u062c\u0647\u0651\u0632 \u0627\u0644\u0634\u062d\u0646\u0629.',
+                    en: 'Our team is getting it ready to ship.',
+                    es: 'Nuestro equipo prepara el env\u00edo.',
+                    it: 'Il nostro team prepara la spedizione.',
+                    de: 'Unser Team bereitet den Versand vor.',
+                    tr: 'Ekibimiz g\u00f6nderimi haz\u0131rl\u0131yor.',
+                    ru: '\u041d\u0430\u0448\u0430 \u043a\u043e\u043c\u0430\u043d\u0434\u0430 \u0433\u043e\u0442\u043e\u0432\u0438\u0442 \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0443.',
+                  }),
+                },
+                {
+                  done: false,
+                  Icon: Truck,
+                  title: tl(lang, {
+                    fr: 'En route', ar: '\u0641\u064a \u0627\u0644\u0637\u0631\u064a\u0642',
+                    en: 'On its way', es: 'En camino', it: 'In viaggio',
+                    de: 'Unterwegs', tr: 'Yolda', ru: '\u0412 \u043f\u0443\u0442\u0438',
+                  }),
+                  desc: tl(lang, {
+                    fr: 'Nous vous pr\u00e9venons d\u00e8s que le colis part. Livr\u00e9e en 5-10 jrs.',
+                    ar: '\u0646\u062e\u0628\u0631\u0643\u0650 \u0641\u0648\u0631 \u0634\u062d\u0646 \u0627\u0644\u0637\u0631\u062f. \u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u062e\u0644\u0627\u0644 5-10 \u0623\u064a\u0627\u0645.',
+                    en: 'We let you know as soon as it ships. Delivered in 5-10 days.',
+                    es: 'Le avisamos en cuanto salga. Entrega en 5-10 d\u00edas.',
+                    it: 'La avvisiamo appena parte. Consegna in 5-10 giorni.',
+                    de: 'Wir melden uns, sobald es verschickt ist. Lieferung in 5-10 Tagen.',
+                    tr: 'Kargoya verilir verilmez haber veriyoruz. 5-10 g\u00fcnde teslim.',
+                    ru: '\u0421\u043e\u043e\u0431\u0449\u0438\u043c, \u043a\u0430\u043a \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u043c. \u0414\u043e\u0441\u0442\u0430\u0432\u043a\u0430 5-10 \u0434\u043d\u0435\u0439.',
+                  }),
+                },
+              ].map((step, i) => (
+                <div
+                  key={i}
+                  style={{ ...card, padding: '18px 20px', opacity: step.done ? 1 : 0.82 }}
+                >
+                  <div className="flex items-center gap-3" style={{ flexDirection: isRTL ? 'row-reverse' : 'row' }}>
+                    <span
+                      className="flex items-center justify-center shrink-0"
+                      style={{
+                        width: '34px', height: '34px', borderRadius: '50%',
+                        backgroundColor: step.done ? 'var(--tb-text)' : 'var(--tb-card)',
+                        color: step.done ? 'var(--tb-bg)' : 'var(--tb-accent-text)',
+                        border: step.done ? 'none' : '1px solid var(--tb-border)',
+                      }}
+                    >
+                      <step.Icon size={16} strokeWidth={2} />
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
+                        letterSpacing: '0.14em', textTransform: 'uppercase',
+                        color: 'var(--tb-text-muted)',
+                      }}
+                    >
+                      {tl(lang, {
+                        fr: '\u00c9tape', ar: '\u0627\u0644\u062e\u0637\u0648\u0629', en: 'Step', es: 'Paso',
+                        it: 'Passo', de: 'Schritt', tr: 'Ad\u0131m', ru: '\u0428\u0430\u0433',
+                      })}{' '}{i + 1}
+                    </span>
+                  </div>
+                  <p
+                    className="mt-3"
+                    style={{
+                      fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '15px',
+                      color: 'var(--tb-text)',
+                    }}
+                  >
+                    {step.title}
+                  </p>
+                  <p
+                    className="mt-1"
+                    style={{
+                      fontFamily: "'Inter', sans-serif", fontSize: '13px', lineHeight: 1.6,
+                      color: 'var(--tb-text-muted)',
+                    }}
+                  >
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* The order could not be mailed, so the buyer is given the same
