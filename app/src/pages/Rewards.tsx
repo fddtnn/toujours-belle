@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLanguage, tl } from '../context/LanguageContext';
+import { useCurrency } from '../context/CurrencyContext';
 import {
   Star, Heart, UserPlus, ShoppingBag, Calendar, MessageSquare,
   Check, Mail, FileText, Instagram, Facebook, Music2
@@ -149,6 +150,7 @@ const tiers: Tier[] = [
 
 export default function Rewards() {
   const { lang } = useLanguage();
+  const { price: money } = useCurrency();
   const navigate = useNavigate();
   const pageRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState('');
@@ -192,6 +194,8 @@ export default function Rewards() {
     ar: 'استخدام نقاطك سهل! سجلي الدخول واختي مكافأة مؤهلة عند الدفع.',
   }),
     redeemBtn: tl(lang, { fr: 'Utiliser mes points', ar: 'استبدلي نقاطك' }),
+    offLabel: tl(lang, { fr: 'OFF', ar: '\u062e\u0635\u0645', en: 'OFF', es: 'OFF', it: 'OFF', de: 'RABATT', tr: '\u0130ND\u0130R\u0130M', ru: '\u0421\u041a\u0418\u0414\u041a\u0410' }),
+    pointsWord: tl(lang, { fr: 'points', ar: '\u0646\u0642\u0637\u0629', en: 'points', es: 'puntos', it: 'punti', de: 'Punkte', tr: 'puan', ru: '\u0431\u0430\u043b\u043b\u043e\u0432' }),
     earnPoints: tl(lang, { fr: 'Façons de gagner des points', ar: 'طرق كسب النقاط' }),
     vipTitle: tl(lang, { fr: 'Niveaux VIP', ar: 'مستويات النخبة' }),
     vipSubtitle: tl(lang, { fr: 'Plus vous dépensez, plus vous montez en grade', ar: 'كلما أنفقت أكثر، ارتفع مستواكِ' }),
@@ -354,21 +358,54 @@ export default function Rewards() {
           </p>
 
           <div className="rewards-reveal mb-10">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                '/images/reward-2.png',
-                '/images/reward-3.png',
-                '/images/reward-4.png',
-                '/images/reward-5.png',
-              ].map((src, idx) => (
-                <div key={idx} className="flex items-center justify-center" style={{ minHeight: '120px' }}>
+                { src: '/images/reward-2.png', tnd: 5, points: 500 },
+                { src: '/images/reward-3.png', tnd: 10, points: 1000 },
+                { src: '/images/reward-4.png', tnd: 15, points: 1500 },
+                { src: '/images/reward-5.png', tnd: 20, points: 2000 },
+              ].map((tier) => (
+                <div
+                  key={tier.points}
+                  className="relative overflow-hidden rounded-xl"
+                  style={{ aspectRatio: '3.4 / 1', backgroundColor: '#2b2320' }}
+                >
                   <img
-                    src={src}
-                    alt={`Reward ${idx + 1}`}
-                    className="object-contain"
-                    style={{ maxHeight: '140px', width: 'auto', display: 'block' }}
+                    src={tier.src}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover"
                     loading="lazy"
                   />
+                  <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0,0,0,0.28)' }} />
+                  <div className="absolute inset-0 flex items-center justify-center gap-2 sm:gap-3 px-2">
+                    <span
+                      style={{
+                        fontFamily: "'Playfair Display', serif",
+                        fontSize: 'clamp(17px, 1.7vw, 26px)',
+                        color: '#ffffff',
+                        fontWeight: 500,
+                        lineHeight: 1.1,
+                        textShadow: '0 1px 6px rgba(0,0,0,0.45)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {money(tier.tnd)} {t.offLabel}
+                    </span>
+                    <span style={{ width: '1px', height: '46%', flex: 'none', backgroundColor: 'rgba(255,255,255,0.7)' }} />
+                    <span
+                      style={{
+                        fontFamily: "'Inter', sans-serif",
+                        fontSize: 'clamp(10px, 0.95vw, 13px)',
+                        color: '#ffffff',
+                        fontWeight: 400,
+                        textShadow: '0 1px 6px rgba(0,0,0,0.45)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {tier.points} {t.pointsWord}
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
