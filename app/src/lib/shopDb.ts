@@ -80,8 +80,9 @@ export async function saveOrder(o: OrderDetails, emailed: boolean): Promise<void
       name: o.name, phone: o.phone, city: o.city, address: o.address,
       note: o.note, total: o.total, lang: o.lang, lines: o.lines, emailed,
     });
+    /* same reason as saveBasket: no filtered update without SELECT */
     const v = visitorId();
-    if (v) await supabase.from('baskets').update({ ordered: true }).eq('visitor', v);
+    if (v) await supabase.from('baskets').upsert({ visitor: v, ordered: true }, { onConflict: 'visitor' });
   } catch {
     /* the order is already on its way by mail */
   }
@@ -99,14 +100,16 @@ export async function saveBasket(
   if (!visitor) return;
   const lines = cartLines(items, lang, nameOf);
   try {
-    const { error } = await supabase
+    /* An upsert, not update-then-insert: an UPDATE ... WHERE visitor = x
+       needs SELECT on the column it filters by, and the browser has no
+       SELECT here on purpose. ON CONFLICT has no WHERE clause, so it writes
+       with insert and update rights alone. */
+    await supabase
       .from('baskets')
-      .update({ lines, total, lang, updated_at: new Date().toISOString() })
-      .eq('visitor', visitor);
-    /* An update that matched no row means this is the first time: the insert
-       policy allows exactly one row per visitor id. */
-    if (error) return;
-    await supabase.from('baskets').insert({ visitor, lines, total, lang });
+      .upsert(
+        { visitor, lines, total, lang, updated_at: new Date().toISOString() },
+        { onConflict: 'visitor' },
+      );
   } catch {
     /* a basket that failed to record is not worth a word to the buyer */
   }
