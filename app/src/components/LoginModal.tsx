@@ -76,7 +76,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    if (otp.length !== 6) {
+    if (otp.length < 6) {
       setError(t.needSixDigits);
       return;
     }
@@ -110,14 +110,14 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     privacyPolicy: tl(lang, { fr: "Politique de confidentialité", ar: "سياسة الخصوصية", tr: "Gizlilik politikası", ru: "Политика конфиденциальности", de: "Datenschutzerklärung", en: "Privacy policy", es: "Política de privacidad", it: "Informativa sulla privacy" }),
     submit: tl(lang, { fr: "Continuer", ar: "متابعة", tr: "Devam", ru: "Продолжить", de: "Weiter", en: "Continue", es: "Continuar", it: "Continua" }),
     noPassword: tl(lang, {
-      fr: "Pas de mot de passe : nous vous envoyons un code à 6 chiffres.",
-      ar: "بدون كلمة مرور: نرسل لكِ رمزاً من 6 أرقام.",
-      tr: "Şifre yok: size 6 haneli bir kod gönderiyoruz.",
-      ru: "Без пароля: мы пришлём вам код из 6 цифр.",
-      de: "Kein Passwort: Wir senden Ihnen einen 6-stelligen Code.",
-      en: "No password: we send you a 6-digit code.",
-      es: "Sin contraseña: te enviamos un código de 6 dígitos.",
-      it: "Nessuna password: ti inviamo un codice di 6 cifre.",
+      fr: "Pas de mot de passe : nous vous envoyons un code de vérification.",
+      ar: "بدون كلمة مرور: نرسل لكِ رمز تحقق.",
+      tr: "Şifre yok: size bir doğrulama kodu gönderiyoruz.",
+      ru: "Без пароля: мы пришлём вам код подтверждения.",
+      de: "Kein Passwort: Wir senden Ihnen einen Bestätigungscode.",
+      en: "No password: we send you a verification code.",
+      es: "Sin contraseña: te enviamos un código de verificación.",
+      it: "Nessuna password: ti inviamo un codice di verifica.",
     }),
     enterOtp: tl(lang, { fr: "Entrez le code", ar: "أدخلي الرمز", tr: "Kodu girin", ru: "Введите код", de: "Code eingeben", en: "Enter the code", es: "Introduce el código", it: "Inserisci il codice" }),
     otpSent: tl(lang, { fr: "Code envoyé à", ar: "تم إرسال الرمز إلى", tr: "Kod gönderildi:", ru: "Код отправлен на", de: "Code gesendet an", en: "Code sent to", es: "Código enviado a", it: "Codice inviato a" }),
@@ -140,7 +140,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
       it: "Senza email. I tuoi punti restano su questo dispositivo finché non crei un account.",
     }),
     invalidEmail: tl(lang, { fr: "Veuillez entrer un email valide", ar: "يرجى إدخال بريد إلكتروني صالح", tr: "Lütfen geçerli bir e-posta girin", ru: "Введите действительный email", de: "Bitte geben Sie eine gültige E-Mail ein", en: "Please enter a valid email", es: "Introduce un email válido", it: "Inserisci un'email valida" }),
-    needSixDigits: tl(lang, { fr: "Veuillez entrer le code à 6 chiffres", ar: "يرجى إدخال الرمز المكون من 6 أرقام", tr: "Lütfen 6 haneli kodu girin", ru: "Введите код из 6 цифр", de: "Bitte geben Sie den 6-stelligen Code ein", en: "Please enter the 6-digit code", es: "Introduce el código de 6 dígitos", it: "Inserisci il codice di 6 cifre" }),
+    needSixDigits: tl(lang, { fr: "Veuillez entrer le code reçu par e-mail", ar: "يرجى إدخال الرمز المرسل إلى بريدكِ", tr: "Lütfen e-postayla gelen kodu girin", ru: "Введите код из письма", de: "Bitte geben Sie den per E-Mail erhaltenen Code ein", en: "Please enter the code sent to your email", es: "Introduce el código enviado a tu correo", it: "Inserisci il codice ricevuto via e-mail" }),
     badCode: tl(lang, { fr: "Code invalide ou expiré", ar: "رمز غير صالح أو منتهي الصلاحية", tr: "Geçersiz veya süresi dolmuş kod", ru: "Неверный или просроченный код", de: "Ungültiger oder abgelaufener Code", en: "Invalid or expired code", es: "Código no válido o caducado", it: "Codice non valido o scaduto" }),
     demoCode: tl(lang, { fr: "Votre code (démo)", ar: "رمزكِ (تجريبي)", tr: "Kodunuz (demo)", ru: "Ваш код (демо)", de: "Ihr Code (Demo)", en: "Your code (demo)", es: "Tu código (demo)", it: "Il tuo codice (demo)" }),
   };
@@ -394,10 +394,10 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 type="text"
                 inputMode="numeric"
                 value={otp}
-                onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                placeholder="------"
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                placeholder=""
                 aria-label={t.enterOtp}
-                maxLength={6}
+                maxLength={10}
                 required
                 className="w-full text-center tracking-[0.5em]"
                 style={{ ...fieldStyle, padding: "15px 16px", fontSize: "22px", fontWeight: 600 }}
