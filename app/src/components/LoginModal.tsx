@@ -465,11 +465,6 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           )}
         </div>
 
-        <div className="px-8 py-4 text-center" style={{ borderTop: "1px solid var(--glass-border)" }}>
-          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: "11px", color: "var(--tb-text-muted)" }}>
-            www.toujours-belle.com
-          </p>
-        </div>
       </div>
 
       {/* Terms of Service */}
