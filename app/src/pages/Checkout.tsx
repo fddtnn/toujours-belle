@@ -108,6 +108,10 @@ export default function Checkout() {
     name: '', phone: '', city: '', address: '', note: '',
   });
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
+  /* The terms have to be accepted before an order can leave - unticked, the
+     confirm button refuses to start and says why. */
+  const [cgv, setCgv] = useState(false);
+  const [cgvTouched, setCgvTouched] = useState(false);
   const [done, setDone] = useState(false);
   const [mailed, setMailed] = useState<'sent' | 'unconfigured' | 'failed' | null>(null);
   /* the basket is cleared when the order goes out, so the confirmation keeps
@@ -116,7 +120,7 @@ export default function Checkout() {
 
   const required: Field[] = ['name', 'phone', 'city', 'address'];
   const missing = required.filter((f) => !form[f].trim());
-  const ready = missing.length === 0 && items.length > 0;
+  const ready = missing.length === 0 && items.length > 0 && cgv;
 
   const details = useMemo<OrderDetails>(() => ({
     name: form.name.trim(),
@@ -150,6 +154,7 @@ export default function Checkout() {
      otherwise the confirmation would cut the button off mid-drive. */
   const canStart = () => {
     setTouched({ name: true, phone: true, city: true, address: true });
+    setCgvTouched(true);
     return ready;
   };
 
@@ -600,7 +605,64 @@ export default function Checkout() {
               </div>
             </div>
 
-            <div className="mt-5">
+            {/* Acceptance sits directly above the button it gates, so the
+                sentence is read before the tap rather than after it. */}
+            <label
+              className="flex items-start gap-3 mt-5 cursor-pointer"
+              style={{ flexDirection: isRTL ? 'row-reverse' : 'row', textAlign: isRTL ? 'right' : 'left' }}
+            >
+              <input
+                type="checkbox"
+                checked={cgv}
+                onChange={(e) => { setCgv(e.target.checked); setCgvTouched(true); }}
+                className="cursor-pointer"
+                style={{
+                  width: '18px',
+                  height: '18px',
+                  marginTop: '2px',
+                  flexShrink: 0,
+                  accentColor: '#d4a5a5',
+                  cursor: 'pointer',
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: '13px',
+                  lineHeight: 1.6,
+                  color: 'var(--tb-text-secondary)',
+                }}
+              >
+                {tl(lang, { fr: 'J’ai lu et j’accepte les ', ar: 'قرأتُ وأوافق على ' })}
+                <a
+                  href="#/conditions"
+                  onClick={(e) => { e.stopPropagation(); e.preventDefault(); navigate('/conditions'); }}
+                  style={{ color: 'var(--tb-accent-text)', textDecoration: 'underline', textUnderlineOffset: '2px' }}
+                >
+                  {tl(lang, { fr: 'Conditions Générales de Vente', ar: 'الشروط العامة للبيع' })}
+                </a>
+                {tl(lang, { fr: ' de Toujours Belle.', ar: ' الخاصة بـ Toujours Belle.' })}
+              </span>
+            </label>
+
+            {cgvTouched && !cgv && (
+              <p
+                className="mt-2"
+                style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: '12px',
+                  color: '#e2a0a0',
+                  textAlign: isRTL ? 'right' : 'left',
+                }}
+              >
+                {tl(lang, {
+                  fr: 'Merci d’accepter les Conditions Générales de Vente pour continuer.',
+                  ar: 'يرجى الموافقة على الشروط العامة للبيع للمتابعة.',
+                })}
+              </p>
+            )}
+
+            <div className="mt-4">
               <CompleteOrderButton
                 label={tl(lang, { fr: 'Confirmer la commande', ar: 'تأكيد الطلب' })}
                 busyLabel={tl(lang, { fr: 'Envoi de la commande', ar: 'جارٍ إرسال الطلب' })}

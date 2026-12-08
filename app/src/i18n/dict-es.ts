@@ -690,4 +690,11 @@ export const DICT_ES: Record<string, string> = {
   'Une transparence totale pour une expérience sereine': 'Transparencia total para una experiencia tranquila',
   'Livraison en 5 à 10 jours. Les frais à l’étranger sont réglés au transporteur ou à la douane, jamais à nous.': 'Entrega en 5 a 10 días. Los gastos en el extranjero se pagan al transportista o a la aduana, nunca a nosotros.',
 
+
+  // --- checkout: terms acceptance ----------------------------------------
+  'J’ai lu et j’accepte les ': 'He leído y acepto las ',
+  'Conditions Générales de Vente': 'Condiciones Generales de Venta',
+  ' de Toujours Belle.': ' de Toujours Belle.',
+  'Merci d’accepter les Conditions Générales de Vente pour continuer.': 'Acepte las Condiciones Generales de Venta para continuar.',
+
 };
