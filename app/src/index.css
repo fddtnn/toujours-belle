@@ -462,21 +462,31 @@ body {
    The cream wash also had to go: it is a horizontal gradient sized for a
    wide frame, and on a narrow one the whole width sits inside its 95% end. */
 @media (max-width: 640px) {
-  /* the phone now loads a portrait cut of the shot (hero-main-mobile.jpg),
-     so it no longer has to anchor to the right edge to find the hair */
+  /* hero-main-mobile.jpg is cut to the phone's own 1122x2432 frame: the
+     photograph sits at its native size at the top and fades into a dark
+     floor that the copy sits on. Two things follow.
+
+     The picture no longer has to be blown up - it was being scaled 1.81x
+     before, which is what made it look soft.
+
+     And the scrim is in the file now, so the CSS one has to go: stacking it
+     on top is what made the photograph read dark. What is left is a short
+     lift at the very bottom, for phones whose aspect is taller than the
+     file's and which therefore see a little less of the dark floor.
+
+     Anchoring to the top keeps her head safe: a phone wider than 0.461
+     crops the frame vertically, and from the top it only ever eats into the
+     floor below her. */
   .tb-hero-img {
-    object-position: 50% 50%;
+    object-position: 50% 0%;
   }
 
   .tb-hero-wash {
     background: linear-gradient(
       to top,
-      rgba(24, 16, 16, 0.90) 0%,
-      rgba(24, 16, 16, 0.86) 20%,
-      rgba(24, 16, 16, 0.74) 38%,
-      rgba(24, 16, 16, 0.58) 56%,
-      rgba(24, 16, 16, 0.24) 74%,
-      transparent 94%
+      rgba(24, 16, 16, 0.34) 0%,
+      rgba(24, 16, 16, 0.12) 16%,
+      transparent 30%
     ) !important;
   }
 
@@ -488,6 +498,11 @@ body {
     padding-bottom: 19vh;
   }
 
+  /* No card on the phone. The darkening the copy needs is painted into
+     hero-main-mobile.jpg instead: the picture fades from below her chin into
+     a near-black floor, so the text gets a dark backdrop with no edges, no
+     panel and no blur laid over the photograph. Her head and hair are never
+     touched, and the frame is her own 1122x2432 cut, so nothing is blown up. */
   .tb-hero-glass {
     background-color: transparent;
     backdrop-filter: none;
@@ -495,9 +510,8 @@ body {
     border: none;
     box-shadow: none;
     padding: 0;
-    /* With no padding left, a 28px corner radius on a clipping box bites into
-       the first line: it ate the "1" of "100% CHEVEUX NATURELS". The plate is
-       invisible here anyway, so neither the rounding nor the clip is wanted. */
+    /* a corner radius on a clipping box with no padding bit into the first
+       line - it ate the "1" of "100% CHEVEUX NATURELS" */
     border-radius: 0;
     overflow: visible;
     margin-left: 7vw !important;
@@ -516,6 +530,27 @@ body {
     color: #1a1a1a !important;
   }
 }
+
+/* A short phone - an SE, or an older 9:16 Android - puts the copy far higher
+   up the frame than a tall one does: its hero box is the same 100vh but the
+   promo bar eats a fixed 116px of it, so the headline can start inside the
+   top third of the picture, well above the floor baked into the file. The
+   floor cannot be raised to meet it without covering her face, so those
+   screens, and only those, get a gradient over the lower half as well. */
+@media (max-width: 640px) and (min-aspect-ratio: 1 / 2) {
+  .tb-hero-wash {
+    background: linear-gradient(
+      to top,
+      rgba(20, 14, 13, 0.92) 0%,
+      rgba(20, 14, 13, 0.90) 50%,
+      rgba(20, 14, 13, 0.86) 72%,
+      rgba(20, 14, 13, 0.52) 82%,
+      rgba(20, 14, 13, 0.16) 90%,
+      transparent 97%
+    ) !important;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .tb-hero-glass::before {
