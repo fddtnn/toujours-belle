@@ -4,9 +4,8 @@ import { hairstyles, type Hairstyle } from './hairstyles';
 import { hairColors, getColorFilter, type HairColor } from './colorUtils';
 import {
   Camera, Upload, Download, RotateCcw, Sparkles,
-  Droplets, AlertCircle, ArrowLeft
+  Droplets, AlertCircle
 } from 'lucide-react';
-import { useNavigate } from 'react-router';
 
 /* ─── HELPERS ─── */
 function loadScript(src: string): Promise<void> {
@@ -460,20 +459,11 @@ export default function VirtualHairTryOn() {
   /* Every style at once: the cut tabs were taken out. */
   const filtered = hairstyles;
 
-  const navigate = useNavigate();
   return (
     <div className="min-h-screen w-full" style={{ backgroundColor: '#0f0f0f', color: '#faf6f4' }}>
-      {/* Back to Home */}
-      <button
-        onClick={() => navigate('/')}
-        className="flex items-center gap-2 m-4 text-sm transition-colors hover:text-[#d4a5a5]"
-        style={{ color: '#8a8a8a' }}
-      >
-        <ArrowLeft size={18} />
-        {tl(lang, { fr: "Retour à l'accueil", ar: 'العودة إلى الرئيسية' })}
-      </button>
+      {/* No back link here: the site-wide floating BackButton already covers it. */}
       {/* Header */}
-      <div className="text-center px-4" style={{ padding: '10px 0 25px' }}>
+      <div className="text-center px-4" style={{ padding: '70px 0 25px' }}>
         <div className="flex items-center justify-center gap-2 mb-2">
           <Sparkles size={18} color="#d4a5a5" />
           <p style={{ fontFamily: "'Inter',sans-serif", fontWeight: 500, fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#d4a5a5' }}>
