@@ -122,7 +122,9 @@ set search_path = public
 as $$
 declare
   v_from timestamptz;
-  v_to   timestamptz := now();
+  -- La borne haute ne sert qu'a « hier » : ailleurs elle excluait les visites
+  -- de l'instant meme, donc elle part a l'infini.
+  v_to   timestamptz := 'infinity'::timestamptz;
 begin
   if not public.is_admin() then
     return '{}'::jsonb;
