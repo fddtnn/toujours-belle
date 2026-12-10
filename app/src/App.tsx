@@ -15,6 +15,7 @@ import TrustBar from './components/TrustBar';
 import Navigation from './components/Navigation';
 import CartDrawer from './components/CartDrawer';
 import { CartProvider, useCart } from './context/CartContext';
+import { recordVisit } from './lib/analytics';
 import WhatsAppButton from './components/WhatsAppButton';
 import OnlineOnlyNotice from './components/OnlineOnlyNotice';
 import PageControls from './components/PageControls';
@@ -134,6 +135,11 @@ function GlobalCartDrawer() {
 }
 
 export default function App() {
+  /* One line in the audience table per visit, so the shop can see how many
+     people came, from where and on what. It writes nothing identifying and
+     calls no outside service - see lib/analytics.ts. */
+  useEffect(() => { void recordVisit(); }, []);
+
   return (
     <ThemeProvider>
     <LanguageProvider>

@@ -161,3 +161,38 @@ export async function deleteBasket(visitor: string): Promise<boolean> {
   const { error } = await supabase.from('baskets').delete().eq('visitor', visitor);
   return !error;
 }
+
+/* ------------------------------------------------------------- audience */
+/* Both come back empty for anyone who is not in public.admins, and both
+   return totals only - there is no policy that would let even the shop read
+   the visits table row by row. See supabase/visits.sql. */
+
+export interface PeriodCount { visits: number; visitors: number }
+export interface Overview {
+  today?: PeriodCount; yesterday?: PeriodCount; d7?: PeriodCount;
+  d30?: PeriodCount; d90?: PeriodCount; all?: PeriodCount;
+}
+export interface Slice { key: string; visits: number; visitors: number }
+export interface Breakdown {
+  countries: Slice[]; os: Slice[]; sources: Slice[];
+  pages: Slice[]; daily: Slice[];
+}
+
+export async function visitOverview(): Promise<Overview | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('visit_overview');
+  if (error) return null;
+  return (data ?? {}) as Overview;
+}
+
+/** p_days: 0 today, -1 yesterday, 7/30/90 a window, null everything. */
+export async function visitBreakdown(days: number | null): Promise<Breakdown | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('visit_breakdown', { p_days: days });
+  if (error) return null;
+  const d = (data ?? {}) as Partial<Breakdown>;
+  return {
+    countries: d.countries ?? [], os: d.os ?? [], sources: d.sources ?? [],
+    pages: d.pages ?? [], daily: d.daily ?? [],
+  };
+}
