@@ -4,10 +4,10 @@ import { visitorId } from './shopDb';
 /* Who comes to the shop, counted without following anyone around.
  *
  * One row per session: the random id the basket already uses, a two-letter
- * country, a system, where she arrived from, and the first page. No IP
- * address is stored, and none is sent anywhere - the country is read from
- * the browser's own time zone rather than looked up at some third party, so
- * the visit never leaves this site. See supabase/visits.sql.
+ * country, a system, where she arrived from, and the first page. The IP
+ * address is never stored - only the country it resolves to, asked once per
+ * visitor per month and kept in her own browser in between. See
+ * supabase/visits.sql.
  *
  * Like everything else in shopDb, it must never break a page: every failure
  * is swallowed. */
@@ -35,10 +35,18 @@ export function detectOs(): string {
 
 /* ----------------------------------------------------------------- country */
 
-/* Time zone to country. It is an approximation and it is deliberate: the
-   alternative is handing every visitor's IP address to a geolocation API on
-   every visit. A zone that is not listed falls back to the language tag's
-   region (fr-TN -> TN), then to blank. */
+/* Two ways of telling where someone is, used in that order.
+ *
+ * The first asks a geolocation endpoint, which sees the IP address and
+ * answers with a country. The answer is kept in this browser for a month, so
+ * a returning visitor is not looked up again, and the IP itself is never
+ * written down here or sent to the shop's own database.
+ *
+ * The second is the browser's time zone, used when the lookup fails or is
+ * blocked. It is only an approximation - a machine set to a plain UTC offset,
+ * or someone behind a VPN, lands in the wrong place - which is why it is the
+ * fallback and no longer the main answer. A zone that is not listed falls
+ * back to the language tag's region (fr-TN -> TN), then to blank. */
 const ZONE_COUNTRY: Record<string, string> = {
   'Africa/Tunis': 'TN', 'Africa/Algiers': 'DZ', 'Africa/Casablanca': 'MA',
   'Africa/Tripoli': 'LY', 'Africa/Cairo': 'EG', 'Africa/Khartoum': 'SD',
@@ -74,7 +82,7 @@ const ZONE_COUNTRY: Record<string, string> = {
   'Pacific/Auckland': 'NZ',
 };
 
-export function detectCountry(): string {
+export function countryFromZone(): string {
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     const hit = ZONE_COUNTRY[zone];
@@ -84,6 +92,61 @@ export function detectCountry(): string {
   } catch {
     return '';
   }
+}
+
+const GEO_KEY = 'tb-geo';
+const GEO_MS = 30 * 24 * 60 * 60 * 1000;
+
+/* Cloudflare first: it is a line of text ending in the country and nothing
+   else - no profile, no coordinates - and it is the quickest of the three
+   that answer from this domain. GeoJS covers the case where the first is
+   blocked, by an ad blocker or by the network. */
+const GEO_SOURCES: { url: string; read: (body: string) => string }[] = [
+  {
+    url: 'https://www.cloudflare.com/cdn-cgi/trace',
+    read: (t) => (t.match(/(?:^|[\r\n])loc=([A-Z]{2})/) || [])[1] || '',
+  },
+  {
+    url: 'https://get.geojs.io/v1/ip/country.json',
+    read: (t) => { try { return JSON.parse(t).country || ''; } catch { return ''; } },
+  },
+];
+
+function cachedCountry(): string | null {
+  try {
+    const raw = localStorage.getItem(GEO_KEY);
+    if (!raw) return null;
+    const { c, at } = JSON.parse(raw) as { c: string; at: number };
+    return Date.now() - at < GEO_MS ? c : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The visitor's country, asked at most once a month and never stored raw. */
+export async function detectCountry(): Promise<string> {
+  const kept = cachedCountry();
+  if (kept !== null) return kept;
+
+  for (const { url, read } of GEO_SOURCES) {
+    try {
+      /* A visit is not worth making anyone wait: the lookup gets a few
+         seconds, then the time zone answers instead. */
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 3500);
+      const res = await fetch(url, { signal: stop.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const code = read(await res.text()).trim().toUpperCase().slice(0, 2);
+      if (/^[A-Z]{2}$/.test(code)) {
+        try { localStorage.setItem(GEO_KEY, JSON.stringify({ c: code, at: Date.now() })); } catch { /* private mode */ }
+        return code;
+      }
+    } catch {
+      /* blocked, offline or too slow - try the next one, then the zone */
+    }
+  }
+  return countryFromZone();
 }
 
 /* ---------------------------------------------------------------- provenance */
@@ -176,7 +239,7 @@ export async function recordVisit(): Promise<void> {
     await supabase.from('visits').insert({
       visitor,
       session,
-      country: detectCountry(),
+      country: await detectCountry(),
       os: detectOs(),
       source: detectSource(),
       path: (window.location.hash || '#/').slice(0, 200),

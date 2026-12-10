@@ -5,8 +5,9 @@
 --
 -- Ce que la table garde, et rien d'autre : un identifiant aléatoire tiré du
 -- navigateur, un pays sur deux lettres, un système, une provenance et une
--- page. Pas d'adresse IP, pas de nom, pas d'e-mail - et rien qui parte vers
--- un service tiers : le pays est déduit du fuseau horaire du navigateur.
+-- page. Pas d'adresse IP, pas de nom, pas d'e-mail. Le pays est résolu dans
+-- le navigateur de la visiteuse, une fois par mois ; c'est le code à deux
+-- lettres qui arrive ici, jamais l'adresse.
 --
 -- Même règle que pour les commandes : le navigateur écrit, il ne lit rien.
 -- Les chiffres ne ressortent que par les deux fonctions du bas, qui exigent

@@ -85,6 +85,20 @@ const SECTIONS: { fr: string; ar: string; bodyFr: string[]; bodyAr: string[] }[]
     ],
   },
   {
+    fr: 'Mesure d’audience',
+    ar: 'قياس الزيارات',
+    bodyFr: [
+      'Nous comptons les visites pour savoir combien de personnes viennent sur le site. Chaque visite enregistre un identifiant aléatoire propre à votre navigateur, votre pays, votre système d’exploitation, le site par lequel vous êtes arrivée et la page sur laquelle vous êtes entrée. Rien d’autre, et rien qui vous nomme.',
+      'Pour connaître le pays, votre navigateur interroge une fois par mois un service de géolocalisation (Cloudflare, ou GeoJS si le premier est bloqué), qui voit votre adresse IP et répond par un code de pays. Nous ne recevons que ce code à deux lettres : votre adresse IP ne nous parvient jamais et n’est enregistrée nulle part chez nous.',
+      'Ces chiffres ne servent qu’à nous : ils ne sont transmis à aucune régie publicitaire et ne permettent pas de vous reconnaître d’un appareil à l’autre. Videz les données de site dans votre navigateur et le compteur repart de zéro.',
+    ],
+    bodyAr: [
+      'نحسب الزيارات لنعرف كم شخصاً يزور الموقع. كل زيارة تُسجّل معرّفاً عشوائياً خاصاً بمتصفّحكِ، وبلدكِ، ونظام جهازكِ، والموقع الذي أتيتِ منه، والصفحة التي دخلتِ عليها. لا شيء غير ذلك، ولا شيء يدلّ على اسمكِ.',
+      'لمعرفة البلد، يسأل متصفّحكِ مرّة كل شهر خدمة تحديد موقع (Cloudflare، أو GeoJS إن كانت الأولى محجوبة)، وهي ترى عنوان IP الخاص بكِ وتردّ برمز البلد. نحن لا نستلم إلا هذا الرمز من حرفين: عنوان IP لا يصلنا أبداً ولا يُحفظ عندنا إطلاقاً.',
+      'هذه الأرقام لنا وحدنا: لا تُرسل لأي شبكة إعلانات ولا تمكّن من التعرّف عليكِ من جهاز إلى آخر. وبحذف بيانات الموقع من متصفّحكِ يبدأ العدّاد من جديد.',
+    ],
+  },
+  {
     fr: 'Avec qui elles sont partagées',
     ar: 'مع من تُشارَك',
     bodyFr: [

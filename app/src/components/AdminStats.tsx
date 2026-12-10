@@ -272,8 +272,9 @@ export default function AdminStats() {
         color: 'var(--tb-text-muted)',
       }}>
         Une visite = une session ; une nouvelle après 30 minutes d'inactivité.
-        Le pays est déduit du fuseau horaire du navigateur : aucune adresse IP
-        n'est enregistrée ni envoyée à un service tiers. La page
+        Le pays vient d'une recherche sur l'adresse IP, faite par le navigateur
+        de la visiteuse une fois par mois : seul le code du pays est conservé,
+        jamais l'adresse elle-même. La page
         <span style={{ whiteSpace: 'pre' }}> /admin </span>
         n'est pas comptée.
       </p>
