@@ -11,7 +11,6 @@
 -- en « Invitee », ce qu'ils sont.
 
 -- ----------------------------------------------------------- 1. colonnes
--- (Partie appliquee le 2026-12-12.)
 
 alter table public.baskets
   add column if not exists customer text not null default '';
@@ -30,6 +29,11 @@ alter table public.baskets
 -- Sans cette partie la fonctionnalite marche quand meme, mais le badge
 -- « compte » ne prouve plus rien : n'importe qui pourrait ecrire un user_id
 -- qui n'est pas le sien, et un nom de n'importe quelle longueur.
+--
+-- Verifie en base apres coup, en role anon et dans une transaction annulee :
+-- un user_id qui n'est pas le sien -> 42501, violation de la policy ; un
+-- panier d'invitee ordinaire -> accepte ; et anon n'en relit toujours aucune
+-- ligne.
 
 alter policy "a visitor may start her basket" on public.baskets
   with check (
