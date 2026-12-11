@@ -144,7 +144,7 @@ export default function Admin() {
   )), [orders, q]);
 
   const shownBaskets = useMemo(() => baskets.filter((b) => !q.trim() || match(
-    [b.visitor, ...b.lines.map((l) => `${l.name} ${l.id ?? ''} ${l.options?.join(' ') ?? ''}`)].join(' '),
+    [b.visitor, b.customer ?? '', ...b.lines.map((l) => `${l.name} ${l.id ?? ''} ${l.options?.join(' ') ?? ''}`)].join(' '),
   )), [baskets, q]);
 
   const box: React.CSSProperties = {
@@ -385,7 +385,28 @@ export default function Admin() {
           {tab === 'baskets' && shownBaskets.map((b) => (
             <div key={b.visitor} style={box}>
               <div className="flex items-start justify-between gap-3 mb-3">
-                <div>
+                <div style={{ minWidth: 0 }}>
+                  {/* Qui a rempli ce panier. Le nom seul ne prouve rien - il
+                      vient du navigateur - mais user_id, lui, est verifie
+                      contre le compte connecte : c'est ce qui separe une
+                      cliente d'une visiteuse qui a tape un prenom. */}
+                  <p style={{
+                    fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 600,
+                    color: b.customer ? 'var(--tb-text)' : 'var(--tb-text-muted)',
+                    overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                  }}>
+                    {b.customer || 'Invitée'}
+                    {b.customer && !b.user_id && (
+                      <span style={{ fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)' }}>
+                        {' · invitée'}
+                      </span>
+                    )}
+                    {b.user_id && (
+                      <span style={{ fontWeight: 400, fontSize: '12px', color: 'var(--tb-accent-text)' }}>
+                        {' · compte'}
+                      </span>
+                    )}
+                  </p>
                   <code style={{ fontFamily: 'ui-monospace, monospace', fontSize: '11.5px', color: 'var(--tb-text-muted)' }}>
                     {b.visitor.slice(0, 12)}…
                   </code>

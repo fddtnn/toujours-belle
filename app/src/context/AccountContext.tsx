@@ -42,6 +42,8 @@ interface AccountValue {
 
   name: string;
   email: string | null;
+  /** The Supabase account id, or null for a guest. */
+  userId: string | null;
 
   points: number;
   pointsTnd: number;
@@ -230,6 +232,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     isConfigured: isSupabaseConfigured,
     name,
     email: session?.user?.email ?? null,
+    userId,
     points,
     pointsTnd: pointsValueTnd(points),
     spendTnd,

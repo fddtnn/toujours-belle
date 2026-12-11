@@ -2,6 +2,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
 } from 'react';
 import { saveBasket } from '../lib/shopDb';
+import { useAccount } from './AccountContext';
 
 /* One cart for the whole site.
 
@@ -78,15 +79,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
      stops changing, so a basket that is filled and then abandoned is still
      something the shop can see and follow up. Names are recorded in French,
      the language the shop reads. Failures are silent: the basket on screen
-     is the one that counts. */
+     is the one that counts.
+
+     Who left it goes with it: her name when she is signed in, what she typed
+     when she came in as a guest, and nothing at all when she did neither.
+     The account id only travels for a real account - the database checks it
+     against the signed-in user and refuses any other value, so a name in the
+     dashboard next to an id is a name that was not invented. */
+  const { mode, name, userId } = useAccount();
+
   useEffect(() => {
     if (items.length === 0) return;
     const id = window.setTimeout(() => {
       const total = items.reduce((n, i) => n + i.unitPrice * i.qty, 0);
-      void saveBasket(items, total, 'fr', (i) => i.nameFr);
+      void saveBasket(items, total, 'fr', (i) => i.nameFr, {
+        customer: mode === 'none' ? '' : name,
+        userId: mode === 'user' ? userId : null,
+      });
     }, 1500);
     return () => window.clearTimeout(id);
-  }, [items]);
+  }, [items, mode, name, userId]);
 
   const add = useCallback((item: NewItem) => {
     const { id, ...rest } = item;

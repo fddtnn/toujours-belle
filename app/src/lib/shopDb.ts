@@ -35,6 +35,10 @@ export interface OrderRow {
 
 export interface BasketRow {
   visitor: string;
+  /** Her first name when she is signed in, or whatever a guest typed in. */
+  customer: string;
+  /** Set only for a real account: the policy checks it against auth.uid(). */
+  user_id: string | null;
   created_at: string;
   updated_at: string;
   total: number;
@@ -88,16 +92,25 @@ export async function saveOrder(o: OrderDetails, emailed: boolean): Promise<void
 }
 
 /** Keeps the visitor's basket row in step with what is in her basket. */
+export interface BasketWho {
+  /** '' when nobody said who they are. */
+  customer: string;
+  /** null unless she is signed in - the database refuses anything else. */
+  userId: string | null;
+}
+
 export async function saveBasket(
   items: CartItem[],
   total: number,
   lang: string,
   nameOf: (i: CartItem) => string,
+  who: BasketWho = { customer: '', userId: null },
 ): Promise<void> {
   if (!supabase) return;
   const visitor = visitorId();
   if (!visitor) return;
   const lines = cartLines(items, lang, nameOf);
+  const customer = who.customer.trim().slice(0, 80);
   try {
     /* Update first, then insert, rather than an upsert: ON CONFLICT DO
        UPDATE needs to read the row it collides with, and row-level security
@@ -110,9 +123,14 @@ export async function saveBasket(
        write with a duplicate key, which is the correct outcome. */
     await supabase
       .from('baskets')
-      .update({ lines, total, lang, updated_at: new Date().toISOString() })
+      .update({
+        lines, total, lang, customer, user_id: who.userId,
+        updated_at: new Date().toISOString(),
+      })
       .eq('visitor', visitor);
-    await supabase.from('baskets').insert({ visitor, lines, total, lang });
+    await supabase
+      .from('baskets')
+      .insert({ visitor, lines, total, lang, customer, user_id: who.userId });
   } catch {
     /* a basket that failed to record is not worth a word to the buyer */
   }
