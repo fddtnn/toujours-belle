@@ -2,32 +2,32 @@ import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'r
 import { Globe, Monitor, Share2, FileText, RefreshCw } from 'lucide-react';
 import { visitOverview, visitBreakdown, type Overview, type Breakdown, type Slice } from '../lib/shopDb';
 
-/* L'audience de la boutique : combien de personnes sont venues, d'où, sur
- * quoi, et par quel chemin. Les chiffres viennent de deux fonctions SQL qui
- * ne rendent que des totaux, et seulement à une adresse inscrite dans
- * public.admins (voir supabase/visits.sql).
+/* The shop's audience: how many people came, from where, on what, and by
+ * which road. The figures come from two SQL functions that return totals
+ * only, and only to an address listed in public.admins
+ * (see supabase/visits.sql).
  *
- * Écrit en français : une seule personne lit cette page. */
+ * Written in English: one person reads this page. */
 
 type Key = 'today' | 'yesterday' | 'd7' | 'd30' | 'd90' | 'all';
 
 const PERIODS: { k: Key; label: string; days: number | null }[] = [
-  { k: 'today', label: "Aujourd'hui", days: 0 },
-  { k: 'yesterday', label: 'Hier', days: -1 },
-  { k: 'd7', label: '7 jours', days: 7 },
-  { k: 'd30', label: '30 jours', days: 30 },
-  { k: 'd90', label: '90 jours', days: 90 },
-  { k: 'all', label: 'Tout', days: null },
+  { k: 'today', label: 'Today', days: 0 },
+  { k: 'yesterday', label: 'Yesterday', days: -1 },
+  { k: 'd7', label: '7 days', days: 7 },
+  { k: 'd30', label: '30 days', days: 30 },
+  { k: 'd90', label: '90 days', days: 90 },
+  { k: 'all', label: 'All time', days: null },
 ];
 
-/* Le nom du pays dans la langue de la page, et son drapeau, sans table à
-   tenir à jour : les deux se déduisent du code à deux lettres. */
+/* The country's name in the language of the page, and its flag, with no
+   table to keep up to date: both follow from the two-letter code. */
 const names = (() => {
-  try { return new Intl.DisplayNames(['fr'], { type: 'region' }); } catch { return null; }
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch { return null; }
 })();
 
 function countryLabel(code: string): string {
-  if (!code) return 'Inconnu';
+  if (!code) return 'Unknown';
   try { return names?.of(code) ?? code; } catch { return code; }
 }
 
@@ -56,7 +56,7 @@ const capt: CSSProperties = {
   color: 'var(--tb-text-muted)',
 };
 
-/* ------------------------------------------------------------ une colonne */
+/* -------------------------------------------------------------- a column */
 
 function Rows({ title, icon: Icon, rows, label, empty }: {
   title: string;
@@ -89,7 +89,7 @@ function Rows({ title, icon: Icon, rows, label, empty }: {
                     color: 'var(--tb-text)', minWidth: 0, overflow: 'hidden',
                     textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>
-                    {label ? label(r.key) : (r.key || 'Inconnu')}
+                    {label ? label(r.key) : (r.key || 'Unknown')}
                   </span>
                   <span style={{
                     fontFamily: "'Inter', sans-serif", fontSize: '12.5px',
@@ -98,7 +98,7 @@ function Rows({ title, icon: Icon, rows, label, empty }: {
                     {r.visits} <span style={{ color: 'var(--tb-text-muted)' }}>· {pct}%</span>
                   </span>
                 </div>
-                {/* la part de chaque ligne, lisible sans lire les chiffres */}
+                {/* each row's share, readable without reading the figures */}
                 <div style={{
                   marginTop: '5px', height: '4px', borderRadius: '999px',
                   backgroundColor: 'var(--tb-border)', overflow: 'hidden',
@@ -118,7 +118,7 @@ function Rows({ title, icon: Icon, rows, label, empty }: {
   );
 }
 
-/* ------------------------------------------------------- la courbe du bas */
+/* ------------------------------------------------------ the bars at the foot */
 
 function Daily({ rows }: { rows: Slice[] }) {
   if (rows.length < 2) return null;
@@ -127,13 +127,13 @@ function Daily({ rows }: { rows: Slice[] }) {
   return (
     <section style={{ ...card, paddingBottom: '11px' }}>
       <h3 style={{ ...capt, letterSpacing: '0.08em', color: 'var(--tb-text-secondary)', marginBottom: '12px' }}>
-        Visites par jour
+        Visits per day
       </h3>
       <div className="flex items-end gap-[3px]" style={{ height: '66px' }}>
         {shown.map((r) => (
           <div
             key={r.key}
-            title={`${r.key} · ${r.visits} visite${r.visits > 1 ? 's' : ''}`}
+            title={`${r.key} · ${r.visits} visit${r.visits > 1 ? 's' : ''}`}
             style={{
               flex: 1, minWidth: '2px',
               height: `${Math.max((r.visits / max) * 100, 3)}%`,
@@ -151,7 +151,7 @@ function Daily({ rows }: { rows: Slice[] }) {
   );
 }
 
-/* --------------------------------------------------------------- la page */
+/* -------------------------------------------------------------- the page */
 
 export default function AdminStats() {
   const [over, setOver] = useState<Overview | null>(null);
@@ -164,8 +164,8 @@ export default function AdminStats() {
   const load = useCallback(async () => {
     setState('loading');
     const [o, b] = await Promise.all([visitOverview(), visitBreakdown(days)]);
-    /* null = la fonction n'existe pas encore : le script SQL n'a pas été
-       passé. Un compteur à zéro, lui, est une réponse valable. */
+    /* null = the function does not exist yet: the SQL script was never
+       run. A counter at zero, on the other hand, is a valid answer. */
     if (o === null || b === null) { setState('absent'); return; }
     setOver(o); setBrk(b); setState('ok');
   }, [days]);
@@ -176,8 +176,8 @@ export default function AdminStats() {
     return (
       <div style={card}>
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', lineHeight: 1.7, color: 'var(--tb-text-secondary)' }}>
-          Le compteur de visites n'est pas encore installé. Dans Supabase :
-          SQL&nbsp;Editor → New&nbsp;query → coller le contenu de{' '}
+          The visit counter is not installed yet. In Supabase:
+          SQL&nbsp;Editor → New&nbsp;query → paste the contents of{' '}
           <code style={{ color: 'var(--tb-accent-text)' }}>supabase/visits.sql</code> → Run.
         </p>
       </div>
@@ -186,7 +186,7 @@ export default function AdminStats() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* les six périodes, toutes visibles d'un coup */}
+      {/* the six periods, all in view at once */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {PERIODS.map((p) => {
           const v = over?.[p.k];
@@ -211,7 +211,7 @@ export default function AdminStats() {
                 fontFamily: "'Inter', sans-serif", fontSize: '12px',
                 color: 'var(--tb-text-muted)', marginTop: '2px',
               }}>
-                {state === 'loading' ? ' ' : `${v?.visitors ?? 0} visiteur${(v?.visitors ?? 0) > 1 ? 's' : ''}`}
+                {state === 'loading' ? ' ' : `${v?.visitors ?? 0} visitor${(v?.visitors ?? 0) > 1 ? 's' : ''}`}
               </p>
             </button>
           );
@@ -220,7 +220,7 @@ export default function AdminStats() {
 
       <div className="flex items-center justify-between gap-3">
         <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12.5px', color: 'var(--tb-text-muted)' }}>
-          Répartition : {PERIODS.find((p) => p.k === sel)?.label.toLowerCase()}
+          Breakdown: {PERIODS.find((p) => p.k === sel)?.label.toLowerCase()}
         </p>
         <button
           onClick={() => { void load(); }}
@@ -232,7 +232,7 @@ export default function AdminStats() {
             fontFamily: "'Inter', sans-serif", fontSize: '12px',
           }}
         >
-          <RefreshCw size={13} aria-hidden />Actualiser
+          <RefreshCw size={13} aria-hidden />Refresh
         </button>
       </div>
 
@@ -240,30 +240,30 @@ export default function AdminStats() {
 
       <div className="grid sm:grid-cols-2 gap-4">
         <Rows
-          title="Pays"
+          title="Countries"
           icon={Globe}
           rows={brk?.countries ?? []}
           label={(c) => `${flag(c)} ${countryLabel(c)}`.trim()}
-          empty="Aucune visite sur cette période."
+          empty="No visits in this period."
         />
         <Rows
-          title="Appareil"
+          title="Device"
           icon={Monitor}
           rows={brk?.os ?? []}
-          empty="Aucune visite sur cette période."
+          empty="No visits in this period."
         />
         <Rows
-          title="Provenance"
+          title="Came from"
           icon={Share2}
           rows={brk?.sources ?? []}
-          empty="Aucune visite sur cette période."
+          empty="No visits in this period."
         />
         <Rows
-          title="Pages d'arrivée"
+          title="Landing pages"
           icon={FileText}
           rows={brk?.pages ?? []}
-          label={(p) => (p === '#/' ? 'Accueil' : p.replace(/^#/, ''))}
-          empty="Aucune visite sur cette période."
+          label={(p) => (p === '#/' ? 'Home' : p.replace(/^#/, ''))}
+          empty="No visits in this period."
         />
       </div>
 
@@ -271,12 +271,12 @@ export default function AdminStats() {
         fontFamily: "'Inter', sans-serif", fontSize: '11.5px', lineHeight: 1.7,
         color: 'var(--tb-text-muted)',
       }}>
-        Une visite = une session ; une nouvelle après 30 minutes d'inactivité.
-        Le pays vient d'une recherche sur l'adresse IP, faite par le navigateur
-        de la visiteuse une fois par mois : seul le code du pays est conservé,
-        jamais l'adresse elle-même. La page
+        One visit = one session; a new one after 30 minutes of inactivity.
+        The country comes from an IP lookup the visitor's own browser makes
+        once a month: only the country code is kept, never the address
+        itself. The page
         <span style={{ whiteSpace: 'pre' }}> /admin </span>
-        n'est pas comptée.
+        is not counted.
       </p>
     </div>
   );

@@ -15,9 +15,18 @@ import AdminStats from '../components/AdminStats';
  * whose signed-in address is not in public.admins. This page can only show
  * what the policies already allow.
  *
- * Written in French only: one person reads it. */
+ * Written in English only: one person reads it. */
 
-const STATUSES = ['new', 'appelée', 'payée', 'expédiée', 'annulée'];
+/* The value on the left is the one already stored in the database: it is
+   left untouched, so every order recorded so far keeps its status. Only
+   the word on the button changed. */
+const STATUSES: [value: string, label: string][] = [
+  ['new', 'New'],
+  ['appelée', 'Called'],
+  ['payée', 'Paid'],
+  ['expédiée', 'Shipped'],
+  ['annulée', 'Cancelled'],
+];
 
 /* The delete controls: the same pill as a status, in the warning colour. */
 const delBtn: CSSProperties = {
@@ -170,7 +179,7 @@ export default function Admin() {
     return (
       <main className="min-h-screen flex items-center justify-center px-5" style={{ backgroundColor: 'var(--tb-bg)' }}>
         <p style={{ fontFamily: "'Inter', sans-serif", color: 'var(--tb-text-secondary)' }}>
-          Supabase n’est pas configuré sur cette build.
+          Supabase is not configured in this build.
         </p>
       </main>
     );
@@ -192,17 +201,17 @@ export default function Admin() {
             Administration
           </h1>
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-muted)', marginBottom: '18px' }}>
-            Réservé à la boutique.
+            Shop staff only.
           </p>
 
           {step === 'email' ? (
             <>
               <input
                 type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                placeholder="votre e-mail" style={field} autoComplete="email"
+                placeholder="your e-mail" style={field} autoComplete="email"
               />
               <button onClick={send} disabled={busy || !email.trim()} style={{ ...btn, width: '100%', marginTop: '12px' }}>
-                {busy ? '…' : 'Recevoir le code'}
+                {busy ? '…' : 'Send me the code'}
               </button>
             </>
           ) : (
@@ -210,10 +219,10 @@ export default function Admin() {
               <input
                 type="text" inputMode="numeric" value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                placeholder="code reçu par e-mail" style={{ ...field, textAlign: 'center', letterSpacing: '0.4em' }}
+                placeholder="code from the e-mail" style={{ ...field, textAlign: 'center', letterSpacing: '0.4em' }}
               />
               <button onClick={verify} disabled={busy || code.length < 6} style={{ ...btn, width: '100%', marginTop: '12px' }}>
-                {busy ? '…' : 'Entrer'}
+                {busy ? '…' : 'Enter'}
               </button>
             </>
           )}
@@ -235,12 +244,12 @@ export default function Admin() {
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-5">
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.6rem, 4vw, 2.1rem)', color: 'var(--tb-text)' }}>
-            {tab === 'stats' ? 'Visiteurs' : 'Commandes'}
+            {tab === 'stats' ? 'Visitors' : 'Orders'}
           </h1>
           <button
             onClick={() => { void load(); }}
             style={{ ...btn, backgroundColor: 'transparent', color: 'var(--tb-text-muted)', padding: '8px' }}
-            aria-label="Rafraîchir"
+            aria-label="Refresh"
           >
             <RefreshCw size={17} />
           </button>
@@ -248,9 +257,9 @@ export default function Admin() {
 
         <div className="flex gap-2 mb-4">
           {([
-            ['orders', `Commandes (${orders.length})`, ShoppingBag],
-            ['baskets', `Paniers (${baskets.length})`, Package],
-            ['stats', 'Visiteurs', BarChart3],
+            ['orders', `Orders (${orders.length})`, ShoppingBag],
+            ['baskets', `Baskets (${baskets.length})`, Package],
+            ['stats', 'Visitors', BarChart3],
           ] as const).map(([k, label, Icon]) => (
             <button
               key={k}
@@ -278,7 +287,7 @@ export default function Admin() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="nom, téléphone, ville, produit, référence…"
+            placeholder="name, phone, city, product, reference…"
             style={{ ...field, paddingLeft: '40px' }}
           />
         </div>
@@ -288,7 +297,7 @@ export default function Admin() {
 
         {tab !== 'stats' && list.length === 0 && (
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-muted)' }}>
-            Rien à afficher.
+            Nothing to show.
           </p>
         )}
 
@@ -312,10 +321,10 @@ export default function Admin() {
                     {price(o.total)}
                   </p>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: 'var(--tb-text-muted)' }}>
-                    {new Date(o.created_at).toLocaleString('fr-FR')}
+                    {new Date(o.created_at).toLocaleString('en-GB')}
                   </p>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: o.emailed ? 'var(--tb-text-muted)' : '#c0616f' }}>
-                    {o.emailed ? 'e-mail envoyé' : 'e-mail non envoyé'} · {o.lang}
+                    {o.emailed ? 'e-mail sent' : 'e-mail NOT sent'} · {o.lang}
                   </p>
                 </div>
               </div>
@@ -329,7 +338,7 @@ export default function Admin() {
               )}
 
               <div className="flex flex-wrap items-center gap-2 mt-4">
-                {STATUSES.map((st) => (
+                {STATUSES.map(([st, label]) => (
                   <button
                     key={st}
                     onClick={async () => {
@@ -345,7 +354,7 @@ export default function Admin() {
                       fontFamily: "'Inter', sans-serif", fontSize: '11.5px',
                     }}
                   >
-                    {st}
+                    {label}
                   </button>
                 ))}
 
@@ -354,7 +363,7 @@ export default function Admin() {
                 {confirmDel === o.id ? (
                   <>
                     <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: '#c0616f' }}>
-                      Supprimer définitivement ?
+                      Delete for good?
                     </span>
                     <button
                       onClick={async () => {
@@ -365,17 +374,17 @@ export default function Admin() {
                       }}
                       style={{ ...delBtn, backgroundColor: '#c0616f', color: '#fff', borderColor: '#c0616f' }}
                     >
-                      Oui
+                      Yes
                     </button>
-                    <button onClick={() => setConfirmDel(null)} style={delBtn}>Non</button>
+                    <button onClick={() => setConfirmDel(null)} style={delBtn}>No</button>
                   </>
                 ) : (
                   <button
                     onClick={() => setConfirmDel(o.id)}
-                    title="Supprimer cette commande"
+                    title="Delete this order"
                     style={{ ...delBtn, color: '#c0616f', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                   >
-                    <Trash2 size={13} /> Supprimer
+                    <Trash2 size={13} /> Delete
                   </button>
                 )}
               </div>
@@ -386,24 +395,24 @@ export default function Admin() {
             <div key={b.visitor} style={box}>
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div style={{ minWidth: 0 }}>
-                  {/* Qui a rempli ce panier. Le nom seul ne prouve rien - il
-                      vient du navigateur - mais user_id, lui, est verifie
-                      contre le compte connecte : c'est ce qui separe une
-                      cliente d'une visiteuse qui a tape un prenom. */}
+                  {/* Who filled this basket. The name on its own proves
+                      nothing - it comes from the browser - but user_id is
+                      checked against the signed-in account, and that is what
+                      tells a customer from a visitor who typed a first name. */}
                   <p style={{
                     fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 600,
                     color: b.customer ? 'var(--tb-text)' : 'var(--tb-text-muted)',
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>
-                    {b.customer || 'Invitée'}
+                    {b.customer || 'Guest'}
                     {b.customer && !b.user_id && (
                       <span style={{ fontWeight: 400, fontSize: '12px', color: 'var(--tb-text-muted)' }}>
-                        {' · invitée'}
+                        {' · guest'}
                       </span>
                     )}
                     {b.user_id && (
                       <span style={{ fontWeight: 400, fontSize: '12px', color: 'var(--tb-accent-text)' }}>
-                        {' · compte'}
+                        {' · account'}
                       </span>
                     )}
                   </p>
@@ -411,7 +420,7 @@ export default function Admin() {
                     {b.visitor.slice(0, 12)}…
                   </code>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: b.ordered ? 'var(--tb-text-muted)' : '#c0616f' }}>
-                    {b.ordered ? 'a commandé' : 'panier abandonné'}
+                    {b.ordered ? 'ordered' : 'abandoned basket'}
                   </p>
                 </div>
                 <div className="text-end" style={{ flex: 'none' }}>
@@ -419,7 +428,7 @@ export default function Admin() {
                     {price(b.total)}
                   </p>
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: 'var(--tb-text-muted)' }}>
-                    {new Date(b.updated_at).toLocaleString('fr-FR')}
+                    {new Date(b.updated_at).toLocaleString('en-GB')}
                   </p>
                 </div>
               </div>
@@ -430,7 +439,7 @@ export default function Admin() {
                 {confirmDel === b.visitor ? (
                   <>
                     <span style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: '#c0616f' }}>
-                      Supprimer définitivement ?
+                      Delete for good?
                     </span>
                     <button
                       onClick={async () => {
@@ -441,17 +450,17 @@ export default function Admin() {
                       }}
                       style={{ ...delBtn, backgroundColor: '#c0616f', color: '#fff', borderColor: '#c0616f' }}
                     >
-                      Oui
+                      Yes
                     </button>
-                    <button onClick={() => setConfirmDel(null)} style={delBtn}>Non</button>
+                    <button onClick={() => setConfirmDel(null)} style={delBtn}>No</button>
                   </>
                 ) : (
                   <button
                     onClick={() => setConfirmDel(b.visitor)}
-                    title="Supprimer ce panier"
+                    title="Delete this basket"
                     style={{ ...delBtn, color: '#c0616f', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                   >
-                    <Trash2 size={13} /> Supprimer
+                    <Trash2 size={13} /> Delete
                   </button>
                 )}
               </div>
@@ -468,7 +477,7 @@ export default function Admin() {
             color: 'var(--tb-text-muted)', textDecoration: 'underline',
           }}
         >
-          Se déconnecter
+          Sign out
         </button>
       </div>
     </main>
