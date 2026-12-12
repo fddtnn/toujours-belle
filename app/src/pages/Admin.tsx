@@ -244,7 +244,7 @@ export default function Admin() {
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-5">
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.6rem, 4vw, 2.1rem)', color: 'var(--tb-text)' }}>
-            {tab === 'stats' ? 'Visitors' : 'Orders'}
+            {tab === 'stats' ? 'Visitors' : tab === 'baskets' ? 'Baskets' : 'Orders'}
           </h1>
           <button
             onClick={() => { void load(); }}
