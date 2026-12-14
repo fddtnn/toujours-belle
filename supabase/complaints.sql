@@ -152,12 +152,16 @@ begin
     raise exception 'trois photos au maximum' using errcode = '22023';
   end if;
 
-  -- 128 bits tires ici : le navigateur ne propose pas son propre jeton.
-  v_token := encode(gen_random_bytes(16), 'hex');
+  -- Le jeton est tire ici, pas dans le navigateur : 32 caracteres hex, les
+  -- 122 bits de hasard d'un UUID v4. gen_random_uuid() est une fonction du
+  -- coeur de Postgres - gen_random_bytes, elle, vient de pgcrypto, qui sur
+  -- Supabase vit dans le schema `extensions` et resterait donc introuvable
+  -- avec le search_path verrouille ci-dessus.
+  v_token := replace(gen_random_uuid()::text, '-', '');
 
   -- Le code court peut se cogner ; on retente plutot que d'echouer.
   loop
-    v_ref := 'TB-' || upper(substring(encode(gen_random_bytes(4), 'hex') from 1 for 6));
+    v_ref := 'TB-' || upper(substring(replace(gen_random_uuid()::text, '-', '') from 1 for 6));
     exit when not exists (select 1 from public.complaints where ref = v_ref);
     v_tries := v_tries + 1;
     if v_tries > 20 then
