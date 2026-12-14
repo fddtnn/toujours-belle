@@ -154,6 +154,7 @@ export default function Footer() {
                   { fr: 'Livraison', ar: 'التوصيل', href: '/livraison' },
                   { fr: 'Contact', ar: 'تواصل', href: '#footer' },
                   { fr: 'Conditions Générales', ar: 'الشروط العامة', href: '/conditions' },
+                  { fr: 'Une réclamation', ar: 'شكوى', href: '/reclamation' },
                 ].map((link) => (
                   <li key={link.fr}>
                     {/* A route navigates; a hash scrolls, the way the other

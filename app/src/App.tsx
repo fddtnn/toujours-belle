@@ -43,6 +43,7 @@ import Rewards from './pages/Rewards';
 import VirtualHairTryOn from './hair-tryon/VirtualHairTryOn';
 import Wedding from './pages/Wedding';
 import Privacy from './pages/Privacy';
+import Reclamation from './pages/Reclamation';
 import EGiftCards from './pages/EGiftCards';
 import Perruques from './pages/Perruques';
 import PerruquesMiLong from './pages/PerruquesMiLong';
@@ -155,6 +156,7 @@ export default function App() {
         <Route path="/try-on" element={<VirtualHairTryOn />} />
         <Route path="/wedding" element={<Wedding />} />
         <Route path="/privacy" element={<Privacy />} />
+        <Route path="/reclamation" element={<Reclamation />} />
         <Route path="/e-gift-cards" element={<EGiftCards />} />
         <Route path="/perruques" element={<Perruques />} />
         <Route path="/perruques-garcon" element={<PerruquesGarcon />} />

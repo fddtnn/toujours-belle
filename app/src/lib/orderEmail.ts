@@ -92,3 +92,58 @@ export async function sendOrderEmail(o: OrderDetails): Promise<SendResult> {
     return { ok: false, configured: true, error: e instanceof Error ? e.message : String(e) };
   }
 }
+
+/* ----------------------------------------------------------------------- */
+
+export interface ComplaintMail {
+  ref: string;
+  name: string;
+  contact: string;
+  subject: string;
+  orderRef: string;
+  body: string;
+  lang: string;
+  photos: number;
+}
+
+/**
+ * Previent la boutique qu'une reclamation vient d'arriver.
+ *
+ * Le jeton de suivi n'est PAS dans ce courrier : il n'ouvre qu'un seul fil,
+ * et le tableau de bord montre deja tout sans lui. Un e-mail qui se perd ne
+ * doit pas donner acces a la conversation d'une cliente.
+ */
+export async function sendComplaintEmail(c: ComplaintMail): Promise<SendResult> {
+  if (!KEY) return { ok: false, configured: false };
+  const text = [
+    `Reference : ${c.ref}`,
+    `Nom       : ${c.name}`,
+    `Contact   : ${c.contact || '—'}`,
+    `Sujet     : ${c.subject || '—'}`,
+    `Commande  : ${c.orderRef || '—'}`,
+    `Langue    : ${c.lang}`,
+    `Photos    : ${c.photos}`,
+    '',
+    c.body,
+    '',
+    'A lire et a repondre depuis le tableau de bord, onglet Complaints.',
+  ].join('\n');
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: `Reclamation ${c.ref} — ${c.name}`,
+        from_name: 'Toujours Belle',
+        message: text,
+      }),
+    });
+    const body = await res.json().catch(() => ({}) as { message?: string });
+    if (res.ok && (body as { success?: boolean }).success !== false) return { ok: true };
+    return { ok: false, configured: true, error: (body as { message?: string }).message || `HTTP ${res.status}` };
+  } catch (e) {
+    return { ok: false, configured: true, error: e instanceof Error ? e.message : String(e) };
+  }
+}

@@ -6,8 +6,9 @@ import {
 } from '../lib/shopDb';
 import type { OrderLine } from '../lib/orderEmail';
 import { useCurrency } from '../context/CurrencyContext';
-import { Search, RefreshCw, Package, ShoppingBag, Trash2, BarChart3 } from 'lucide-react';
+import { Search, RefreshCw, Package, ShoppingBag, Trash2, BarChart3, LifeBuoy } from 'lucide-react';
 import AdminStats from '../components/AdminStats';
+import AdminComplaints from '../components/AdminComplaints';
 
 /* The shop's own page: every order, and every basket that was filled and
  * left behind. It is not linked from the site and it is not protected by
@@ -101,7 +102,7 @@ export default function Admin() {
   const [allowed, setAllowed] = useState(false);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [baskets, setBaskets] = useState<BasketRow[]>([]);
-  const [tab, setTab] = useState<'orders' | 'baskets' | 'stats'>('orders');
+  const [tab, setTab] = useState<'orders' | 'baskets' | 'stats' | 'complaints'>('orders');
   const [q, setQ] = useState('');
   /* the row waiting for a second click: deleting is final */
   const [confirmDel, setConfirmDel] = useState<string | null>(null);
@@ -244,7 +245,9 @@ export default function Admin() {
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-5">
           <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.6rem, 4vw, 2.1rem)', color: 'var(--tb-text)' }}>
-            {tab === 'stats' ? 'Visitors' : tab === 'baskets' ? 'Baskets' : 'Orders'}
+            {tab === 'stats' ? 'Visitors'
+              : tab === 'complaints' ? 'Complaints'
+              : tab === 'baskets' ? 'Baskets' : 'Orders'}
           </h1>
           <button
             onClick={() => { void load(); }}
@@ -259,6 +262,7 @@ export default function Admin() {
           {([
             ['orders', `Orders (${orders.length})`, ShoppingBag],
             ['baskets', `Baskets (${baskets.length})`, Package],
+            ['complaints', 'Complaints', LifeBuoy],
             ['stats', 'Visitors', BarChart3],
           ] as const).map(([k, label, Icon]) => (
             <button
@@ -294,8 +298,9 @@ export default function Admin() {
         )}
 
         {tab === 'stats' && <AdminStats />}
+        {tab === 'complaints' && <AdminComplaints search={q} />}
 
-        {tab !== 'stats' && list.length === 0 && (
+        {tab !== 'stats' && tab !== 'complaints' && list.length === 0 && (
           <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '14px', color: 'var(--tb-text-muted)' }}>
             Nothing to show.
           </p>
