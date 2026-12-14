@@ -287,8 +287,22 @@ export async function setComplaintNote(id: string, note: string): Promise<boolea
 }
 
 /** Efface la reclamation ; les messages suivent (on delete cascade). */
-export async function deleteComplaint(id: string): Promise<boolean> {
+/* Effacer la ligne ne suffit pas : les photos vivent dans le bucket, pas
+   dans la table, et rien ne les emporte avec elle. On les retire d'abord -
+   si le bucket refuse, on s'arrete, pour ne pas laisser derriere nous des
+   images que plus aucun fil ne nomme et que personne ne retrouvera. */
+export async function deleteComplaint(id: string, images: string[] = []): Promise<boolean> {
   if (!supabase) return false;
+
+  const noms = images
+    .map((u) => u.split('/reclamations/').pop())
+    .filter((n): n is string => !!n && n.length > 0);
+
+  if (noms.length > 0) {
+    const { error } = await supabase.storage.from('reclamations').remove(noms);
+    if (error) return false;
+  }
+
   const { error } = await supabase.from('complaints').delete().eq('id', id);
   return !error;
 }

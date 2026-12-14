@@ -302,7 +302,7 @@ export default function AdminComplaints({ search }: { search: string }) {
                 </span>
                 <button
                   onClick={async () => {
-                    if (await deleteComplaint(r.id)) {
+                    if (await deleteComplaint(r.id, r.messages.flatMap((m) => m.images || []))) {
                       setRows((prev) => prev.filter((x) => x.id !== r.id));
                     }
                     setConfirmDel(null);
