@@ -63,12 +63,21 @@ export function visitorId(): string {
   }
 }
 
+/* Le site vit a deux adresses, dont l'une sert tout sous /toujours-belle/.
+   On enregistre donc le chemin nu, sans le prefixe de l'adresse du jour :
+   une commande passee d'un cote doit rester lisible de l'autre. */
+function photoNue(src: string | undefined): string | undefined {
+  if (!src || /^(https?:|data:|blob:)/.test(src)) return src;
+  const nu = src.replace(/^.*?(?=\/images\/)/, '');
+  return nu.startsWith('/images/') ? nu : src;
+}
+
 function cartLines(items: CartItem[], lang: string, nameOf: (i: CartItem) => string): OrderLine[] {
   void lang;
   return items.map((i) => ({
     id: i.key,
     name: nameOf(i),
-    image: i.image,
+    image: photoNue(i.image),
     options: i.options,
     qty: i.qty,
     unitPrice: i.unitPrice,

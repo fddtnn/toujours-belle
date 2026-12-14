@@ -37,6 +37,19 @@ const delBtn: CSSProperties = {
   fontFamily: "'Inter', sans-serif", fontSize: '11.5px',
 };
 
+/* Le chemin d'une photo est enregistre tel qu'il etait dans le navigateur
+   de la cliente. Le site vit a deux adresses, dont l'une sert tout sous
+   /toujours-belle/ : un panier ouvert la-bas arrive ici avec ce prefixe
+   colle devant, et l'image se perd. On ramene donc chaque chemin a sa
+   forme nue, puis on lui remet la base de l'adresse ou l'on se trouve. */
+function photoIci(src: string): string {
+  if (/^(https?:|data:|blob:)/.test(src)) return src;
+  const nu = src.replace(/^.*?(?=\/images\/)/, '');
+  if (!nu.startsWith('/images/')) return src;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  return base + nu;
+}
+
 function Lines({ lines }: { lines: OrderLine[] }) {
   const { price } = useCurrency();
   return (
@@ -45,7 +58,7 @@ function Lines({ lines }: { lines: OrderLine[] }) {
         <div key={i} className="flex gap-3 items-start">
           {l.image ? (
             <img
-              src={l.image}
+              src={photoIci(l.image)}
               alt=""
               style={{
                 width: '54px', height: '72px', objectFit: 'cover', objectPosition: 'top',
