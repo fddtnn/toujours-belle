@@ -82,6 +82,10 @@ export async function sendOrderEmail(o: OrderDetails): Promise<SendResult> {
         access_key: KEY,
         subject: `Nouvelle commande — ${o.name} — ${o.total} TND`,
         from_name: 'Toujours Belle',
+        /* Repondre a l'e-mail tombe chez la cliente, pas dans le vide. Un
+           message qui porte une adresse de reponse reelle passe aussi mieux
+           les filtres que celui qui n'en a aucune. */
+        ...(o.email ? { replyto: o.email } : {}),
         message: orderText(o),
       }),
     });
@@ -141,6 +145,9 @@ export async function sendComplaintEmail(c: ComplaintMail): Promise<SendResult> 
         access_key: KEY,
         subject: `Reclamation ${c.ref} — ${c.name}`,
         from_name: 'Toujours Belle',
+        /* Le contact est un champ libre : elle a pu y mettre un telephone.
+           On ne s'en sert comme adresse de reponse que si c'en est une. */
+        ...(/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(c.contact || '') ? { replyto: c.contact } : {}),
         message: text,
       }),
     });

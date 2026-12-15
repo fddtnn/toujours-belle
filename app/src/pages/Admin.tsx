@@ -361,8 +361,18 @@ export default function Admin() {
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11.5px', color: 'var(--tb-text-muted)' }}>
                     {new Date(o.created_at).toLocaleString('en-GB')}
                   </p>
-                  <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: o.emailed ? 'var(--tb-text-muted)' : '#c0616f' }}>
-                    {o.emailed ? 'e-mail sent' : 'e-mail NOT sent'} · {o.lang}
+                  {/* All the browser ever learns is that the mail relay took
+                      the message. Whether it then reached the inbox, or was
+                      binned on the way, happens out of our sight - so this
+                      says what was actually observed, and no more. An order
+                      is never lost either way: it is on this page. */}
+                  <p
+                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '11px', color: o.emailed ? 'var(--tb-text-muted)' : '#c0616f' }}
+                    title={o.emailed
+                      ? 'The mail relay accepted the message. If it is not in the inbox, look in spam.'
+                      : 'The mail relay refused the message. Nothing was sent.'}
+                  >
+                    {o.emailed ? 'mail accepted by the relay' : 'MAIL REFUSED — nothing sent'} · {o.lang}
                   </p>
                 </div>
               </div>
