@@ -44,12 +44,22 @@ const ENDPOINT = 'https://api.web3forms.com/submit';
 export const emailConfigured = () => KEY.length > 0;
 
 export function orderText(o: OrderDetails): string {
-  const lines = o.lines.map(
-    (l, i) =>
-      `${i + 1}. ${l.name}\n   ${l.options.filter(Boolean).join(' / ')}\n   x${l.qty} — ${
-        l.unitPrice * l.qty
-      } TND`,
-  );
+  /* La cle du panier est la reference du modele suivie des options
+     choisies. Seule la reference compte ici : deux perruques portent
+     souvent des noms voisins, et c'est ce code-la qui designe la piece
+     exacte dans le stock. Sans lui, un e-mail ne suffisait pas a savoir
+     quoi preparer. */
+  const lines = o.lines.map((l, i) => {
+    const ref = (l.id || '').split('|')[0];
+    const prix = l.qty > 1
+      ? `x${l.qty} × ${l.unitPrice} = ${l.unitPrice * l.qty} TND`
+      : `x1 — ${l.unitPrice} TND`;
+    return [
+      `${i + 1}. ${l.name}${ref ? `  [${ref}]` : ''}`,
+      `   ${l.options.filter(Boolean).join(' / ')}`,
+      `   ${prix}`,
+    ].join('\n');
+  });
   return [
     `Nom      : ${o.name}`,
     `Téléphone: ${o.phone}`,
