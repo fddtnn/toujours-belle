@@ -1,4 +1,4 @@
-<#
+﻿<#
     Toujours Belle - publier le site.
 
     Le site vit a deux endroits, et chacun veut un chemin de base different :
@@ -106,9 +106,26 @@ if ($Pages) {
             & git add -A
             if ((& git status --porcelain)) {
                 & git commit -q -m "Publication du site - $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
-                & git push origin main 2>&1 | Select-Object -Last 1 | ForEach-Object { "    $_" }
             }
-            Bien "main : $(& git rev-parse --short HEAD)"
+
+            # L'envoi ne depend plus de la presence de modifications non
+            # enregistrees. Enregistrer avant de publier laissait l'arbre
+            # propre, l'envoi etait saute, et la ligne ci-dessous affichait
+            # quand meme le HEAD local : quatre jours de travail sont restes
+            # sur cette machine en paraissant publies.
+            & git push origin main 2>&1 | Select-Object -Last 1 | ForEach-Object { "    $_" }
+
+            # Et l'on ne dit plus ce que l'on croit avoir envoye : on relit
+            # ce que le depot distant porte vraiment.
+            & git fetch origin --quiet 2>&1 | Out-Null
+            $local = & git rev-parse --short HEAD
+            $distant = & git rev-parse --short origin/main
+            if ($local -eq $distant) {
+                Bien "main : $distant"
+            } else {
+                Mauvais "ATTENTION : main n'est PAS a jour. Ici $local, sur GitHub $distant."
+                Mauvais "          Le site en ligne n'est pas touche, mais la source n'est pas sauvegardee."
+            }
         } finally { Pop-Location }
     }
 }
