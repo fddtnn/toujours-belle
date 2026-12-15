@@ -387,4 +387,12 @@ export const DICT: Record<string, DictEntry> = {
   'Photos': { tr: 'Fotoğraflar', ru: 'Фотографии', de: 'Fotos' },
   'Mes réclamations': { tr: 'Şikâyetlerim', ru: 'Мои жалобы', de: 'Meine Reklamationen' },
 
+  // ---- commande : WhatsApp et e-mail ----
+  'WhatsApp': { tr: 'WhatsApp', ru: 'WhatsApp', de: 'WhatsApp' },
+  'E-mail': { tr: 'E-posta', ru: 'E-mail', de: 'E-Mail' },
+  'vous@exemple.com': { tr: 'siz@ornek.com', ru: 'vy@primer.com', de: 'sie@beispiel.com' },
+  'Hors de Tunisie, c’est par là que nous vous joignons : indiquez l’indicatif du pays.': { tr: 'Tünus dışında size buradan ulaşıyoruz: lütfen ülke kodunu yazın.', ru: 'За пределами Туниса мы связываемся именно так: укажите код страны.', de: 'Außerhalb Tunesiens erreichen wir Sie hierüber: Bitte geben Sie die Ländervorwahl an.' },
+  'Cette adresse ne ressemble pas à un e-mail.': { tr: 'Bu adres bir e-postaya benzemiyor.', ru: 'Этот адрес не похож на электронную почту.', de: 'Diese Adresse sieht nicht nach einer E-Mail aus.' },
+  'Ce numéro WhatsApp semble incomplet — avec l’indicatif du pays, par exemple +216.': { tr: 'Bu WhatsApp numarası eksik görünüyor — ülke koduyla birlikte, örneğin +216.', ru: 'Этот номер WhatsApp выглядит неполным — с кодом страны, например +216.', de: 'Diese WhatsApp-Nummer wirkt unvollständig — mit Ländervorwahl, zum Beispiel +216.' },
+
 };

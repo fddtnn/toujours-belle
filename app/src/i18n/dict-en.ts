@@ -742,4 +742,12 @@ export const DICT_EN: Record<string, string> = {
   'Photos': 'Photos',
   'Mes réclamations': 'My complaints',
 
+  // ---- commande : WhatsApp et e-mail ----
+  'WhatsApp': 'WhatsApp',
+  'E-mail': 'E-mail',
+  'vous@exemple.com': 'you@example.com',
+  'Hors de Tunisie, c’est par là que nous vous joignons : indiquez l’indicatif du pays.': 'Outside Tunisia this is how we reach you — please include the country code.',
+  'Cette adresse ne ressemble pas à un e-mail.': 'That address does not look like an e-mail.',
+  'Ce numéro WhatsApp semble incomplet — avec l’indicatif du pays, par exemple +216.': 'That WhatsApp number looks incomplete — with the country code, for example +216.',
+
 };

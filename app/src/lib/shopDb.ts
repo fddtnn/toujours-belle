@@ -21,6 +21,9 @@ export interface OrderRow {
   created_at: string;
   name: string;
   phone: string;
+  /* vides sur les commandes passees avant que ces deux champs existent */
+  whatsapp: string | null;
+  email: string | null;
   city: string;
   address: string;
   note: string;
@@ -90,7 +93,8 @@ export async function saveOrder(o: OrderDetails, emailed: boolean): Promise<void
   if (!supabase) return;
   try {
     await supabase.from('orders').insert({
-      name: o.name, phone: o.phone, city: o.city, address: o.address,
+      name: o.name, phone: o.phone, whatsapp: o.whatsapp, email: o.email,
+      city: o.city, address: o.address,
       note: o.note, total: o.total, lang: o.lang, lines: o.lines, emailed,
     });
     const v = visitorId();

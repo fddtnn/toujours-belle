@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 import { WHATSAPP } from '../components/SocialLinks';
 import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
 import { saveOrder } from '../lib/shopDb';
-import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck } from 'lucide-react';
+import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck, MessageCircle, Mail } from 'lucide-react';
 import gsap from 'gsap';
 import CompleteOrderButton from '../components/CompleteOrderButton';
 
@@ -22,11 +22,13 @@ import CompleteOrderButton from '../components/CompleteOrderButton';
  * order goes out.
  */
 
-type Field = 'name' | 'phone' | 'city' | 'address' | 'note';
+type Field = 'name' | 'phone' | 'whatsapp' | 'email' | 'city' | 'address' | 'note';
 
 const LABELS: Record<Field, { fr: string; ar: string }> = {
   name: { fr: 'Nom complet', ar: 'الاسم الكامل' },
   phone: { fr: 'Téléphone', ar: 'رقم الهاتف' },
+  whatsapp: { fr: 'WhatsApp', ar: 'واتساب' },
+  email: { fr: 'E-mail', ar: 'البريد الإلكتروني' },
   city: { fr: 'Ville', ar: 'المدينة' },
   address: { fr: 'Adresse', ar: 'العنوان' },
   note: { fr: 'Note (facultatif)', ar: 'ملاحظة (اختياري)' },
@@ -35,6 +37,8 @@ const LABELS: Record<Field, { fr: string; ar: string }> = {
 const PLACEHOLDER: Record<Field, { fr: string; ar: string }> = {
   name: { fr: 'Prénom et nom', ar: 'الاسم واللقب' },
   phone: { fr: '00 000 000', ar: '00 000 000' },
+  whatsapp: { fr: '+216 00 000 000', ar: '+216 00 000 000' },
+  email: { fr: 'vous@exemple.com', ar: 'you@example.com' },
   city: { fr: 'Tunis, Ben Arous, Sfax…', ar: 'تونس، بن عروس، صفاقس…' },
   address: { fr: 'Rue, quartier, point de repère', ar: 'الشارع، الحي، علامة مميزة' },
   note: {
@@ -46,6 +50,8 @@ const PLACEHOLDER: Record<Field, { fr: string; ar: string }> = {
 const ICON: Record<Field, typeof User> = {
   name: User,
   phone: Phone,
+  whatsapp: MessageCircle,
+  email: Mail,
   city: MapPin,
   address: Home,
   note: StickyNote,
@@ -105,7 +111,7 @@ export default function Checkout() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState<Record<Field, string>>({
-    name: '', phone: '', city: '', address: '', note: '',
+    name: '', phone: '', whatsapp: '', email: '', city: '', address: '', note: '',
   });
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   /* The terms have to be accepted before an order can leave - unticked, the
@@ -118,13 +124,39 @@ export default function Checkout() {
      its own copy to show */
   const [placed, setPlaced] = useState<OrderDetails | null>(null);
 
-  const required: Field[] = ['name', 'phone', 'city', 'address'];
+  const required: Field[] = ['name', 'phone', 'whatsapp', 'email', 'city', 'address'];
   const missing = required.filter((f) => !form[f].trim());
-  const ready = missing.length === 0 && items.length > 0 && cgv;
+
+  /* Deux champs ne se contentent pas d'etre remplis : mal ecrits, ils ne
+     menent nulle part. Un WhatsApp hors de Tunisie sans indicatif ne sonne
+     chez personne, et une adresse sans @ ne recoit rien. On verifie donc
+     la forme, pas seulement la presence. */
+  const chiffres = (v: string) => (v.match(/\d/g) || []).length;
+  const waMauvais = (v: string) => {
+    const t = v.trim();
+    if (!t) return false;
+    if (/[^\d\s+()\-.]/.test(t)) return true;
+    return t.startsWith('+') ? chiffres(t) < 10 : chiffres(t) < 8;
+  };
+  const mailMauvais = (v: string) => {
+    const t = v.trim();
+    return t ? !/^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/.test(t) : false;
+  };
+  const malForme = (f: Field) =>
+    f === 'whatsapp' ? waMauvais(form.whatsapp) : f === 'email' ? mailMauvais(form.email) : false;
+
+  const ready =
+    missing.length === 0 &&
+    !waMauvais(form.whatsapp) &&
+    !mailMauvais(form.email) &&
+    items.length > 0 &&
+    cgv;
 
   const details = useMemo<OrderDetails>(() => ({
     name: form.name.trim(),
     phone: form.phone.trim(),
+    whatsapp: form.whatsapp.trim(),
+    email: form.email.trim(),
     city: form.city.trim(),
     address: form.address.trim(),
     note: form.note.trim(),
@@ -153,7 +185,7 @@ export default function Checkout() {
      sent while it plays and the page only changes once both have finished -
      otherwise the confirmation would cut the button off mid-drive. */
   const canStart = () => {
-    setTouched({ name: true, phone: true, city: true, address: true });
+    setTouched({ name: true, phone: true, whatsapp: true, email: true, city: true, address: true });
     setCgvTouched(true);
     return ready;
   };
@@ -506,9 +538,11 @@ export default function Checkout() {
         <div className="grid gap-6 mt-10 grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           {/* the fields */}
           <div style={card}>
-            {(['name', 'phone', 'city', 'address', 'note'] as Field[]).map((f) => {
+            {(['name', 'phone', 'whatsapp', 'email', 'city', 'address', 'note'] as Field[]).map((f) => {
               const Icon = ICON[f];
-              const bad = touched[f] && required.includes(f) && !form[f].trim();
+              const vide = touched[f] && required.includes(f) && !form[f].trim();
+              const tordu = touched[f] && malForme(f);
+              const bad = vide || tordu;
               return (
                 <div key={f} className="mb-5">
                   <label
@@ -537,9 +571,16 @@ export default function Checkout() {
                   ) : (
                     <input
                       id={'f-' + f}
-                      type={f === 'phone' ? 'tel' : 'text'}
-                      inputMode={f === 'phone' ? 'tel' : undefined}
-                      autoComplete={f === 'phone' ? 'tel' : f === 'name' ? 'name' : f === 'city' ? 'address-level2' : undefined}
+                      type={f === 'phone' || f === 'whatsapp' ? 'tel' : f === 'email' ? 'email' : 'text'}
+                      inputMode={f === 'phone' || f === 'whatsapp' ? 'tel' : f === 'email' ? 'email' : undefined}
+                      autoComplete={
+                        f === 'phone' ? 'tel'
+                          : f === 'whatsapp' ? 'tel'
+                          : f === 'email' ? 'email'
+                          : f === 'name' ? 'name'
+                          : f === 'city' ? 'address-level2'
+                          : undefined
+                      }
                       value={form[f]}
                       onChange={(e) => setForm({ ...form, [f]: e.target.value })}
                       onBlur={() => setTouched({ ...touched, [f]: true })}
@@ -547,9 +588,21 @@ export default function Checkout() {
                       style={{ ...input, borderColor: bad ? '#c06a6a' : 'var(--tb-border)' }}
                     />
                   )}
+                  {f === 'whatsapp' && !bad && (
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: 'var(--tb-text-muted)', marginTop: '6px', lineHeight: 1.5 }}>
+                      {tl(lang, {
+                        fr: 'Hors de Tunisie, c’est par là que nous vous joignons : indiquez l’indicatif du pays.',
+                        ar: 'خارج تونس، نتواصل معكِ عبره : اكتبي مفتاح الدولة.',
+                      })}
+                    </p>
+                  )}
                   {bad && (
-                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c06a6a', marginTop: '6px' }}>
-                      {tl(lang, { fr: 'Ce champ est nécessaire pour la livraison.', ar: 'هذا الحقل ضروري للتوصيل.' })}
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12px', color: '#c06a6a', marginTop: '6px', lineHeight: 1.5 }}>
+                      {vide
+                        ? tl(lang, { fr: 'Ce champ est nécessaire pour la livraison.', ar: 'هذا الحقل ضروري للتوصيل.' })
+                        : f === 'email'
+                          ? tl(lang, { fr: 'Cette adresse ne ressemble pas à un e-mail.', ar: 'هذا العنوان لا يشبه بريداً إلكترونياً.' })
+                          : tl(lang, { fr: 'Ce numéro WhatsApp semble incomplet — avec l’indicatif du pays, par exemple +216.', ar: 'رقم الواتساب يبدو ناقصاً — مع مفتاح الدولة، مثلاً +216.' })}
                     </p>
                   )}
                 </div>

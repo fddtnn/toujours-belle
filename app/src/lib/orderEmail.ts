@@ -26,6 +26,8 @@ export interface OrderLine {
 export interface OrderDetails {
   name: string;
   phone: string;
+  whatsapp: string;
+  email: string;
   city: string;
   address: string;
   note: string;
@@ -51,6 +53,8 @@ export function orderText(o: OrderDetails): string {
   return [
     `Nom      : ${o.name}`,
     `Téléphone: ${o.phone}`,
+    `WhatsApp : ${o.whatsapp}`,
+    `E-mail   : ${o.email}`,
     `Ville    : ${o.city}`,
     `Adresse  : ${o.address}`,
     o.note ? `Note     : ${o.note}` : 'Note     : —',

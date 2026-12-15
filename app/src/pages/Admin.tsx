@@ -162,7 +162,7 @@ export default function Admin() {
   const match = (text: string) => text.toLowerCase().includes(q.trim().toLowerCase());
 
   const shownOrders = useMemo(() => orders.filter((o) => !q.trim() || match(
-    [o.name, o.phone, o.city, o.address, o.note, o.status,
+    [o.name, o.phone, o.whatsapp ?? '', o.email ?? '', o.city, o.address, o.note, o.status,
      ...o.lines.map((l) => `${l.name} ${l.id ?? ''} ${l.options?.join(' ') ?? ''}`)].join(' '),
   )), [orders, q]);
 
@@ -330,6 +330,26 @@ export default function Admin() {
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>
                     <a href={`tel:${o.phone}`} style={{ color: 'inherit' }}>{o.phone}</a> · {o.city}
                   </p>
+                  {/* One tap opens the chat, one tap opens the mail. Orders
+                      placed before these two fields existed have neither. */}
+                  {(o.whatsapp || o.email) && (
+                    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-secondary)' }}>
+                      {o.whatsapp && (
+                        <a
+                          href={`https://wa.me/${o.whatsapp.replace(/[^\d]/g, '')}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ color: 'inherit' }}
+                        >
+                          {o.whatsapp}
+                        </a>
+                      )}
+                      {o.whatsapp && o.email ? ' · ' : ''}
+                      {o.email && (
+                        <a href={`mailto:${o.email}`} style={{ color: 'inherit' }}>{o.email}</a>
+                      )}
+                    </p>
+                  )}
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '13px', color: 'var(--tb-text-muted)' }}>
                     {o.address}
                   </p>
