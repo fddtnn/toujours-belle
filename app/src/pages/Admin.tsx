@@ -162,7 +162,7 @@ export default function Admin() {
   const match = (text: string) => text.toLowerCase().includes(q.trim().toLowerCase());
 
   const shownOrders = useMemo(() => orders.filter((o) => !q.trim() || match(
-    [o.name, o.phone, o.whatsapp ?? '', o.email ?? '', o.city, o.address, o.note, o.status,
+    [o.ref ?? '', o.name, o.phone, o.whatsapp ?? '', o.email ?? '', o.city, o.address, o.note, o.status,
      ...o.lines.map((l) => `${l.name} ${l.id ?? ''} ${l.options?.join(' ') ?? ''}`)].join(' '),
   )), [orders, q]);
 
@@ -324,6 +324,20 @@ export default function Admin() {
             <div key={o.id} style={box}>
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
+                  {/* Le numero que la cliente a sous les yeux. Elle le dira
+                      au telephone ; il se cherche donc ici, et se lit en
+                      premier. Les commandes d'avant n'en ont pas. */}
+                  {o.ref && (
+                    <p
+                      dir="ltr"
+                      style={{
+                        fontFamily: "'Inter', sans-serif", fontSize: '12px', fontWeight: 600,
+                        letterSpacing: '0.06em', color: 'var(--tb-accent-text)', marginBottom: '2px',
+                      }}
+                    >
+                      {o.ref}
+                    </p>
+                  )}
                   <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 600, color: 'var(--tb-text)' }}>
                     {o.name}
                   </p>

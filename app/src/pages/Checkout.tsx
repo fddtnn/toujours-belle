@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 import { WHATSAPP } from '../components/SocialLinks';
 import { sendOrderEmail, orderText, emailConfigured, type OrderDetails } from '../lib/orderEmail';
 import { saveOrder } from '../lib/shopDb';
-import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck, MessageCircle, Mail } from 'lucide-react';
+import { MapPin, Phone, User, Home, StickyNote, Check, Package, Truck, MessageCircle, Mail, Info } from 'lucide-react';
 import gsap from 'gsap';
 import CompleteOrderButton from '../components/CompleteOrderButton';
 
@@ -119,10 +119,21 @@ export default function Checkout() {
   const [cgv, setCgv] = useState(false);
   const [cgvTouched, setCgvTouched] = useState(false);
   const [done, setDone] = useState(false);
-  const [mailed, setMailed] = useState<'sent' | 'unconfigured' | 'failed' | null>(null);
   /* the basket is cleared when the order goes out, so the confirmation keeps
      its own copy to show */
   const [placed, setPlaced] = useState<OrderDetails | null>(null);
+
+  /* Un numero de commande, tire ici et non dans la base. La base en
+     donnerait un suivi, plus joli, mais il n'existerait qu'apres
+     l'enregistrement - donc apres l'envoi de l'e-mail, qui ne pourrait
+     pas le porter. Tire au depart, le meme numero part partout a la fois.
+     Six caracteres sur trente-six : deux milliards de combinaisons, et la
+     meme forme que les numeros de reclamation, pour n'avoir qu'une seule
+     facon de nommer les choses. */
+  const [ref] = useState(() => {
+    const brut = (crypto.randomUUID?.() || Math.random().toString(36)).replace(/[^a-z0-9]/gi, '');
+    return 'TB-' + brut.slice(0, 6).toUpperCase();
+  });
 
   const required: Field[] = ['name', 'phone', 'whatsapp', 'email', 'city', 'address'];
   const missing = required.filter((f) => !form[f].trim());
@@ -153,6 +164,7 @@ export default function Checkout() {
     cgv;
 
   const details = useMemo<OrderDetails>(() => ({
+    ref,
     name: form.name.trim(),
     phone: form.phone.trim(),
     whatsapp: form.whatsapp.trim(),
@@ -172,7 +184,7 @@ export default function Checkout() {
     })),
     total,
     lang,
-  }), [form, items, total, lang]);
+  }), [ref, form, items, total, lang]);
 
   /* An empty basket on this route means someone arrived by link or came back
      after ordering - there is nothing to check out, so send them to the
@@ -196,7 +208,6 @@ export default function Checkout() {
     /* recorded as well as mailed, so the shop has a list it can search */
     void saveOrder(snapshot, r.ok);
     setPlaced(snapshot);
-    setMailed(r.ok ? 'sent' : r.configured ? 'failed' : 'unconfigured');
   };
 
   const showConfirmation = () => {
@@ -279,6 +290,40 @@ export default function Checkout() {
               ru: 'С вами свяжется наш сотрудник, чтобы подтвердить бронь и завершить оплату.',
             })}
           </p>
+
+          {/* Le numero d'abord, avant le detail. C'est la seule chose de
+              cette page qu'elle aura besoin de redire, au telephone ou sur
+              WhatsApp ; dir=ltr pour qu'en arabe il ne se retourne pas. */}
+          <div
+            className="mt-8 mx-auto inline-flex items-center gap-3"
+            style={{
+              padding: '12px 22px', borderRadius: '12px',
+              backgroundColor: 'var(--tb-surface, rgba(255,255,255,0.72))',
+              border: '1px solid var(--tb-border)',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '11px', fontWeight: 500,
+                letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tb-text-muted)',
+              }}
+            >
+              {tl(lang, {
+                fr: 'Numéro de commande', ar: 'رقم الطلب', en: 'Order number',
+                es: 'Número de pedido', it: 'Numero d\u2019ordine', de: 'Bestellnummer',
+                tr: 'Sipariş numarası', ru: 'Номер заказа',
+              })}
+            </span>
+            <span
+              dir="ltr"
+              style={{
+                fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '16px',
+                letterSpacing: '0.04em', color: 'var(--tb-accent-text)',
+              }}
+            >
+              {placed.ref}
+            </span>
+          </div>
 
           <div className="mt-8 text-start" style={{ ...card, textAlign: isRTL ? 'right' : 'left' }}>
             <p
@@ -450,37 +495,97 @@ export default function Checkout() {
             </div>
           </div>
 
-          {/* The order could not be mailed, so the buyer is given the same
-              details to send herself rather than left thinking it arrived. */}
-          {mailed !== 'sent' && (
-            <div className="mt-6">
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif", fontSize: '13px', lineHeight: 1.6,
-                  color: 'var(--tb-text-secondary)', marginBottom: '12px',
-                }}
-              >
+          {/* Le bouton ne depend plus du sort de l'e-mail. Un e-mail peut
+              etre accepte par le relais et finir dans les indesirables : la
+              boutique ne le saurait pas, et la cliente croirait sa commande
+              partie. WhatsApp arrive, lui, et porte le meme numero - c'est
+              donc le chemin principal, propose a toutes. */}
+          <div className="mt-10">
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '14px', lineHeight: 1.7,
+                color: 'var(--tb-text-secondary)', marginBottom: '14px',
+              }}
+            >
+              <strong style={{ color: 'var(--tb-text)', fontWeight: 600 }}>
                 {tl(lang, {
-                  fr: 'Pour aller plus vite, envoyez-nous aussi ces détails sur WhatsApp.',
-                  ar: 'للتسريع، أرسلي لنا هذه التفاصيل على واتساب أيضاً.',
+                  fr: 'Prochaine étape :', ar: 'الخطوة التالية:', en: 'Next step:',
+                  es: 'Siguiente paso:', it: 'Prossimo passo:', de: 'N\u00e4chster Schritt:',
+                  tr: 'Sonraki ad\u0131m:', ru: '\u0421\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0448\u0430\u0433:',
                 })}
-              </p>
-              <a
-                href={waLink(placed)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block"
-                style={{
-                  padding: '13px 26px', borderRadius: '10px', backgroundColor: 'var(--tb-text)',
-                  color: 'var(--tb-bg)', fontFamily: "'Inter', sans-serif", fontWeight: 500,
-                  fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase',
-                  textDecoration: 'none',
-                }}
-              >
-                {tl(lang, { fr: 'Envoyer sur WhatsApp', ar: 'أرسلي عبر واتساب' })}
-              </a>
-            </div>
-          )}
+              </strong>{' '}
+              {tl(lang, {
+                fr: 'confirmez votre commande avec notre équipe sur WhatsApp.',
+                ar: 'أكّدي طلبك مع فريقنا عبر واتساب.',
+                en: 'confirm your order with our team on WhatsApp.',
+                es: 'confirme su pedido con nuestro equipo por WhatsApp.',
+                it: 'confermi il suo ordine con il nostro team su WhatsApp.',
+                de: 'best\u00e4tigen Sie Ihre Bestellung bei unserem Team auf WhatsApp.',
+                tr: 'sipari\u015finizi ekibimizle WhatsApp \u00fczerinden onaylay\u0131n.',
+                ru: '\u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u0437\u0430\u043a\u0430\u0437 \u0441 \u043d\u0430\u0448\u0435\u0439 \u043a\u043e\u043c\u0430\u043d\u0434\u043e\u0439 \u0432 WhatsApp.',
+              })}
+            </p>
+
+            <a
+              href={waLink(placed)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-3 w-full"
+              style={{
+                padding: '17px 26px', borderRadius: '12px', backgroundColor: '#1d8a3f',
+                color: '#ffffff', fontFamily: "'Inter', sans-serif", fontWeight: 600,
+                fontSize: '15px', textDecoration: 'none', minHeight: '56px',
+                transition: 'background-color 200ms ease',
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#166c31'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#1d8a3f'; }}
+            >
+              <MessageCircle size={20} strokeWidth={2} aria-hidden="true" />
+              {tl(lang, {
+                fr: 'Confirmer ma commande sur WhatsApp',
+                ar: 'أكّدي طلبك عبر واتساب',
+                en: 'Confirm your order on WhatsApp',
+                es: 'Confirmar mi pedido por WhatsApp',
+                it: 'Conferma il mio ordine su WhatsApp',
+                de: 'Bestellung auf WhatsApp best\u00e4tigen',
+                tr: 'Sipari\u015fimi WhatsApp\u2019ta onayla',
+                ru: '\u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044c \u0437\u0430\u043a\u0430\u0437 \u0432 WhatsApp',
+              })}
+            </a>
+          </div>
+
+          {/* Dit une fois, clairement, plutot que decouvert a la porte. Le
+              colis part une fois regle : c'est la regle de la boutique, et
+              la cliente a le droit de la connaitre avant d'attendre. */}
+          <div
+            className="mt-5 text-start flex gap-3"
+            style={{
+              padding: '16px 18px', borderRadius: '12px',
+              backgroundColor: 'color-mix(in srgb, var(--tb-danger) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--tb-danger) 35%, transparent)',
+              textAlign: isRTL ? 'right' : 'left',
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+            }}
+          >
+            <Info size={20} strokeWidth={2} aria-hidden="true" style={{ color: 'var(--tb-danger)', flexShrink: 0, marginTop: '1px' }} />
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 500,
+                lineHeight: 1.65, color: 'var(--tb-danger)', margin: 0,
+              }}
+            >
+              {tl(lang, {
+                fr: 'Pas de paiement \u00e0 la livraison. Le r\u00e8glement se fait avant l\u2019envoi du colis.',
+                ar: '\u0644\u0627 \u064a\u0648\u062c\u062f \u062f\u0641\u0639 \u0639\u0646\u062f \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645. \u064a\u062a\u0645 \u0627\u0644\u062f\u0641\u0639 \u0642\u0628\u0644 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0631\u062f.',
+                en: 'No cash on delivery. Payment is made before the parcel is sent.',
+                es: 'No hay pago contra reembolso. El pago se realiza antes del env\u00edo del paquete.',
+                it: 'Nessun pagamento alla consegna. Il pagamento avviene prima della spedizione del pacco.',
+                de: 'Keine Zahlung bei Lieferung. Die Bezahlung erfolgt vor dem Versand des Pakets.',
+                tr: 'Kap\u0131da \u00f6deme yoktur. \u00d6deme, kargo g\u00f6nderilmeden \u00f6nce yap\u0131l\u0131r.',
+                ru: '\u041e\u043f\u043b\u0430\u0442\u044b \u043f\u0440\u0438 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u0438 \u043d\u0435\u0442. \u041e\u043f\u043b\u0430\u0442\u0430 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0441\u044f \u0434\u043e \u043e\u0442\u043f\u0440\u0430\u0432\u043a\u0438 \u043f\u043e\u0441\u044b\u043b\u043a\u0438.',
+              })}
+            </p>
+          </div>
 
           <button
             onClick={() => navigate('/')}

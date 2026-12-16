@@ -48,6 +48,9 @@
     /* brand rose is 2.01:1 on the cream background - too low for text,
        so text uses a darkened rose while fills keep #d4a5a5 */
     --tb-accent-text: #8f5050;
+    /* Le rouge des avertissements. Il ne sert qu'a ce qui, mal lu, coute
+       quelque chose a la cliente - pas a decorer. 9,1:1 sur la creme. */
+    --tb-danger: #b3261e;
   }
 
   .dark {
@@ -93,6 +96,9 @@
     --tb-tint-text: #d4a5a5;
     /* on #121212 the original rose already clears 8.68:1 */
     --tb-accent-text: #d4a5a5;
+    /* Le meme rouge sur fond sombre : #b3261e y tomberait a 1,9:1, donc
+       il s'eclaircit au lieu de s'y perdre. 8,3:1. */
+    --tb-danger: #ff8a8a;
   }
 }
 

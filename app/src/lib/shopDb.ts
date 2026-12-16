@@ -19,6 +19,10 @@ const VISITOR_KEY = 'tb-visitor';
 export interface OrderRow {
   id: string;
   created_at: string;
+  /* Le numero montre a la cliente. Vide sur les commandes anterieures :
+     elles n'en portaient aucun, et rien ne permet de leur en donner un
+     apres coup qui veuille dire quelque chose pour elle. */
+  ref: string | null;
   name: string;
   phone: string;
   /* vides sur les commandes passees avant que ces deux champs existent */
@@ -93,6 +97,7 @@ export async function saveOrder(o: OrderDetails, emailed: boolean): Promise<void
   if (!supabase) return;
   try {
     await supabase.from('orders').insert({
+      ref: o.ref,
       name: o.name, phone: o.phone, whatsapp: o.whatsapp, email: o.email,
       city: o.city, address: o.address,
       note: o.note, total: o.total, lang: o.lang, lines: o.lines, emailed,

@@ -24,6 +24,11 @@ export interface OrderLine {
 }
 
 export interface OrderDetails {
+  /* Le numero que la cliente voit a l'ecran. Il est tire dans son
+     navigateur avant l'envoi, pour que la page de confirmation, l'e-mail,
+     le message WhatsApp et la ligne enregistree portent tous le meme :
+     un seul mot au telephone suffit alors a retrouver la commande. */
+  ref: string;
   name: string;
   phone: string;
   whatsapp: string;
@@ -61,6 +66,7 @@ export function orderText(o: OrderDetails): string {
     ].join('\n');
   });
   return [
+    `Commande : ${o.ref}`,
     `Nom      : ${o.name}`,
     `Téléphone: ${o.phone}`,
     `WhatsApp : ${o.whatsapp}`,
@@ -90,7 +96,7 @@ export async function sendOrderEmail(o: OrderDetails): Promise<SendResult> {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: KEY,
-        subject: `Nouvelle commande — ${o.name} — ${o.total} TND`,
+        subject: `Commande ${o.ref} — ${o.name} — ${o.total} TND`,
         from_name: 'Toujours Belle',
         /* Repondre a l'e-mail tombe chez la cliente, pas dans le vide. Un
            message qui porte une adresse de reponse reelle passe aussi mieux
