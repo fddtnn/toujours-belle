@@ -15,6 +15,7 @@ import TrustBar from './components/TrustBar';
 import Navigation from './components/Navigation';
 import CartDrawer from './components/CartDrawer';
 import { CartProvider, useCart } from './context/CartContext';
+import useSeo from './seo/useSeo';
 import { recordVisit } from './lib/analytics';
 import WhatsAppButton from './components/WhatsAppButton';
 import OnlineOnlyNotice from './components/OnlineOnlyNotice';
@@ -136,6 +137,10 @@ function GlobalCartDrawer() {
 }
 
 export default function App() {
+  /* La tete du document suit la page affichee : sans cela, le titre de la
+     page d'arrivee resterait dans l'onglet toute la visite. */
+  useSeo();
+
   /* One line in the audience table per visit, so the shop can see how many
      people came, from where and on what. It writes nothing identifying and
      calls no outside service - see lib/analytics.ts. */

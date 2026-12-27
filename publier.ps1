@@ -74,6 +74,13 @@ if ($Pages) {
         ForEach-Object { "    $_" }
     if ($LASTEXITCODE -ne 0) { throw 'des chemins /images sont restes bruts' }
 
+    # Un vrai fichier HTML par adresse. Sans cela, un robot qui n'execute
+    # pas de JavaScript - la plupart de ceux qui alimentent les reponses
+    # des IA - ne recevrait qu'un <div> vide pour toute la boutique.
+    Etape 'Pre-rendu des pages'
+    & node (Join-Path $Racine 'tools\prerender.mjs') $DistPages '/toujours-belle/'
+    if ($LASTEXITCODE -ne 0) { throw 'le pre-rendu a echoue' }
+
     Etape 'Controle de securite'
     Verifier-Secrets $DistPages
 
@@ -133,6 +140,10 @@ if ($Pages) {
 # ------------------------------------------------------------------ Hostinger
 if ($Hostin) {
     Construire '/' $DistHost 'Hostinger'
+
+    Etape 'Pre-rendu des pages'
+    & node (Join-Path $Racine 'tools\prerender.mjs') $DistHost '/'
+    if ($LASTEXITCODE -ne 0) { throw 'le pre-rendu a echoue' }
 
     Etape 'Controles'
     Verifier-Secrets $DistHost
