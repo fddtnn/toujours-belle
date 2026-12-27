@@ -1,0 +1,60 @@
+# Toujours Belle — www.toujourbelle.com
+#
+# La boutique est ouverte aux robots, y compris a ceux qui alimentent les
+# reponses des assistants : quand quelqu'un demande ou acheter une perruque
+# en cheveux naturels en Tunisie, mieux vaut que la boutique soit une
+# reponse possible. Les laisser lire est la condition pour etre citee.
+#
+# Trois adresses restent fermees. Ce ne sont pas des secrets - le panier
+# d'une inconnue est vide, l'administration demande un mot de passe - mais
+# aucune ne mene a une page qu'un lecteur venu d'une recherche puisse lire.
+
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /admin
+Disallow: /login
+
+# Les robots des moteurs de reponse, nommes un par un. Ils suivraient la
+# regle generale de toute facon ; les ecrire evite qu'une regle ajoutee
+# plus tard les exclue sans qu'on y pense.
+
+# OpenAI — entrainement, recherche, et lecture a la demande d'un utilisateur
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Google — Google-Extended regit Gemini et les apercus generes par IA
+User-agent: Google-Extended
+Allow: /
+
+# Apple, Microsoft, Meta, Common Crawl
+User-agent: Applebot
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: bingbot
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.toujourbelle.com/sitemap.xml
