@@ -109,19 +109,6 @@ function filAriane(page) {
     ],
   };
 }
-
-function blocFaq() {
-  if (faq.length === 0) return null;
-  return {
-    '@type': 'FAQPage',
-    mainEntity: faq.map((e) => ({
-      '@type': 'Question',
-      name: e.q,
-      acceptedAnswer: { '@type': 'Answer', text: e.r },
-    })),
-  };
-}
-
 /* ------------------------------------------------------------- la page */
 
 function construire(page) {
@@ -136,11 +123,13 @@ function construire(page) {
   const graphe = [organisation, siteWeb];
   const fil = filAriane(page);
   if (fil) graphe.push(fil);
-  if (page.type === 'faq') {
-    const f = blocFaq();
-    if (f) graphe.push(f);
-  }
-  graphe.push({
+
+  /* Une page, une declaration. La FAQ portait d'abord deux noeuds FAQPage
+     - l'un pour les questions, l'autre pour la page elle-meme - et Google,
+     devant deux fois le meme type pour une seule adresse, ne sait plus
+     lequel des deux decrit la page. On n'en ecrit donc qu'un, qui porte
+     les questions. */
+  const noeud = {
     '@type': page.type === 'faq' ? 'FAQPage' : page.path === '/' ? 'WebPage' : 'CollectionPage',
     '@id': url + '#page',
     url,
@@ -148,7 +137,15 @@ function construire(page) {
     description: page.description,
     isPartOf: { '@id': SITE.origine + '/#site' },
     inLanguage: SITE.langue,
-  });
+  };
+  if (page.type === 'faq' && faq.length > 0) {
+    noeud.mainEntity = faq.map((e) => ({
+      '@type': 'Question',
+      name: e.q,
+      acceptedAnswer: { '@type': 'Answer', text: e.r },
+    }));
+  }
+  graphe.push(noeud);
 
   const tete = [
     `    <title>${ech(page.titre)}</title>`,
