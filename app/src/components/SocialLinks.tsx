@@ -1,15 +1,15 @@
 import type { ReactElement } from 'react';
 
-/* One place for the shop's social accounts.
+/* One place for the shop's social accounts - aujourd'hui aucun.
  *
- * They used to live only inside the footer, and when the arrival notice
- * needed them too the obvious move would have been to copy the list. That is
- * how the Facebook link had already drifted: the footer pointed at a
- * different page from the one the shop actually uses. One source, no drift.
+ * Quand des comptes existeront, leurs adresses s'ecrivent ici et nulle part
+ * ailleurs. C'est par recopie que le lien Facebook avait autrefois derive :
+ * le pied de page pointait vers une autre page que celle dont la boutique se
+ * servait.
  *
- * URLs are kept without the QR and session tracking that comes attached when
- * a link is shared from the apps (`utm_source=qr`, `igsh=`, `_t=`): those
- * belong to whoever copied the link, not to the shop.
+ * Les adresses s'ecrivent sans le suivi que les applications accrochent au
+ * lien partage (`utm_source=qr`, `igsh=`, `_t=`) : il appartient a celui qui
+ * a copie le lien, pas a la boutique.
  */
 
 export interface Social {
@@ -18,12 +18,18 @@ export interface Social {
   label: string;
 }
 
-export const SOCIAL: Social[] = [
-  { name: 'instagram', url: 'https://www.instagram.com/boutique_toujours_belle', label: 'Instagram' },
-  { name: 'tiktok', url: 'https://www.tiktok.com/@boutique_toujours', label: 'TikTok' },
-  { name: 'facebook', url: 'https://www.facebook.com/share/1B9tcfpUtS/', label: 'Facebook' },
-  { name: 'threads', url: 'https://www.threads.com/@boutique_toujours_belle', label: 'Threads' },
-];
+/* Vide, et c'est voulu (27/12/2026). Les quatre comptes qui figuraient ici
+   n'existent pas : Instagram et TikTok repondent « compte introuvable », et
+   Threads reprend le nom Instagram, donc pas davantage. Une cliente qui
+   cliquait l'icone dans le pied de page tombait sur une erreur, et les
+   donnees structurees annoncaient aux moteurs des profils absents.
+
+   La liste reste, plutot que d'arracher le composant : le jour ou la
+   boutique ouvre ses comptes, une ligne par compte suffit a tout rallumer -
+   le pied de page, le bandeau d'arrivee, et les recompenses de fidelite
+   mises en commentaire dans pages/Rewards.tsx. SocialIcon garde d'ailleurs
+   les dessins des cinq reseaux, prets a servir. */
+export const SOCIAL: Social[] = [];
 
 /* The shop's WhatsApp, in both the forms the site needs: digits for a wa.me
    link, and spaced for reading. It used to be a placeholder repeated in four

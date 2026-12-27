@@ -86,9 +86,13 @@ const organisation = {
     { '@type': 'Place', name: 'International' },
   ],
   address: { '@type': 'PostalAddress', addressCountry: SITE.pays },
-  sameAs: SITE.reseaux,
   knowsLanguage: [SITE.langue, ...SITE.autresLangues],
 };
+
+/* sameAs ne s'ecrit que s'il y a des profils a declarer. Un tableau vide
+   serait une affirmation creuse, et les validateurs de donnees structurees
+   le signalent comme un champ a remplir. */
+if (SITE.reseaux.length > 0) organisation.sameAs = SITE.reseaux;
 
 const siteWeb = {
   '@type': 'WebSite',

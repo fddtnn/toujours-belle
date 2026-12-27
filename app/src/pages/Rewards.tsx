@@ -4,7 +4,7 @@ import { useLanguage, tl } from '../context/LanguageContext';
 import { useCurrency } from '../context/CurrencyContext';
 import {
   Star, Heart, UserPlus, ShoppingBag, Calendar, MessageSquare,
-  Check, Mail, FileText, Instagram, Facebook, Music2
+  Check, Mail, FileText
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,9 +12,6 @@ import Footer from '../sections/Footer';
 import LoyaltyCard from '../components/LoyaltyCard';
 import { useAccount } from '../context/AccountContext';
 import type { ClaimKey } from '../lib/loyalty';
-import { SOCIAL } from '../components/SocialLinks';
-
-const socialUrl = (n: string) => SOCIAL.find((s) => s.name === n)?.url ?? '#';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,9 +33,16 @@ const waysToEarn: Array<{
   claim?: ClaimKey; url?: string;
 }> = [
   { icon: FileText, points: '100', labelFr: 'Lire notre blog', labelAr: 'اقرأ مدونتنا', claim: 'blog' },
-  { icon: Instagram, points: '100', labelFr: 'Suivez-nous sur Instagram', labelAr: 'تابعنا على انستغرام', claim: 'instagram', url: socialUrl('instagram') },
-  { icon: Music2, points: '100', labelFr: 'Suivez-nous sur TikTok', labelAr: 'تابعنا على تيك توك', claim: 'tiktok', url: socialUrl('tiktok') },
-  { icon: Facebook, points: '100', labelFr: 'Suivez-nous sur Facebook', labelAr: 'تابعنا على فيسبوك', claim: 'facebook', url: socialUrl('facebook') },
+  /* Les trois « suivez-nous » attendent que la boutique ait des comptes
+     (27/12/2026). Les proposer sans compte revenait a promettre cent points
+     pour un lien mort : la cliente arrivait sur une page d'erreur et pouvait
+     quand meme reclamer les points, que la boutique n'avait aucun moyen
+     d'honorer.
+     Les cles restent declarees dans lib/loyalty.ts et dans la fonction de
+     la base : les points deja gagnes par une cliente restent donc valides,
+     et il n'y a pas de migration a faire. Retirer les cles, elle, se paierait
+     des deux cotes. Pour rallumer : remettre ces trois lignes et les adresses
+     dans components/SocialLinks.tsx. */
   { icon: ShoppingBag, points: '200', labelFr: 'Après votre premier achat', labelAr: 'بعد أول عملية شراء' },
   { icon: Calendar, points: '500', labelFr: 'Célébrez votre anniversaire', labelAr: 'احتفل بعيد ميلادك' },
   { icon: MessageSquare, points: '300', labelFr: 'Écrivez un avis produit', labelAr: 'اكتب تقييم منتج' },

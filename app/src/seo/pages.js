@@ -30,11 +30,11 @@ export const SITE = {
   courriel: 'support@toujourbelle.com',
   pays: 'TN',
   devise: 'TND',
-  reseaux: [
-    'https://www.instagram.com/boutique_toujours_belle',
-    'https://www.facebook.com/share/1B9tcfpUtS/',
-    'https://www.tiktok.com/@boutique_toujours',
-  ],
+  /* sameAs designe les profils officiels d'une entite, et sert aux moteurs a
+     reconnaitre qu'ils parlent bien de la meme boutique. Pointer vers des
+     comptes inexistants ne laisse donc pas le champ neutre : il affirme
+     quelque chose de faux. Vide tant que la boutique n'a pas de comptes. */
+  reseaux: [],
   /* Repris mot pour mot de la FAQ de la boutique, qui est la source. */
   delais: 'Livraison en 5 a 7 jours ouvres en Tunisie, 5 a 10 jours a l\u2019international.',
 };
